@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { CARD, popoverWidth } = require("../popoversize");
+const { CARD, popoverWidth } = require("../quota/popoversize");
 
 for (const [name, window, width] of [
   ["wide", 1440, CARD],

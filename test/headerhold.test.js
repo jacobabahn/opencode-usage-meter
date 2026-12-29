@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { createHeaderHold } = require("../headerhold");
+const { createHeaderHold } = require("../session/headerhold");
 
 // A header under a hand-turned clock. `ask(compact, key)` is one redraw; `pass(ms)` runs what falls due.
 function header(options) {

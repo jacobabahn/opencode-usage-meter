@@ -82,13 +82,15 @@ export function installedPluginNames(root = ROOT) {
 export function installedServerNames(root = ROOT) {
   const names = new Set();
   for (const revision of revisions(root)) {
-    let entries;
-    try {
-      entries = fileEntries(selectServerFiles(root, revision.tracked, revision), true);
-    } catch {
-      continue; // A version whose helpers don't resolve could not be installed either.
+    for (const flat of [false, true]) {
+      try {
+        const entries = fileEntries(selectServerFiles(root, revision.tracked, revision, flat), flat);
+        for (const entry of entries) names.add(entry.dest);
+        break;
+      } catch {
+        // Not a version of this layout. One whose helpers resolve in neither could not be installed.
+      }
     }
-    for (const entry of entries) names.add(entry.dest);
   }
   return [...names];
 }
@@ -116,14 +118,13 @@ function parseRequires(source) {
   return specs;
 }
 
-function resolveRelative(tracked, from, spec) {
+function resolveRelative(tracked, from, spec, flat) {
   const base = path.posix.normalize(path.posix.join(path.posix.dirname(from), spec));
   const candidates = path.posix.extname(base) ? [base] : [base, base + ".js", base + ".cjs", base + ".json"];
-  // Quota helpers live in scripts/ in the repo but beside the root modules once installed flat.
+  // Versions before the modules had folders required the root ones as if they were in scripts/.
   const bare = spec.replace(/^\.\//, "");
-  if (!bare.includes("/")) {
-    const flat = path.posix.extname(bare) ? [bare] : [bare + ".js", bare + ".cjs", bare + ".json"];
-    candidates.push(...flat);
+  if (flat && !bare.includes("/")) {
+    candidates.push(...(path.posix.extname(bare) ? [bare] : [bare + ".js", bare + ".cjs", bare + ".json"]));
   }
   for (const candidate of candidates) {
     if (tracked.has(candidate)) return candidate;
@@ -132,7 +133,7 @@ function resolveRelative(tracked, from, spec) {
 }
 
 // scripts/*-quota.cjs and scripts/*-usage.cjs plus everything they require(), followed transitively through tracked files only.
-export function selectServerFiles(root = ROOT, tracked = trackedFiles(root), version = checkout(root)) {
+export function selectServerFiles(root = ROOT, tracked = trackedFiles(root), version = checkout(root), flat = false) {
   const entries = tracked.filter((file) => /^scripts\/[^/]+-(?:quota|usage)\.cjs$/.test(file)).sort();
   const known = new Set(tracked);
   const seen = new Set();
@@ -142,7 +143,7 @@ export function selectServerFiles(root = ROOT, tracked = trackedFiles(root), ver
     if (seen.has(file)) continue;
     seen.add(file);
     for (const spec of parseRequires(version.read(file))) {
-      const target = resolveRelative(known, file, spec);
+      const target = resolveRelative(known, file, spec, flat);
       if (!seen.has(target)) queue.push(target);
     }
   }
@@ -407,7 +408,7 @@ export function main(argv = process.argv.slice(2)) {
   try {
     const tracked = trackedFiles(ROOT);
     if (opts.server) {
-      const entries = fileEntries(selectServerFiles(ROOT, tracked), true);
+      const entries = fileEntries(selectServerFiles(ROOT, tracked));
       preflight(opts);
       installLocal({ root: ROOT, entries, stale: staleNames(installedServerNames(), entries), destination: SERVER_TARGET, dryRun: opts.dryRun });
     } else if (opts.opencode) {

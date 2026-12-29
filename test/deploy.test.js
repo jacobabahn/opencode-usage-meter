@@ -42,30 +42,25 @@ test("plugin file list is derived from tracked files", async () => {
   ]);
 });
 
-test("server file list follows require() transitively and flattens", async () => {
+test("server file list follows require() transitively", async () => {
   const deploy = await deployPromise;
   const files = deploy.selectServerFiles(root);
   for (const expected of [
     "scripts/claude-quota.cjs",
     "scripts/codex-quota.cjs",
     "scripts/go-quota.cjs",
-    "claude.js",
-    "gpt.js",
-    "plans.js",
-    "windows.js",
-    "lookup.js",
-    "unix.js",
+    "plans/claude.js",
+    "plans/gpt.js",
+    "plans/store.js",
+    "plans/windows.js",
+    "plans/lookup.js",
+    "plans/unix.js",
     "remote.js",
   ]) {
     assert.ok(files.includes(expected), expected + " is in the server set");
   }
   assert.ok(!files.includes("test/deploy.test.js"));
   assert.ok(!files.includes("scripts/check.mjs"));
-  const entries = deploy.fileEntries(files, true);
-  const names = entries.map((entry) => entry.dest);
-  assert.equal(new Set(names).size, names.length, "flattened names are unique");
-  assert.ok(names.includes("claude-quota.cjs"));
-  assert.ok(names.includes("plans.js"));
 });
 
 test("local install keeps remote.js, removes only the stale files it is given and verifies hashes", async (t) => {
@@ -83,14 +78,14 @@ test("local install keeps remote.js, removes only the stale files it is given an
     fs.writeFileSync(path.join(target, stale), "stale\n");
   }
 
-  const files = ["windows.js", "remote.js", "icons/usage.svg", "locales/en.json"];
+  const files = ["plans/windows.js", "remote.js", "icons/usage.svg", "locales/en.json"];
   const entries = deploy.fileEntries(files);
   const stale = deploy.staleNames([...shipped, "never-installed.js", ...files], entries);
   assert.ok(!stale.includes("remote.js"));
   const result = deploy.installLocal({ root, entries, stale, destination: target, log: () => {} });
 
   assert.equal(fs.readFileSync(path.join(target, "remote.js"), "utf8"), customRemote);
-  assert.equal(deploy.sha256File(path.join(target, "windows.js")), deploy.sha256File(path.join(root, "windows.js")));
+  assert.equal(deploy.sha256File(path.join(target, "plans/windows.js")), deploy.sha256File(path.join(root, "plans/windows.js")));
   assert.equal(deploy.sha256File(path.join(target, "icons/usage.svg")), deploy.sha256File(path.join(root, "icons/usage.svg")));
   assert.equal(deploy.sha256File(path.join(target, "locales/en.json")), deploy.sha256File(path.join(root, "locales/en.json")));
   for (const name of shipped) assert.ok(!fs.existsSync(path.join(target, name)), name + " was removed");
@@ -103,7 +98,7 @@ test("local install detects a sha256 mismatch", async (t) => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "usage-meter-deploy-mismatch-"));
   t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
   const target = path.join(temp, "opencode-usage-meter");
-  const entries = deploy.fileEntries(["windows.js"]);
+  const entries = deploy.fileEntries(["plans/windows.js"]);
   assert.throws(
     () => deploy.installLocal({
       root,
@@ -165,7 +160,7 @@ const historyVersions = [
   { "CHANGELOG.md": "", "ancient.js": "", "init.js": "" },
   {
     "scripts/deploy.mjs": "", "scripts/check.mjs": "", "scripts/old-quota.cjs": 'require("./shared");',
-    "scripts/go-quota.cjs": 'require("./shared"); require("./remote");', "scripts/notes.json": "",
+    "scripts/go-quota.cjs": 'require("./shared"); require("../remote");', "scripts/notes.json": "",
     "shared.js": 'require("./deep");', "deep.js": "", "remote.js": "", "init.js": "", "view.js": "", "panel.js": "",
     "icons/old.svg": "", "README.md": "", "test/golden/report.json": "", "docs/guide.md": "", "package.json": "",
   },
@@ -202,13 +197,13 @@ test("a plugin deploy removes only files an earlier version installed there", as
 test("a server deploy removes only helpers and modules an earlier version installed there", async (t) => {
   const deploy = await deployPromise;
   const repo = repository(t, historyVersions);
-  const entries = deploy.fileEntries(deploy.selectServerFiles(repo), true);
+  const entries = deploy.fileEntries(deploy.selectServerFiles(repo));
   const removed = installOver(deploy, t, repo, entries, deploy.installedServerNames(repo), [
     "old-quota.cjs", "shared.js", "deep.js", "remote.js", "go-quota.cjs",
     // The user's own, though the repository once had files of the same name.
     "report.json", "README.md", "notes.json", "check.mjs", "old.svg", "guide.md", "view.js", "panel.js", "init.js", "broken.js",
   ]);
-  assert.deepEqual(removed, ["deep.js", "old-quota.cjs", "shared.js"]);
+  assert.deepEqual(removed, ["deep.js", "go-quota.cjs", "old-quota.cjs", "shared.js"], "helpers used to be installed without their folder");
 });
 test("every documented form parses, with --dry-run before or after the target", async () => {
   const { parseArgs } = await deployPromise;
@@ -270,12 +265,12 @@ test("a usage error exits nonzero and prints the usage", (t) => {
 test("a server file list with a required file git does not track is refused", async (t) => {
   const deploy = await deployPromise;
   const tracked = deploy.trackedFiles(root);
-  assert.ok(deploy.selectServerFiles(root, tracked).includes("lib.js"));
-  assert.throws(() => deploy.selectServerFiles(root, tracked.filter((file) => file !== "lib.js")), /Cannot resolve \.\/lib required by .*tracked/);
+  assert.ok(deploy.selectServerFiles(root, tracked).includes("shared/lib.js"));
+  assert.throws(() => deploy.selectServerFiles(root, tracked.filter((file) => file !== "shared/lib.js")), /Cannot resolve .*\/lib required by .*tracked/);
 
-  const repo = repository(t, [{ "scripts/deploy.mjs": "", "scripts/go-quota.cjs": 'require("./helper");' }]);
+  const repo = repository(t, [{ "scripts/deploy.mjs": "", "scripts/go-quota.cjs": 'require("../helper");' }]);
   fs.writeFileSync(path.join(repo, "helper.js"), "");
-  assert.throws(() => deploy.selectServerFiles(repo), /Cannot resolve \.\/helper/);
+  assert.throws(() => deploy.selectServerFiles(repo), /Cannot resolve \.\.\/helper/);
   execFileSync("git", ["add", "helper.js"], { cwd: repo });
   assert.deepEqual(deploy.selectServerFiles(repo), ["helper.js", "scripts/go-quota.cjs"]);
 });

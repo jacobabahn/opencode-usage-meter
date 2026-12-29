@@ -1,8 +1,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const Windows = require("../windows");
-const { duration } = require("../format");
-const { switchedOn, DAY, HOUR } = require("../lib");
+const Windows = require("../plans/windows");
+const { duration } = require("../shared/format");
+const { switchedOn, DAY, HOUR } = require("../shared/lib");
 
 const now = Date.UTC(2026, 11, 21, 6);
 const meter = (percent, resetsAt, limited = false) => ({ percent, resetsAt, limited });

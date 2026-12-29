@@ -1,8 +1,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { createHost, byKey, pickSource, NOW } = require("../testing/host");
-const Calendar = require("../calendar");
-const { DAY, HOUR } = require("../lib");
+const Calendar = require("../usage/calendar");
+const { DAY, HOUR } = require("../shared/lib");
 
 test("the range key uses the same first bucket across daylight saving changes", (t) => {
   t.after(() => Calendar.setUtcOffset(() => 0));

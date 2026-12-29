@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const card = require("../sidebar");
+const card = require("../quota/block");
 const { createHost, byKey, find, plain, NOW } = require("../testing/host");
 
 const ui = Object.fromEntries(["row", "col", "progressBar"].map((type) => [type, (props, children) => ({ type, props, children })]));

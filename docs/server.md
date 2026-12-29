@@ -22,7 +22,7 @@ The app looks for the vendors' programs on the computer it runs on. A Mac can as
 
 1. On the server, sign in to the program of each plan. It also needs `~/.local/bin/node`, and Python 3 for Codex.
 2. In a checkout on the server, run `node scripts/deploy.mjs --server`. It installs the helpers in
-   `~/.local/lib/opencode-usage-meter/`.
+   `~/.local/lib/opencode-usage-meter/`. Run it again after each update.
 3. In the plugin's `remote.js`, set `destination` to the server's SSH `user@host`.
 
 The Mac must already know the host and log in without a prompt. An empty `destination` uses the programs on the Mac.

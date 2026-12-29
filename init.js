@@ -2,24 +2,24 @@
 
 const plugin = require("@opencode/plugin");
 const ui = require("@opencode/ui");
-const Antigravity = require("./antigravity");
-const Claude = require("./claude");
-const Console = require("./console");
+const Antigravity = require("./plans/antigravity");
+const Claude = require("./plans/claude");
+const Console = require("./usage/console");
 const Entries = require("./entries");
-const { createFormat } = require("./format");
-const { createGoLimits } = require("./golimits");
-const GPT = require("./gpt");
-const { createHeaderHold } = require("./headerhold");
-const optional = require("./optional");
-const { CARD } = require("./popoversize");
-const createQuotaSidebar = require("./quotasidebar");
-const createQuotaView = require("./quotaview");
-const Report = require("./report");
-const { newStore } = require("./sessionstats");
-const createStatsView = require("./statsview");
-const trackWindow = require("./windowsize");
-const createYearData = require("./yeardata");
-const createYearGraph = require("./yeargraph");
+const { createFormat } = require("./shared/format");
+const { createGoLimits } = require("./plans/go");
+const GPT = require("./plans/gpt");
+const { createHeaderHold } = require("./session/headerhold");
+const optional = require("./shared/optional");
+const { CARD } = require("./quota/popoversize");
+const createQuotaSidebar = require("./quota/sidebar");
+const createQuotaView = require("./quota/header");
+const Report = require("./report/page");
+const { newStore } = require("./session/stats");
+const createStatsView = require("./session/view");
+const trackWindow = require("./quota/windowsize");
+const createYearData = require("./usage/yeardata");
+const createYearGraph = require("./report/yeargraph");
 
 const REDRAW = 30; // seconds between redraws of the countdowns
 

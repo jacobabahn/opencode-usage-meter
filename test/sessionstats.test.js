@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
-const SS = require("../sessionstats");
+const SS = require("../session/stats");
 
 const step = (tokens, created, firstToken, streamed) => ({ id: "m", type: "assistant", created, firstToken, streamed, completed: streamed, tokens, toolMs: 0 });
 

@@ -237,7 +237,7 @@ test("a 401 from the Console export draws the error card", async (t) => {
 });
 
 test("one price lookup per provider and model per render, including missing prices", async (t) => {
-  const Pricing = require("../pricing");
+  const Pricing = require("../usage/pricing");
   const lookup = t.mock.method(Pricing, "priceOf");
   const models = ["a", "b"].map((providerID) => ({
     model: { providerID, id: "shared" }, steps: 1, tokens: { input: 1_000_000, cache: {} },

@@ -47,7 +47,8 @@ function visit(node, file) {
   }
   for (const child of Object.values(node)) if (child && typeof child === "object") visit(child, file);
 }
-for (const file of readdirSync(root).filter((name) => name.endsWith(".js"))) {
+const NOT_PLUGIN = /^(node_modules|scripts|test|testing)\b|^\./;
+for (const file of readdirSync(root, { recursive: true }).filter((name) => name.endsWith(".js") && !NOT_PLUGIN.test(name))) {
   visit(espree.parse(readFileSync(join(root, file), "utf8"), { ecmaVersion: "latest", loc: true, ecmaFeatures: { globalReturn: true } }).body, file);
 }
 

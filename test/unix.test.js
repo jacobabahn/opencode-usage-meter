@@ -3,10 +3,10 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const { spawnSync } = require("node:child_process");
-const scripts = require("../unix");
-const gpt = require("../gpt");
-const claude = require("../claude");
-const agy = require("../antigravity");
+const scripts = require("../plans/unix");
+const gpt = require("../plans/gpt");
+const claude = require("../plans/claude");
+const agy = require("../plans/antigravity");
 
 function run(t, name, stub, input = "", status = 0) {
   const home = fs.mkdtempSync(os.tmpdir() + "/usage-meter test ");
@@ -70,7 +70,7 @@ test("Antigravity runs agy usage --json and parses both quota groups", t => {
 
 test("the embedded copy of the session scan is up to date", async () => {
   const { embedded } = await import("../scripts/embed.mjs");
-  assert.equal(fs.readFileSync(require.resolve("../localscan"), "utf8"), embedded(), "run node scripts/embed.mjs");
+  assert.equal(fs.readFileSync(require.resolve("../usage/localscan"), "utf8"), embedded(), "run node scripts/embed.mjs");
 });
 
 test("the session scan runs in Node without anything installed, or else in OpenCode's own program", (t) => {
@@ -85,7 +85,7 @@ test("the session scan runs in Node without anything installed, or else in OpenC
     { timestamp: at, type: "event_msg", payload: { type: "token_count", info: { total_token_usage: usage, last_token_usage: usage } } },
   ].map((line) => JSON.stringify(line)).join("\n"));
   const scan = (env) => {
-    const result = spawnSync("/bin/sh", ["-c", scripts.usage], { env: { HOME: home, ...env }, input: require("../localscan"), encoding: "utf8", timeout: 20_000 });
+    const result = spawnSync("/bin/sh", ["-c", scripts.usage], { env: { HOME: home, ...env }, input: require("../usage/localscan"), encoding: "utf8", timeout: 20_000 });
     assert.equal(result.status, 0, result.stderr);
     return result.stdout.trim();
   };

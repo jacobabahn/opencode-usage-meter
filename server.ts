@@ -3,7 +3,7 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { basename } from "node:path";
-import stats from "./sessionstats.js";
+import stats from "./session/stats.js";
 
 const run = promisify(execFile);
 const input = {

@@ -1,7 +1,7 @@
 // Where Usage Meter can be opened from: its settings page, commands and menu items. The order in which they are added is the
 // order the host lists them in.
 
-const optional = require("./optional");
+const optional = require("./shared/optional");
 
 // The usage report's page. `hasSidebar` tells whether there is a sidebar block whose switch search should find.
 function addReportPage(ctx, f, { render, renderActions }, hasSidebar) {

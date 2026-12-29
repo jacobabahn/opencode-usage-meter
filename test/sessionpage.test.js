@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const page = require("../sessionpage");
-const SS = require("../sessionstats");
+const page = require("../session/page");
+const SS = require("../session/stats");
 const { createHost } = require("../testing/host");
 
 test("compact pages match the desktop fold, including absent timestamps", async () => {

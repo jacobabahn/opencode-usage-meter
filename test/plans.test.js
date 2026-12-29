@@ -2,10 +2,10 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const Plans = require("../plans");
-const claude = require("../claude");
-const gpt = require("../gpt");
-const agy = require("../antigravity");
+const Plans = require("../plans/store");
+const claude = require("../plans/claude");
+const gpt = require("../plans/gpt");
+const agy = require("../plans/antigravity");
 
 const now = Date.parse("2026-12-21T06:00:00Z");
 const HOUR = 3_600_000;
@@ -174,7 +174,7 @@ test("another ChatGPT account on the same connection never shows the first one's
 
 test("nothing in the plugin opens a login file or calls a vendor's server for limits", () => {
   const root = path.join(__dirname, "..");
-  const sources = ["antigravity.js", "claude.js", "codexscan.js", "gpt.js", "localusage.js", "plans.js", "unix.js", "vendorcli.js"];
+  const sources = ["plans/antigravity.js", "plans/claude.js", "usage/codexscan.js", "plans/gpt.js", "usage/local.js", "plans/store.js", "plans/unix.js", "plans/vendorcli.js"];
   const forbidden = ["auth.json", ".credentials", "accessToken", "access_token", "Bearer", "http://", "https://"];
   for (const source of sources) {
     const text = fs.readFileSync(path.join(root, source), "utf8");

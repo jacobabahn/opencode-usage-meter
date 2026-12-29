@@ -1,11 +1,11 @@
 // The report's arithmetic: whose usage counts, what it adds up to and how the chart groups it.
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const Families = require("../families");
-const Ledger = require("../ledger");
-const LocalUsage = require("../localusage");
-const CodexScan = require("../codexscan");
-const { valuation } = require("../valuation");
+const Families = require("../usage/families");
+const Ledger = require("../usage/ledger");
+const LocalUsage = require("../usage/local");
+const CodexScan = require("../usage/codexscan");
+const { valuation } = require("../usage/valuation");
 
 const FIRST = Date.UTC(2026, 11, 20);
 const SECOND = FIRST + 24 * 3_600_000;

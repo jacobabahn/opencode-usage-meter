@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const SS = require("../sessionstats");
+const SS = require("../session/stats");
 
 for (const redraw of ["success", "failure", "none"]) {
   test("a delayed tail catches up after a mid-read update: " + redraw, async (t) => {

@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { normalize } = require("../scripts/go-quota.cjs");
-const Windows = require("../windows");
+const Windows = require("../plans/windows");
 const resetsAt = "2026-12-25T00:00:00Z";
 const meter = percent => ({ percent, status: "ok", resetsAt });
 
@@ -35,7 +35,7 @@ test("only null Console data triggers SSH, shared across workspaces", async () =
       return { ok: true, stdout: JSON.stringify(normalize({ weekly: meter(4) })) };
     } },
   };
-  const store = require("../golimits").createGoLimits({
+  const store = require("../plans/go").createGoLimits({
     GetService: name => services[name], CreateSignal: () => ({ Fire() {} }), Disposing: { Connect() {} },
   });
   await store.refresh("");
@@ -58,7 +58,7 @@ test("a Go sign-in failure over SSH is reported, not shown as a missing plan", a
     App: { Platform: "macos" },
     Process: { RunAsync: async () => ({ ok: true, stdout: '{"error":"signin"}' }) },
   };
-  const store = require("../golimits").createGoLimits({
+  const store = require("../plans/go").createGoLimits({
     GetService: name => services[name], CreateSignal: () => ({ Fire() {} }), Disposing: { Connect() {} },
   });
   await store.refresh("");

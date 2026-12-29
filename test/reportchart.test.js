@@ -2,7 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { createHost, byKey, find, plain } = require("../testing/host");
-const { stackedChart } = require("../areachart");
+const { stackedChart } = require("../report/areachart");
 
 const chartSvg = (page) => find(page, (n) => n.type === "image" && n.args[0].label === "report.total").args[0].image;
 

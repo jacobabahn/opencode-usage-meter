@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const lib = require("../lib");
+const lib = require("../shared/lib");
 
 test("isTable accepts objects and arrays, not null or primitives", () => {
   assert.equal(lib.isTable({}), true);

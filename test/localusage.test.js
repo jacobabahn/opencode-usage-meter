@@ -3,11 +3,11 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const Pricing = require("../pricing");
-const LocalUsage = require("../localusage");
-const Families = require("../families");
-const Ledger = require("../ledger");
-const { valuation } = require("../valuation");
+const Pricing = require("../usage/pricing");
+const LocalUsage = require("../usage/local");
+const Families = require("../usage/families");
+const Ledger = require("../usage/ledger");
+const { valuation } = require("../usage/valuation");
 const { scanAll } = require("../scripts/local-usage.cjs");
 const { createHost, byKey, plain } = require("../testing/host");
 

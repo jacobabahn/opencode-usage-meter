@@ -1,4 +1,4 @@
-// Writes localscan.js: scripts/local-usage.cjs as a string, for the plugin to hand to Node. A plugin cannot read its own
+// Writes usage/localscan.js: scripts/local-usage.cjs as a string, for the plugin to hand to Node. A plugin cannot read its own
 // files as text, and does not know which folder it is in. Run it after every change to that script; a test compares them.
 import fs from "node:fs";
 import path from "node:path";
@@ -22,5 +22,5 @@ export function embedded() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  fs.writeFileSync(path.join(here, "..", "localscan.js"), embedded());
+  fs.writeFileSync(path.join(here, "..", "usage/localscan.js"), embedded());
 }

@@ -54,13 +54,13 @@ const hostCall = {
   selector:
     "CallExpression[callee.type='MemberExpression'][callee.property.type='Identifier'][callee.property.name=/^(RequestAsync|RunAsync|FetchAsync)$/]",
   message:
-    "Call host services through loader.js instead of calling .RequestAsync, .RunAsync or .FetchAsync directly.",
+    "Call host services through shared/loader.js instead of calling .RequestAsync, .RunAsync or .FetchAsync directly.",
 };
 
 const localHelper = {
   selector: "FunctionDeclaration[id.name=/^(isTable|vals|clamp|toNumber|toNumberText|clear|utcDate)$/]",
   message:
-    "Use the shared helper from lib.js instead of declaring isTable, vals, clamp, toNumber, clear or utcDate here.",
+    "Use the shared helper from shared/lib.js instead of declaring isTable, vals, clamp, toNumber, clear or utcDate here.",
 };
 
 const levelTernary = {
@@ -74,7 +74,7 @@ export default [
     ignores: ["node_modules/**", ".git/**"],
   },
   {
-    files: ["*.js", "scripts/**/*.{js,mjs,cjs}", "test/**/*.js", "testing/**/*.js"],
+    files: ["**/*.js", "scripts/**/*.{mjs,cjs}"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "commonjs",
@@ -117,19 +117,19 @@ export default [
     },
   },
   {
-    files: ["loader.js"],
+    files: ["shared/loader.js"],
     rules: {
       "no-restricted-syntax": ["error", localHelper, levelTernary],
     },
   },
   {
-    files: ["lib.js"],
+    files: ["shared/lib.js"],
     rules: {
       "no-restricted-syntax": ["error", hostCall, levelTernary],
     },
   },
   {
-    files: ["windows.js"],
+    files: ["plans/windows.js"],
     rules: {
       "no-restricted-syntax": ["error", hostCall, localHelper],
     },

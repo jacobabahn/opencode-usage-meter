@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const Loader = require("../loader");
+const Loader = require("../shared/loader");
 
 test("the host wrappers turn a throw into the same failure answer", async () => {
   const thrown = async () => {
