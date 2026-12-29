@@ -1,0 +1,62 @@
+{
+ "type": "row",
+ "args": [
+  {
+   "align": "center"
+  },
+  [
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "center",
+      "focusable": true,
+      "gap": 6,
+      "h": 28,
+      "help": "chip.title\nwindow.rolling: used{\"percent\":10} · resets.in{\"duration\":\"1h\"}\nwindow.weekly: used{\"percent\":55} · resets.in{\"duration\":\"4d\"}\nwindow.monthly: used{\"percent\":30} · resets.in{\"duration\":\"20d\"}\nclaude.title\nwindow.rolling: used{\"percent\":24} · resets.in{\"duration\":\"1h\"}\nwindow.weekly: used{\"percent\":80} · resets.in{\"duration\":\"3d\"}\ngpt.title\nwindow.rolling: used{\"percent\":95} · resets.in{\"duration\":\"1h\"}\nwindow.weekly: used{\"percent\":11} · resets.in{\"duration\":\"2d\"}",
+      "hover": "surface-hover",
+      "key": "gu-quota-s1",
+      "label": "chip.title",
+      "onPress": "[fn]",
+      "press": "surface-press",
+      "px": 8,
+      "radius": 6,
+      "role": "button"
+     },
+     [
+      {
+       "type": "image",
+       "args": [
+        {
+         "h": 16,
+         "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\"><circle cx=\"8\" cy=\"8\" r=\"7\" stroke=\"#112233\" stroke-opacity=\"0.09\" stroke-width=\"2\"/><circle cx=\"8\" cy=\"8\" r=\"7\" stroke=\"#112233\" stroke-opacity=\"1\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-dasharray=\"43.982 43.982\" stroke-dashoffset=\"19.792\" transform=\"rotate(-90 8 8)\"/><circle cx=\"8\" cy=\"8\" r=\"3.75\" fill=\"#112233\" fill-opacity=\"0.09\"/><path d=\"M8 8L8 4.25A3.75 3.75 0 0 1 11.566 9.159Z\" fill=\"#112233\" fill-opacity=\"0.62\"/></svg>",
+         "w": 16
+        }
+       ]
+      },
+      {
+       "type": "image",
+       "args": [
+        {
+         "h": 16,
+         "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\"><rect x=\"2\" y=\"1\" width=\"5\" height=\"14\" rx=\"1.5\" fill=\"#112233\" fill-opacity=\"0.09\"/><rect x=\"2\" y=\"11.64\" width=\"5\" height=\"3.36\" rx=\"1.5\" fill=\"#112233\" fill-opacity=\"0.62\"/><rect x=\"9\" y=\"1\" width=\"5\" height=\"14\" rx=\"1.5\" fill=\"#112233\" fill-opacity=\"0.09\"/><rect x=\"9\" y=\"3.8\" width=\"5\" height=\"11.2\" rx=\"1.5\" fill=\"#112233\" fill-opacity=\"1\"/></svg>",
+         "w": 16
+        }
+       ]
+      },
+      {
+       "type": "image",
+       "args": [
+        {
+         "h": 16,
+         "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\"><rect x=\"1\" y=\"2.5\" width=\"14\" height=\"4\" rx=\"2\" fill=\"#112233\" fill-opacity=\"0.09\"/><rect x=\"1\" y=\"2.5\" width=\"13.3\" height=\"4\" rx=\"2\" fill=\"#112233\" fill-opacity=\"1\"/><rect x=\"1\" y=\"9.5\" width=\"14\" height=\"4\" rx=\"2\" fill=\"#112233\" fill-opacity=\"0.09\"/><rect x=\"1\" y=\"9.5\" width=\"1.54\" height=\"4\" rx=\"0.77\" fill=\"#112233\" fill-opacity=\"0.62\"/></svg>",
+         "w": 16
+        }
+       ]
+      }
+     ]
+    ]
+   }
+  ]
+ ]
+}

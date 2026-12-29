@@ -1,0 +1,778 @@
+{
+ "type": "col",
+ "args": [
+  {
+   "border": "border-weak",
+   "fill": "surface-1",
+   "minH": 0,
+   "radius": 12,
+   "shadow": "floating",
+   "shrink": true,
+   "w": 340
+  },
+  [
+   {
+    "type": "col",
+    "args": [
+     {
+      "minH": 0,
+      "shrink": true,
+      "w": "full"
+     },
+     [
+      {
+       "type": "col",
+       "args": [
+        {
+         "key": "gu-quota-scroll",
+         "minH": 0,
+         "scrollY": true,
+         "shrink": true,
+         "w": "full"
+        },
+        [
+         {
+          "type": "col",
+          "args": [
+           {
+            "gap": 10,
+            "pt": 12,
+            "px": 12,
+            "w": "full"
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "chip.title",
+              {
+               "color": "text-strong",
+               "size": 13,
+               "weight": "semibold"
+              }
+             ]
+            },
+            {
+             "type": "col",
+             "args": [
+              {
+               "gap": 10,
+               "w": "full"
+              },
+              [
+               {
+                "type": "col",
+                "args": [
+                 {
+                  "gap": 4,
+                  "key": "rolling"
+                 },
+                 [
+                  {
+                   "type": "row",
+                   "args": [
+                    {
+                     "gap": 16,
+                     "justify": "between"
+                    },
+                    [
+                     {
+                      "type": "text",
+                      "args": [
+                       "window.rolling",
+                       {
+                        "color": "text-base",
+                        "size": 12
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "args": [
+                       "left{\"percent\":90}",
+                       {
+                        "color": "text-strong",
+                        "size": 12,
+                        "tabular": true,
+                        "textAlign": "end"
+                       }
+                      ]
+                     }
+                    ]
+                   ]
+                  },
+                  {
+                   "type": "progressBar",
+                   "args": [
+                    {
+                     "height": 4,
+                     "max": 100,
+                     "tone": "neutral",
+                     "value": 90,
+                     "w": "full"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "row",
+                   "args": [
+                    {
+                     "gap": 16,
+                     "justify": "between"
+                    },
+                    [
+                     {
+                      "type": "text",
+                      "args": [
+                       "pace.under",
+                       {
+                        "color": "text-weaker",
+                        "size": 11
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "args": [
+                       "resets.in{\"duration\":\"1h\"}",
+                       {
+                        "color": "text-weaker",
+                        "size": 11
+                       }
+                      ]
+                     }
+                    ]
+                   ]
+                  }
+                 ]
+                ]
+               },
+               {
+                "type": "col",
+                "args": [
+                 {
+                  "gap": 4,
+                  "key": "weekly"
+                 },
+                 [
+                  {
+                   "type": "row",
+                   "args": [
+                    {
+                     "gap": 16,
+                     "justify": "between"
+                    },
+                    [
+                     {
+                      "type": "text",
+                      "args": [
+                       "window.weekly",
+                       {
+                        "color": "text-base",
+                        "size": 12
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "args": [
+                       "left{\"percent\":45}",
+                       {
+                        "color": "status-warning",
+                        "size": 12,
+                        "tabular": true,
+                        "textAlign": "end"
+                       }
+                      ]
+                     }
+                    ]
+                   ]
+                  },
+                  {
+                   "type": "progressBar",
+                   "args": [
+                    {
+                     "height": 4,
+                     "max": 100,
+                     "tone": "warning",
+                     "value": 45,
+                     "w": "full"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "row",
+                   "args": [
+                    {
+                     "gap": 16,
+                     "justify": "between"
+                    },
+                    [
+                     {
+                      "type": "text",
+                      "args": [
+                       "pace.ahead",
+                       {
+                        "color": "text-weaker",
+                        "size": 11
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "args": [
+                       "resets.in{\"duration\":\"4d\"}",
+                       {
+                        "color": "text-weaker",
+                        "size": 11
+                       }
+                      ]
+                     }
+                    ]
+                   ]
+                  }
+                 ]
+                ]
+               },
+               {
+                "type": "col",
+                "args": [
+                 {
+                  "gap": 4,
+                  "key": "monthly"
+                 },
+                 [
+                  {
+                   "type": "row",
+                   "args": [
+                    {
+                     "gap": 16,
+                     "justify": "between"
+                    },
+                    [
+                     {
+                      "type": "text",
+                      "args": [
+                       "window.monthly",
+                       {
+                        "color": "text-base",
+                        "size": 12
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "args": [
+                       "left{\"percent\":70}",
+                       {
+                        "color": "text-strong",
+                        "size": 12,
+                        "tabular": true,
+                        "textAlign": "end"
+                       }
+                      ]
+                     }
+                    ]
+                   ]
+                  },
+                  {
+                   "type": "progressBar",
+                   "args": [
+                    {
+                     "height": 4,
+                     "max": 100,
+                     "tone": "neutral",
+                     "value": 70,
+                     "w": "full"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "row",
+                   "args": [
+                    {
+                     "gap": 16,
+                     "justify": "between"
+                    },
+                    [
+                     {
+                      "type": "text",
+                      "args": [
+                       "pace.even",
+                       {
+                        "color": "text-weaker",
+                        "size": 11
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "args": [
+                       "resets.in{\"duration\":\"20d\"}",
+                       {
+                        "color": "text-weaker",
+                        "size": 11
+                       }
+                      ]
+                     }
+                    ]
+                   ]
+                  }
+                 ]
+                ]
+               }
+              ]
+             ]
+            },
+            {
+             "type": "divider",
+             "args": []
+            },
+            {
+             "type": "text",
+             "args": [
+              "claude.title",
+              {
+               "color": "text-strong",
+               "size": 13,
+               "weight": "semibold"
+              }
+             ]
+            },
+            {
+             "type": "col",
+             "args": [
+              {
+               "gap": 10,
+               "w": "full"
+              },
+              [
+               {
+                "type": "col",
+                "args": [
+                 {
+                  "gap": 4,
+                  "key": "rolling"
+                 },
+                 [
+                  {
+                   "type": "row",
+                   "args": [
+                    {
+                     "gap": 16,
+                     "justify": "between"
+                    },
+                    [
+                     {
+                      "type": "text",
+                      "args": [
+                       "window.rolling",
+                       {
+                        "color": "text-base",
+                        "size": 12
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "args": [
+                       "left{\"percent\":76}",
+                       {
+                        "color": "text-strong",
+                        "size": 12,
+                        "tabular": true,
+                        "textAlign": "end"
+                       }
+                      ]
+                     }
+                    ]
+                   ]
+                  },
+                  {
+                   "type": "progressBar",
+                   "args": [
+                    {
+                     "height": 4,
+                     "max": 100,
+                     "tone": "neutral",
+                     "value": 76,
+                     "w": "full"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "row",
+                   "args": [
+                    {
+                     "gap": 16,
+                     "justify": "between"
+                    },
+                    [
+                     {
+                      "type": "text",
+                      "args": [
+                       "pace.under",
+                       {
+                        "color": "text-weaker",
+                        "size": 11
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "args": [
+                       "resets.in{\"duration\":\"1h\"}",
+                       {
+                        "color": "text-weaker",
+                        "size": 11
+                       }
+                      ]
+                     }
+                    ]
+                   ]
+                  }
+                 ]
+                ]
+               },
+               {
+                "type": "col",
+                "args": [
+                 {
+                  "gap": 4,
+                  "key": "weekly"
+                 },
+                 [
+                  {
+                   "type": "row",
+                   "args": [
+                    {
+                     "gap": 16,
+                     "justify": "between"
+                    },
+                    [
+                     {
+                      "type": "text",
+                      "args": [
+                       "window.weekly",
+                       {
+                        "color": "text-base",
+                        "size": 12
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "args": [
+                       "left{\"percent\":20}",
+                       {
+                        "color": "status-warning",
+                        "size": 12,
+                        "tabular": true,
+                        "textAlign": "end"
+                       }
+                      ]
+                     }
+                    ]
+                   ]
+                  },
+                  {
+                   "type": "progressBar",
+                   "args": [
+                    {
+                     "height": 4,
+                     "max": 100,
+                     "tone": "warning",
+                     "value": 20,
+                     "w": "full"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "row",
+                   "args": [
+                    {
+                     "gap": 16,
+                     "justify": "between"
+                    },
+                    [
+                     {
+                      "type": "text",
+                      "args": [
+                       "pace.ahead",
+                       {
+                        "color": "text-weaker",
+                        "size": 11
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "args": [
+                       "resets.in{\"duration\":\"3d\"}",
+                       {
+                        "color": "text-weaker",
+                        "size": 11
+                       }
+                      ]
+                     }
+                    ]
+                   ]
+                  }
+                 ]
+                ]
+               }
+              ]
+             ]
+            },
+            {
+             "type": "divider",
+             "args": []
+            },
+            {
+             "type": "text",
+             "args": [
+              "gpt.title",
+              {
+               "color": "text-strong",
+               "size": 13,
+               "weight": "semibold"
+              }
+             ]
+            },
+            {
+             "type": "col",
+             "args": [
+              {
+               "gap": 10,
+               "w": "full"
+              },
+              [
+               {
+                "type": "col",
+                "args": [
+                 {
+                  "gap": 4,
+                  "key": "rolling"
+                 },
+                 [
+                  {
+                   "type": "row",
+                   "args": [
+                    {
+                     "gap": 16,
+                     "justify": "between"
+                    },
+                    [
+                     {
+                      "type": "text",
+                      "args": [
+                       "window.rolling",
+                       {
+                        "color": "text-base",
+                        "size": 12
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "args": [
+                       "left{\"percent\":5}",
+                       {
+                        "color": "status-danger",
+                        "size": 12,
+                        "tabular": true,
+                        "textAlign": "end"
+                       }
+                      ]
+                     }
+                    ]
+                   ]
+                  },
+                  {
+                   "type": "progressBar",
+                   "args": [
+                    {
+                     "height": 4,
+                     "max": 100,
+                     "tone": "danger",
+                     "value": 5,
+                     "w": "full"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "row",
+                   "args": [
+                    {
+                     "gap": 16,
+                     "justify": "between"
+                    },
+                    [
+                     {
+                      "type": "text",
+                      "args": [
+                       "pace.ahead",
+                       {
+                        "color": "text-weaker",
+                        "size": 11
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "args": [
+                       "resets.in{\"duration\":\"1h\"}",
+                       {
+                        "color": "text-weaker",
+                        "size": 11
+                       }
+                      ]
+                     }
+                    ]
+                   ]
+                  }
+                 ]
+                ]
+               },
+               {
+                "type": "col",
+                "args": [
+                 {
+                  "gap": 4,
+                  "key": "weekly"
+                 },
+                 [
+                  {
+                   "type": "row",
+                   "args": [
+                    {
+                     "gap": 16,
+                     "justify": "between"
+                    },
+                    [
+                     {
+                      "type": "text",
+                      "args": [
+                       "window.weekly",
+                       {
+                        "color": "text-base",
+                        "size": 12
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "args": [
+                       "left{\"percent\":89}",
+                       {
+                        "color": "text-strong",
+                        "size": 12,
+                        "tabular": true,
+                        "textAlign": "end"
+                       }
+                      ]
+                     }
+                    ]
+                   ]
+                  },
+                  {
+                   "type": "progressBar",
+                   "args": [
+                    {
+                     "height": 4,
+                     "max": 100,
+                     "tone": "neutral",
+                     "value": 89,
+                     "w": "full"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "row",
+                   "args": [
+                    {
+                     "gap": 16,
+                     "justify": "between"
+                    },
+                    [
+                     {
+                      "type": "text",
+                      "args": [
+                       "pace.under",
+                       {
+                        "color": "text-weaker",
+                        "size": 11
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "args": [
+                       "resets.in{\"duration\":\"2d\"}",
+                       {
+                        "color": "text-weaker",
+                        "size": 11
+                       }
+                      ]
+                     }
+                    ]
+                   ]
+                  }
+                 ]
+                ]
+               }
+              ]
+             ]
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "gap": 6,
+         "justify": "end",
+         "pb": 12,
+         "pt": 10,
+         "px": 12,
+         "w": "full",
+         "wrap": true
+        },
+        [
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-quota-details",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "chip.details",
+            "variant": "ghost-muted"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-quota-report",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "chip.report",
+            "variant": "neutral"
+           }
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  ]
+ ]
+}

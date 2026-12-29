@@ -1,0 +1,44 @@
+{
+ "type": "row",
+ "args": [
+  {
+   "align": "center"
+  },
+  [
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "center",
+      "focusable": true,
+      "gap": 6,
+      "h": 28,
+      "help": "chip.title\nwindow.rolling: left{\"percent\":90} · resets.in{\"duration\":\"1h\"}\nwindow.weekly: left{\"percent\":45} · resets.in{\"duration\":\"4d\"}\nwindow.monthly: left{\"percent\":70} · resets.in{\"duration\":\"20d\"}",
+      "hover": "surface-hover",
+      "key": "gu-quota-s1",
+      "label": "chip.title",
+      "onPress": "[fn]",
+      "press": "surface-press",
+      "px": 6,
+      "radius": 6,
+      "role": "button"
+     },
+     [
+      {
+       "type": "text",
+       "args": [
+        "70%",
+        {
+         "color": "status-warning",
+         "noWrap": true,
+         "size": 12,
+         "tabular": true
+        }
+       ]
+      }
+     ]
+    ]
+   }
+  ]
+ ]
+}

@@ -1,0 +1,369 @@
+{
+ "type": "box",
+ "args": [
+  {
+   "border": "border-weak",
+   "fill": "surface-1",
+   "radius": 12,
+   "shadow": "floating"
+  },
+  [
+   {
+    "type": "col",
+    "args": [
+     {
+      "pad": 14
+     },
+     [
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 12
+        },
+        [
+         {
+          "type": "col",
+          "args": [
+           {
+            "gap": 4,
+            "key": "gu-turn"
+           },
+           [
+            {
+             "type": "row",
+             "args": [
+              {
+               "align": "center",
+               "gap": 6
+              },
+              [
+               {
+                "type": "icon",
+                "args": [
+                 "gauge",
+                 {
+                  "color": "icon-weak"
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "stats.recent",
+                 {
+                  "color": "text-weak",
+                  "grow": 1,
+                  "minW": 0,
+                  "shrink": true,
+                  "size": 12,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "stats.counts{\"turns\":1,\"steps\":2}",
+                 {
+                  "color": "text-weaker",
+                  "noWrap": true,
+                  "size": 11
+                 }
+                ]
+               }
+              ]
+             ]
+            },
+            {
+             "type": "row",
+             "args": [
+              {
+               "align": "center",
+               "gap": 12,
+               "justify": "between"
+              },
+              [
+               {
+                "type": "row",
+                "args": [
+                 {
+                  "align": "end",
+                  "gap": 6
+                 },
+                 [
+                  {
+                   "type": "text",
+                   "args": [
+                    "160",
+                    {
+                     "color": "text-strong",
+                     "lineHeight": 34,
+                     "noWrap": true,
+                     "size": 30,
+                     "tabular": true,
+                     "weight": "semibold"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "text",
+                   "args": [
+                    "stats.tpsUnit",
+                    {
+                     "color": "text-weak",
+                     "pb": 5,
+                     "size": 13
+                    }
+                   ]
+                  }
+                 ]
+                ]
+               }
+              ]
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "stats.vsAbove{\"percent\":23}",
+              {
+               "color": "text-weak",
+               "size": 11,
+               "wrap": true
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "row",
+          "args": [
+           {
+            "align": "start",
+            "gap": 12
+           },
+           [
+            {
+             "type": "col",
+             "args": [
+              {
+               "gap": 3,
+               "grow": 1,
+               "key": "turn-avg",
+               "minW": 0,
+               "shrink": true,
+               "w": 0
+              },
+              [
+               {
+                "type": "text",
+                "args": [
+                 "stats.cellTurn",
+                 {
+                  "color": "text-weak",
+                  "size": 11,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "130",
+                 {
+                  "color": "text-strong",
+                  "noWrap": true,
+                  "size": 12,
+                  "tabular": true,
+                  "weight": "semibold"
+                 }
+                ]
+               }
+              ]
+             ]
+            },
+            {
+             "type": "col",
+             "args": [
+              {
+               "gap": 3,
+               "grow": 1,
+               "key": "session-avg",
+               "minW": 0,
+               "shrink": true,
+               "w": 0
+              },
+              [
+               {
+                "type": "text",
+                "args": [
+                 "stats.cellSession",
+                 {
+                  "color": "text-weak",
+                  "size": 11,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "130",
+                 {
+                  "color": "text-strong",
+                  "noWrap": true,
+                  "size": 12,
+                  "tabular": true,
+                  "weight": "semibold"
+                 }
+                ]
+               }
+              ]
+             ]
+            },
+            {
+             "type": "col",
+             "args": [
+              {
+               "gap": 3,
+               "grow": 1,
+               "key": "turn-peak",
+               "minW": 0,
+               "shrink": true,
+               "w": 0
+              },
+              [
+               {
+                "type": "text",
+                "args": [
+                 "stats.peak",
+                 {
+                  "color": "text-weak",
+                  "size": 11,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "160",
+                 {
+                  "color": "text-strong",
+                  "noWrap": true,
+                  "size": 12,
+                  "tabular": true,
+                  "weight": "semibold"
+                 }
+                ]
+               }
+              ]
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "divider",
+          "args": []
+         },
+         {
+          "type": "row",
+          "args": [
+           {
+            "align": "start",
+            "gap": 12
+           },
+           [
+            {
+             "type": "col",
+             "args": [
+              {
+               "gap": 3,
+               "grow": 1,
+               "key": "ttft",
+               "minW": 0,
+               "shrink": true,
+               "w": 0
+              },
+              [
+               {
+                "type": "text",
+                "args": [
+                 "stats.cellFirst",
+                 {
+                  "color": "text-weak",
+                  "size": 11,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "0.5s",
+                 {
+                  "color": "text-strong",
+                  "noWrap": true,
+                  "size": 12,
+                  "tabular": true,
+                  "weight": "semibold"
+                 }
+                ]
+               }
+              ]
+             ]
+            },
+            {
+             "type": "col",
+             "args": [
+              {
+               "gap": 3,
+               "grow": 1,
+               "key": "llm",
+               "minW": 0,
+               "shrink": true,
+               "w": 0
+              },
+              [
+               {
+                "type": "text",
+                "args": [
+                 "stats.cellModel",
+                 {
+                  "color": "text-weak",
+                  "size": 11,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "5.2s",
+                 {
+                  "color": "text-strong",
+                  "noWrap": true,
+                  "size": 12,
+                  "tabular": true,
+                  "weight": "semibold"
+                 }
+                ]
+               }
+              ]
+             ]
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  ]
+ ]
+}

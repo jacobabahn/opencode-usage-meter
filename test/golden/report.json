@@ -1,0 +1,2830 @@
+{
+ "type": "col",
+ "args": [
+  {
+   "gap": 14,
+   "pb": 24
+  },
+  [
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "center",
+      "gap": 6,
+      "w": "full"
+     },
+     [
+      {
+       "type": "text",
+       "args": [
+        "report.title",
+        {
+         "color": "text-weak",
+         "size": 12
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "args": [
+        "/",
+        {
+         "color": "text-weaker",
+         "size": 11
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "args": [
+        "report.breadcrumb.provider",
+        {
+         "color": "text-base",
+         "size": 13,
+         "weight": "medium"
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "center",
+      "gap": 8,
+      "wrap": true
+     },
+     [
+      {
+       "type": "row",
+       "args": [
+        {
+         "fill": "surface-2",
+         "gap": 2,
+         "key": "gu-source",
+         "pad": 2,
+         "radius": 8
+        },
+        [
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-source:all",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.source.all",
+            "variant": "ghost-muted"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-source:local",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.source.local",
+            "variant": "neutral"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-source:console",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.source.console",
+            "variant": "ghost-muted"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "fill": "surface-2",
+         "gap": 2,
+         "key": "gu-range",
+         "pad": 2,
+         "radius": 8
+        },
+        [
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-range:day",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.range.day",
+            "variant": "ghost-muted"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-range:week",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.range.week",
+            "variant": "ghost-muted"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-range:month",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.range.month",
+            "variant": "neutral"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-range:quarter",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.range.quarter",
+            "variant": "ghost-muted"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "fill": "surface-2",
+         "gap": 2,
+         "key": "gu-view",
+         "pad": 2,
+         "radius": 8
+        },
+        [
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-view:cost",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.view.cost",
+            "variant": "ghost-muted"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-view:tokens",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.view.tokens",
+            "variant": "neutral"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-view:limits",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.view.limits",
+            "variant": "ghost-muted"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "iconButton",
+       "args": [
+        {
+         "disabled": false,
+         "help": "refresh",
+         "icon": "refresh",
+         "key": "gu-refresh",
+         "label": "refresh",
+         "onPress": "[fn]"
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "divider",
+    "args": []
+   },
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "start",
+      "border": "status-warning",
+      "fill": "status-warning-bg",
+      "gap": 10,
+      "key": "gu-bannerreport.breadcrumb.provider",
+      "pad": 10,
+      "radius": 8
+     },
+     [
+      {
+       "type": "icon",
+       "args": [
+        "warning",
+        {
+         "color": "status-warning",
+         "size": 16
+        }
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 2,
+         "grow": 1,
+         "minW": 0,
+         "shrink": true
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.breadcrumb.provider: banner.close{\"window\":\"window.weekly.adj\"}",
+           {
+            "color": "text-strong",
+            "size": 12,
+            "weight": "semibold",
+            "wrap": true
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "banner.close.body{\"percent\":55,\"duration\":\"2d 10h\"}",
+           {
+            "color": "text-weak",
+            "size": 11.5,
+            "wrap": true
+           }
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "start",
+      "border": "status-warning",
+      "fill": "status-warning-bg",
+      "gap": 10,
+      "key": "gu-bannerclaude.name",
+      "pad": 10,
+      "radius": 8
+     },
+     [
+      {
+       "type": "icon",
+       "args": [
+        "warning",
+        {
+         "color": "status-warning",
+         "size": 16
+        }
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 2,
+         "grow": 1,
+         "minW": 0,
+         "shrink": true
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "claude.name: banner.close{\"window\":\"window.weekly.adj\"}",
+           {
+            "color": "text-strong",
+            "size": 12,
+            "weight": "semibold",
+            "wrap": true
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "banner.close.body{\"percent\":80,\"duration\":\"1d\"}",
+           {
+            "color": "text-weak",
+            "size": 11.5,
+            "wrap": true
+           }
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "start",
+      "border": "status-warning",
+      "fill": "status-warning-bg",
+      "gap": 10,
+      "key": "gu-bannergpt.name",
+      "pad": 10,
+      "radius": 8
+     },
+     [
+      {
+       "type": "icon",
+       "args": [
+        "warning",
+        {
+         "color": "status-warning",
+         "size": 16
+        }
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 2,
+         "grow": 1,
+         "minW": 0,
+         "shrink": true
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "gpt.name: banner.close{\"window\":\"window.rolling.adj\"}",
+           {
+            "color": "text-strong",
+            "size": 12,
+            "weight": "semibold",
+            "wrap": true
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "banner.close.body{\"percent\":95,\"duration\":\"13m\"}",
+           {
+            "color": "text-weak",
+            "size": 11.5,
+            "wrap": true
+           }
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "col",
+    "args": [
+     {
+      "gap": 10,
+      "opacity": 1
+     },
+     [
+      {
+       "type": "metric",
+       "args": [
+        {
+         "color": "text-strong",
+         "size": 46,
+         "text": "14.9K",
+         "value": 14950,
+         "weight": "semibold"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "args": [
+        "report.sessions{\"count\":2} · report.prompts{\"count\":4}",
+        {
+         "color": "text-weak",
+         "size": 12,
+         "wrap": true
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "col",
+    "args": [
+     {
+      "gap": 10,
+      "opacity": 1,
+      "w": "full"
+     },
+     [
+      {
+       "type": "row",
+       "args": [
+        {
+         "align": "center",
+         "gap": 24,
+         "justify": "between",
+         "w": "full",
+         "wrap": true
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.chart.tokens.daily",
+           {
+            "color": "text-strong",
+            "size": 13,
+            "weight": "semibold"
+           }
+          ]
+         },
+         {
+          "type": "row",
+          "args": [
+           {
+            "gap": 14,
+            "wrap": true
+           },
+           [
+            {
+             "type": "row",
+             "args": [
+              {
+               "align": "center",
+               "gap": 6,
+               "key": "gpt"
+              },
+              [
+               {
+                "type": "box",
+                "args": [
+                 {
+                  "fill": "avatar-green",
+                  "h": 8,
+                  "radius": 4,
+                  "w": 8
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "gpt.name",
+                 {
+                  "color": "text-weak",
+                  "size": 12
+                 }
+                ]
+               }
+              ]
+             ]
+            },
+            {
+             "type": "row",
+             "args": [
+              {
+               "align": "center",
+               "gap": 6,
+               "key": "opencode"
+              },
+              [
+               {
+                "type": "box",
+                "args": [
+                 {
+                  "fill": "status-info",
+                  "h": 8,
+                  "radius": 4,
+                  "w": 8
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "provider.opencode",
+                 {
+                  "color": "text-weak",
+                  "size": 12
+                 }
+                ]
+               }
+              ]
+             ]
+            },
+            {
+             "type": "row",
+             "args": [
+              {
+               "align": "center",
+               "gap": 6,
+               "key": "claude"
+              },
+              [
+               {
+                "type": "box",
+                "args": [
+                 {
+                  "fill": "avatar-orange",
+                  "h": 8,
+                  "radius": 4,
+                  "w": 8
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "claude.name",
+                 {
+                  "color": "text-weak",
+                  "size": 12
+                 }
+                ]
+               }
+              ]
+             ]
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 6,
+         "w": "full"
+        },
+        [
+         {
+          "type": "row",
+          "args": [
+           {
+            "gap": 8,
+            "h": 300,
+            "w": "full"
+           },
+           [
+            {
+             "type": "col",
+             "args": [
+              {
+               "align": "end",
+               "h": 300,
+               "justify": "between",
+               "py": 1,
+               "w": 52
+              },
+              [
+               {
+                "type": "text",
+                "args": [
+                 "6K",
+                 {
+                  "color": "text-weaker",
+                  "size": 11,
+                  "textAlign": "end"
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "4K",
+                 {
+                  "color": "text-weaker",
+                  "size": 11,
+                  "textAlign": "end"
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "2K",
+                 {
+                  "color": "text-weaker",
+                  "size": 11,
+                  "textAlign": "end"
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "0",
+                 {
+                  "color": "text-weaker",
+                  "size": 11,
+                  "textAlign": "end"
+                 }
+                ]
+               }
+              ]
+             ]
+            },
+            {
+             "type": "box",
+             "args": [
+              {
+               "grow": 1,
+               "h": 300
+              },
+              [
+               {
+                "type": "image",
+                "args": [
+                 {
+                  "fit": "fill",
+                  "h": 300,
+                  "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"880\" height=\"300\" viewBox=\"0 0 880 300\"><line x1=\"0\" x2=\"880\" y1=\"292.00\" y2=\"292.00\" stroke=\"#112233\" stroke-opacity=\"0.26666666666666666\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><line x1=\"0\" x2=\"880\" y1=\"197.33\" y2=\"197.33\" stroke=\"#112233\" stroke-opacity=\"0.26666666666666666\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><line x1=\"0\" x2=\"880\" y1=\"102.67\" y2=\"102.67\" stroke=\"#112233\" stroke-opacity=\"0.26666666666666666\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><line x1=\"0\" x2=\"880\" y1=\"8.00\" y2=\"8.00\" stroke=\"#112233\" stroke-opacity=\"0.26666666666666666\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#112233\" stop-opacity=\"0.34\"/><stop offset=\"1\" stop-color=\"#112233\" stop-opacity=\"0\"/></linearGradient></defs><path d=\"M0.00,43.50C10.11,43.50,20.23,43.50,30.34,43.50C40.46,43.50,50.57,43.50,60.69,43.50C70.80,43.50,80.92,43.50,91.03,43.50C101.15,43.50,111.26,43.50,121.38,43.50C131.49,43.50,141.61,43.50,151.72,43.50C161.84,43.50,171.95,43.50,182.07,43.50C192.18,43.50,202.30,43.50,212.41,43.50C222.53,43.50,232.64,43.50,242.76,43.50C252.87,43.50,262.99,43.50,273.10,43.50C283.22,43.50,293.33,43.50,303.45,43.50C313.56,43.50,323.68,43.50,333.79,43.50C343.91,43.50,354.02,43.50,364.14,43.50C374.25,43.50,384.37,43.50,394.48,43.50C404.60,43.50,414.71,43.50,424.83,43.50C434.94,43.50,445.06,43.50,455.17,43.50C465.29,43.50,475.40,43.50,485.52,43.50C495.63,43.50,505.75,43.50,515.86,43.50C525.98,43.50,536.09,43.50,546.21,43.50C556.32,43.50,566.44,43.50,576.55,43.50C586.67,43.50,596.78,43.50,606.90,43.50C617.01,43.50,627.13,43.50,637.24,43.50C647.36,43.50,657.47,43.50,667.59,43.50C677.70,43.50,687.82,43.50,697.93,43.50C708.05,43.50,718.16,43.50,728.28,43.50C738.39,43.50,748.51,43.50,758.62,43.50C768.74,43.50,778.85,43.50,788.97,43.50C799.08,43.50,809.20,43.50,819.31,43.50C829.43,43.50,839.54,43.50,849.66,43.50C859.77,43.50,869.89,43.50,880.00,43.50L880.00,292.00L0.00,292.00Z\" fill=\"url(#g)\"/><path d=\"M0.00,71.90C10.11,71.90,20.23,71.90,30.34,71.90C40.46,71.90,50.57,71.90,60.69,71.90C70.80,71.90,80.92,71.90,91.03,71.90C101.15,71.90,111.26,71.90,121.38,71.90C131.49,71.90,141.61,71.90,151.72,71.90C161.84,71.90,171.95,71.90,182.07,71.90C192.18,71.90,202.30,71.90,212.41,71.90C222.53,71.90,232.64,71.90,242.76,71.90C252.87,71.90,262.99,71.90,273.10,71.90C283.22,71.90,293.33,71.90,303.45,71.90C313.56,71.90,323.68,71.90,333.79,71.90C343.91,71.90,354.02,71.90,364.14,71.90C374.25,71.90,384.37,71.90,394.48,71.90C404.60,71.90,414.71,71.90,424.83,71.90C434.94,71.90,445.06,71.90,455.17,71.90C465.29,71.90,475.40,71.90,485.52,71.90C495.63,71.90,505.75,71.90,515.86,71.90C525.98,71.90,536.09,71.90,546.21,71.90C556.32,71.90,566.44,71.90,576.55,71.90C586.67,71.90,596.78,71.90,606.90,71.90C617.01,71.90,627.13,71.90,637.24,71.90C647.36,71.90,657.47,71.90,667.59,71.90C677.70,71.90,687.82,71.90,697.93,71.90C708.05,71.90,718.16,71.90,728.28,71.90C738.39,71.90,748.51,71.90,758.62,71.90C768.74,71.90,778.85,71.90,788.97,71.90C799.08,71.90,809.20,71.90,819.31,71.90C829.43,71.90,839.54,71.90,849.66,71.90C859.77,71.90,869.89,71.90,880.00,71.90\" fill=\"none\" stroke=\"#112233\" stroke-opacity=\"1\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0.00,52.97C10.11,52.97,20.23,52.97,30.34,52.97C40.46,52.97,50.57,52.97,60.69,52.97C70.80,52.97,80.92,52.97,91.03,52.97C101.15,52.97,111.26,52.97,121.38,52.97C131.49,52.97,141.61,52.97,151.72,52.97C161.84,52.97,171.95,52.97,182.07,52.97C192.18,52.97,202.30,52.97,212.41,52.97C222.53,52.97,232.64,52.97,242.76,52.97C252.87,52.97,262.99,52.97,273.10,52.97C283.22,52.97,293.33,52.97,303.45,52.97C313.56,52.97,323.68,52.97,333.79,52.97C343.91,52.97,354.02,52.97,364.14,52.97C374.25,52.97,384.37,52.97,394.48,52.97C404.60,52.97,414.71,52.97,424.83,52.97C434.94,52.97,445.06,52.97,455.17,52.97C465.29,52.97,475.40,52.97,485.52,52.97C495.63,52.97,505.75,52.97,515.86,52.97C525.98,52.97,536.09,52.97,546.21,52.97C556.32,52.97,566.44,52.97,576.55,52.97C586.67,52.97,596.78,52.97,606.90,52.97C617.01,52.97,627.13,52.97,637.24,52.97C647.36,52.97,657.47,52.97,667.59,52.97C677.70,52.97,687.82,52.97,697.93,52.97C708.05,52.97,718.16,52.97,728.28,52.97C738.39,52.97,748.51,52.97,758.62,52.97C768.74,52.97,778.85,52.97,788.97,52.97C799.08,52.97,809.20,52.97,819.31,52.97C829.43,52.97,839.54,52.97,849.66,52.97C859.77,52.97,869.89,52.97,880.00,52.97\" fill=\"none\" stroke=\"#112233\" stroke-opacity=\"1\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0.00,43.50C10.11,43.50,20.23,43.50,30.34,43.50C40.46,43.50,50.57,43.50,60.69,43.50C70.80,43.50,80.92,43.50,91.03,43.50C101.15,43.50,111.26,43.50,121.38,43.50C131.49,43.50,141.61,43.50,151.72,43.50C161.84,43.50,171.95,43.50,182.07,43.50C192.18,43.50,202.30,43.50,212.41,43.50C222.53,43.50,232.64,43.50,242.76,43.50C252.87,43.50,262.99,43.50,273.10,43.50C283.22,43.50,293.33,43.50,303.45,43.50C313.56,43.50,323.68,43.50,333.79,43.50C343.91,43.50,354.02,43.50,364.14,43.50C374.25,43.50,384.37,43.50,394.48,43.50C404.60,43.50,414.71,43.50,424.83,43.50C434.94,43.50,445.06,43.50,455.17,43.50C465.29,43.50,475.40,43.50,485.52,43.50C495.63,43.50,505.75,43.50,515.86,43.50C525.98,43.50,536.09,43.50,546.21,43.50C556.32,43.50,566.44,43.50,576.55,43.50C586.67,43.50,596.78,43.50,606.90,43.50C617.01,43.50,627.13,43.50,637.24,43.50C647.36,43.50,657.47,43.50,667.59,43.50C677.70,43.50,687.82,43.50,697.93,43.50C708.05,43.50,718.16,43.50,728.28,43.50C738.39,43.50,748.51,43.50,758.62,43.50C768.74,43.50,778.85,43.50,788.97,43.50C799.08,43.50,809.20,43.50,819.31,43.50C829.43,43.50,839.54,43.50,849.66,43.50C859.77,43.50,869.89,43.50,880.00,43.50\" fill=\"none\" stroke=\"#112233\" stroke-opacity=\"1\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+                  "label": "report.total",
+                  "w": "full"
+                 }
+                ]
+               },
+               {
+                "type": "row",
+                "args": [
+                 {
+                  "pin": {
+                   "bottom": 0,
+                   "left": 0,
+                   "right": 0,
+                   "top": 0
+                  }
+                 },
+                 [
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 0.5,
+                     "h": "full",
+                     "key": "1",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "2",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "3",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "4",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "5",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "6",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "7",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "8",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "9",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "10",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "11",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "12",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "13",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "14",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "15",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "16",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "17",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "18",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "19",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "20",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "21",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "22",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "23",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "24",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "25",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "26",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "27",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "28",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "29",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 0.5,
+                     "h": "full",
+                     "key": "30",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  }
+                 ]
+                ]
+               }
+              ]
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "row",
+          "args": [
+           {
+            "justify": "between",
+            "pl": 60,
+            "w": "full"
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "MONTHDAY:2026-11-22T00:00:00.000Z",
+              {
+               "color": "text-weaker",
+               "size": 11
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "MONTHDAY:2026-12-06T00:00:00.000Z",
+              {
+               "color": "text-weaker",
+               "size": 11
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "MONTHDAY:2026-12-21T00:00:00.000Z",
+              {
+               "color": "text-weaker",
+               "size": 11
+              }
+             ]
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "divider",
+    "args": []
+   },
+   {
+    "type": "text",
+    "args": [
+     "report.totals",
+     {
+      "color": "text-strong",
+      "size": 13,
+      "weight": "semibold"
+     }
+    ]
+   },
+   {
+    "type": "row",
+    "args": [
+     {
+      "gap": 10,
+      "wrap": true
+     },
+     [
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 4,
+         "key": "report.processed",
+         "w": 170
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.processed",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "14.9K",
+           {
+            "color": "text-strong",
+            "size": 20,
+            "tabular": true,
+            "weight": "semibold"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 4,
+         "key": "report.cached",
+         "w": 170
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.cached",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "12K",
+           {
+            "color": "text-strong",
+            "size": 20,
+            "tabular": true,
+            "weight": "semibold"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 4,
+         "key": "report.uncached",
+         "w": 170
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.uncached",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "1.9K",
+           {
+            "color": "text-strong",
+            "size": 20,
+            "tabular": true,
+            "weight": "semibold"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 4,
+         "key": "report.output",
+         "w": 170
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.output",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "750",
+           {
+            "color": "text-strong",
+            "size": 20,
+            "tabular": true,
+            "weight": "semibold"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 4,
+         "help": "report.value.hint\n\nreport.unpricedTokens{\"tokens\":\"5.3K\"}",
+         "key": "report.value",
+         "w": 170
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.value",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "0.0094",
+           {
+            "color": "text-strong",
+            "size": 20,
+            "tabular": true,
+            "weight": "semibold"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 4,
+         "help": "report.savings.hint",
+         "key": "report.savings",
+         "w": 170
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.savings",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "0.0188",
+           {
+            "color": "text-strong",
+            "size": 20,
+            "tabular": true,
+            "weight": "semibold"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 4,
+         "help": "report.cacheHitRate.hint",
+         "key": "report.cacheHitRate",
+         "w": 170
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.cacheHitRate",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "84.5%",
+           {
+            "color": "text-strong",
+            "size": 20,
+            "tabular": true,
+            "weight": "semibold"
+           }
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "divider",
+    "args": []
+   },
+   {
+    "type": "text",
+    "args": [
+     "report.types",
+     {
+      "color": "text-strong",
+      "size": 13,
+      "weight": "semibold"
+     }
+    ]
+   },
+   {
+    "type": "col",
+    "args": [
+     {
+      "gap": 8
+     },
+     [
+      {
+       "type": "row",
+       "args": [
+        {
+         "clip": true,
+         "gap": 2,
+         "h": 10,
+         "maxW": 640,
+         "radius": 5
+        },
+        [
+         {
+          "type": "box",
+          "args": [
+           {
+            "fill": "text-strong",
+            "grow": 127.09030100334448,
+            "h": 10,
+            "help": "report.type.input: 1.9k",
+            "key": "input",
+            "opacity": 0.78
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "fill": "text-strong",
+            "grow": 802.6755852842809,
+            "h": 10,
+            "help": "report.type.cache: 12k",
+            "key": "cache",
+            "opacity": 0.34
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "fill": "text-strong",
+            "grow": 20.066889632107024,
+            "h": 10,
+            "help": "report.type.write: 300",
+            "key": "write",
+            "opacity": 0.2
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "fill": "status-info",
+            "grow": 40.13377926421405,
+            "h": 10,
+            "help": "report.type.output: 600",
+            "key": "output",
+            "opacity": 1
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "fill": "status-info",
+            "grow": 10.033444816053512,
+            "h": 10,
+            "help": "report.type.reasoning: 150",
+            "key": "reasoning",
+            "opacity": 0.55
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "gap": 18,
+         "wrap": true
+        },
+        [
+         {
+          "type": "row",
+          "args": [
+           {
+            "align": "center",
+            "gap": 6,
+            "key": "input"
+           },
+           [
+            {
+             "type": "box",
+             "args": [
+              {
+               "fill": "text-strong",
+               "h": 8,
+               "opacity": 0.78,
+               "radius": 2,
+               "w": 8
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "report.type.input",
+              {
+               "color": "text-weak",
+               "size": 12
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "1.9K",
+              {
+               "color": "text-base",
+               "size": 13,
+               "tabular": true,
+               "weight": "medium"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "row",
+          "args": [
+           {
+            "align": "center",
+            "gap": 6,
+            "key": "cache"
+           },
+           [
+            {
+             "type": "box",
+             "args": [
+              {
+               "fill": "text-strong",
+               "h": 8,
+               "opacity": 0.34,
+               "radius": 2,
+               "w": 8
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "report.type.cache",
+              {
+               "color": "text-weak",
+               "size": 12
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "12K",
+              {
+               "color": "text-base",
+               "size": 13,
+               "tabular": true,
+               "weight": "medium"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "row",
+          "args": [
+           {
+            "align": "center",
+            "gap": 6,
+            "key": "write"
+           },
+           [
+            {
+             "type": "box",
+             "args": [
+              {
+               "fill": "text-strong",
+               "h": 8,
+               "opacity": 0.2,
+               "radius": 2,
+               "w": 8
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "report.type.write",
+              {
+               "color": "text-weak",
+               "size": 12
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "300",
+              {
+               "color": "text-base",
+               "size": 13,
+               "tabular": true,
+               "weight": "medium"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "row",
+          "args": [
+           {
+            "align": "center",
+            "gap": 6,
+            "key": "output"
+           },
+           [
+            {
+             "type": "box",
+             "args": [
+              {
+               "fill": "status-info",
+               "h": 8,
+               "opacity": 1,
+               "radius": 2,
+               "w": 8
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "report.type.output",
+              {
+               "color": "text-weak",
+               "size": 12
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "600",
+              {
+               "color": "text-base",
+               "size": 13,
+               "tabular": true,
+               "weight": "medium"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "row",
+          "args": [
+           {
+            "align": "center",
+            "gap": 6,
+            "key": "reasoning"
+           },
+           [
+            {
+             "type": "box",
+             "args": [
+              {
+               "fill": "status-info",
+               "h": 8,
+               "opacity": 0.55,
+               "radius": 2,
+               "w": 8
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "report.type.reasoning",
+              {
+               "color": "text-weak",
+               "size": 12
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "150",
+              {
+               "color": "text-base",
+               "size": 13,
+               "tabular": true,
+               "weight": "medium"
+              }
+             ]
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "divider",
+    "args": []
+   },
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "center",
+      "justify": "between"
+     },
+     [
+      {
+       "type": "text",
+       "args": [
+        "report.breakdown",
+        {
+         "color": "text-strong",
+         "size": 13,
+         "weight": "semibold"
+        }
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "fill": "surface-2",
+         "gap": 2,
+         "key": "gu-breakdown",
+         "pad": 2,
+         "radius": 8
+        },
+        [
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-breakdown:model",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.by.model",
+            "variant": "neutral"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-breakdown:day",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.by.day",
+            "variant": "ghost-muted"
+           }
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "col",
+    "args": [
+     {
+      "gap": 0
+     },
+     [
+      {
+       "type": "row",
+       "args": [
+        {
+         "align": "center",
+         "gap": 10,
+         "key": "head",
+         "py": 6
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "#",
+           {
+            "color": "text-weaker",
+            "size": 11,
+            "w": 24
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "grow": 1,
+            "minW": 0,
+            "shrink": true
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "report.col.model",
+              {
+               "color": "text-weaker",
+               "size": 11
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 90
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "report.col.value",
+              {
+               "color": "text-weaker",
+               "size": 11,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 64
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "report.col.share",
+              {
+               "color": "text-weaker",
+               "size": 11,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 72
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "report.col.tokens",
+              {
+               "color": "text-weaker",
+               "size": 11,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "align": "center",
+         "gap": 10,
+         "key": "gpt",
+         "py": 6
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "1",
+           {
+            "color": "text-weaker",
+            "size": 11,
+            "w": 24
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "grow": 1,
+            "minW": 0,
+            "shrink": true
+           },
+           [
+            {
+             "type": "col",
+             "args": [
+              {
+               "gap": 3
+              },
+              [
+               {
+                "type": "text",
+                "args": [
+                 "GPT",
+                 {
+                  "color": "text-base",
+                  "size": 13,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "gpt.name  ·  model.cacheHit{\"rate\":\"80.0%\"}",
+                 {
+                  "color": "text-weaker",
+                  "size": 11,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "row",
+                "args": [
+                 {
+                  "clip": true,
+                  "h": 3,
+                  "radius": 2,
+                  "w": "full"
+                 },
+                 [
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "fill": "avatar-green",
+                     "grow": 35.11705685618729,
+                     "h": 3
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "grow": 64.88304314381271,
+                     "h": 3
+                    }
+                   ]
+                  }
+                 ]
+                ]
+               }
+              ]
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 90
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "report.unpriced",
+              {
+               "color": "text-weak",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 64
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "35.1%",
+              {
+               "color": "text-weak",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 72
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "5.3k",
+              {
+               "color": "text-weak",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "align": "center",
+         "gap": 10,
+         "key": "ds",
+         "py": 6
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "2",
+           {
+            "color": "text-weaker",
+            "size": 11,
+            "w": 24
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "grow": 1,
+            "minW": 0,
+            "shrink": true
+           },
+           [
+            {
+             "type": "col",
+             "args": [
+              {
+               "gap": 3
+              },
+              [
+               {
+                "type": "text",
+                "args": [
+                 "DS",
+                 {
+                  "color": "text-base",
+                  "size": 13,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "provider.opencode  ·  model.cacheHit{\"rate\":\"83.3%\"}",
+                 {
+                  "color": "text-weaker",
+                  "size": 11,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "row",
+                "args": [
+                 {
+                  "clip": true,
+                  "h": 3,
+                  "radius": 2,
+                  "w": "full"
+                 },
+                 [
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "fill": "status-info",
+                     "grow": 33.77926421404682,
+                     "h": 3
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "grow": 66.22083578595318,
+                     "h": 3
+                    }
+                   ]
+                  }
+                 ]
+                ]
+               }
+              ]
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 90
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "0.0016",
+              {
+               "color": "text-base",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 64
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "33.8%",
+              {
+               "color": "text-weak",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 72
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "5k",
+              {
+               "color": "text-weak",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "align": "center",
+         "gap": 10,
+         "key": "opus",
+         "py": 6
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "3",
+           {
+            "color": "text-weaker",
+            "size": 11,
+            "w": 24
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "grow": 1,
+            "minW": 0,
+            "shrink": true
+           },
+           [
+            {
+             "type": "col",
+             "args": [
+              {
+               "gap": 3
+              },
+              [
+               {
+                "type": "text",
+                "args": [
+                 "Opus",
+                 {
+                  "color": "text-base",
+                  "size": 13,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "claude.name  ·  model.cacheHit{\"rate\":\"90.9%\"}",
+                 {
+                  "color": "text-weaker",
+                  "size": 11,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "row",
+                "args": [
+                 {
+                  "clip": true,
+                  "h": 3,
+                  "radius": 2,
+                  "w": "full"
+                 },
+                 [
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "fill": "avatar-orange",
+                     "grow": 31.103678929765888,
+                     "h": 3
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "grow": 68.89642107023411,
+                     "h": 3
+                    }
+                   ]
+                  }
+                 ]
+                ]
+               }
+              ]
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 90
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "0.0078",
+              {
+               "color": "text-base",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 64
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "31.1%",
+              {
+               "color": "text-weak",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 72
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "4.7k",
+              {
+               "color": "text-weak",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "text",
+    "args": [
+     "report.note stat.days{\"count\":3} · stat.streak{\"count\":2}",
+     {
+      "color": "text-weaker",
+      "size": 11,
+      "wrap": true
+     }
+    ]
+   },
+   {
+    "type": "divider",
+    "args": []
+   },
+   {
+    "type": "row",
+    "args": [
+     {
+      "fill": "surface-1",
+      "gap": 18,
+      "hover": "surface-hover",
+      "key": "gu-limits-strip",
+      "label": "report.view.limits",
+      "onPress": "[fn]",
+      "pad": 10,
+      "radius": 8,
+      "role": "button",
+      "wrap": true
+     },
+     [
+      {
+       "type": "row",
+       "args": [
+        {
+         "align": "center",
+         "gap": 6,
+         "key": "rolling"
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "window.rolling",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "used{\"percent\":10}",
+           {
+            "color": "text-base",
+            "size": 13,
+            "weight": "medium"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "resets.in{\"duration\":\"1h\"}",
+           {
+            "color": "text-weaker",
+            "size": 11
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "align": "center",
+         "gap": 6,
+         "key": "weekly"
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "window.weekly",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "used{\"percent\":55}",
+           {
+            "color": "status-warning",
+            "size": 13,
+            "weight": "medium"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "resets.in{\"duration\":\"4d\"}",
+           {
+            "color": "text-weaker",
+            "size": 11
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "align": "center",
+         "gap": 6,
+         "key": "monthly"
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "window.monthly",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "used{\"percent\":30}",
+           {
+            "color": "text-base",
+            "size": 13,
+            "weight": "medium"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "resets.in{\"duration\":\"20d\"}",
+           {
+            "color": "text-weaker",
+            "size": 11
+           }
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "settingsList",
+    "args": [
+     {
+      "key": "gu-display-chip",
+      "title": "display.chip"
+     },
+     [
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.showStatsChip.description",
+         "id": "show-stats-chip",
+         "title": "display.showStatsChip"
+        },
+        {
+         "type": "switch",
+         "args": [
+          {
+           "checked": true,
+           "key": "gu-show-stats-chip",
+           "label": "display.showStatsChip",
+           "onChange": "[fn]"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.showQuotaChip.description",
+         "id": "show-quota-chip",
+         "title": "display.showQuotaChip"
+        },
+        {
+         "type": "switch",
+         "args": [
+          {
+           "checked": true,
+           "key": "gu-show-quota-chip",
+           "label": "display.showQuotaChip",
+           "onChange": "[fn]"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.chipShows.description",
+         "id": "display",
+         "title": "display.chipShows"
+        },
+        {
+         "type": "select",
+         "args": [
+          {
+           "key": "gu-chip-shows",
+           "onChange": "[fn]",
+           "options": [
+            {
+             "label": "display.used",
+             "value": "used"
+            },
+            {
+             "label": "display.remaining",
+             "value": "remaining"
+            }
+           ],
+           "value": "remaining"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.number.description",
+         "id": "number",
+         "title": "display.number"
+        },
+        {
+         "type": "select",
+         "args": [
+          {
+           "key": "gu-chip-number",
+           "onChange": "[fn]",
+           "options": [
+            {
+             "label": "display.number.monthly",
+             "value": "monthly"
+            },
+            {
+             "label": "display.number.short",
+             "value": "short"
+            }
+           ],
+           "value": "monthly"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "settingsList",
+    "args": [
+     {
+      "key": "gu-display-titlebar",
+      "title": "display.titlebar"
+     },
+     [
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.titlebarMeters.description",
+         "id": "show-quota-titlebar",
+         "title": "display.titlebarMeters"
+        },
+        {
+         "type": "switch",
+         "args": [
+          {
+           "checked": false,
+           "key": "gu-show-quota-titlebar",
+           "label": "display.titlebarMeters",
+           "onChange": "[fn]"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "settingsList",
+    "args": [
+     {
+      "key": "gu-display-bottom",
+      "title": "display.sidebar"
+     },
+     [
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.showQuota.description",
+         "id": "quota",
+         "title": "sidebar.showQuota"
+        },
+        {
+         "type": "switch",
+         "args": [
+          {
+           "checked": true,
+           "key": "gu-show-quota",
+           "label": "sidebar.showQuota",
+           "onChange": "[fn]"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.sidebarShows.description",
+         "id": "quota-shows",
+         "title": "display.sidebarShows"
+        },
+        {
+         "type": "select",
+         "args": [
+          {
+           "disabled": false,
+           "key": "gu-sidebar-shows",
+           "onChange": "[fn]",
+           "options": [
+            {
+             "label": "display.used",
+             "value": "used"
+            },
+            {
+             "label": "display.remaining",
+             "value": "remaining"
+            }
+           ],
+           "value": "remaining"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.details.description",
+         "id": "details",
+         "title": "display.details"
+        },
+        {
+         "type": "button",
+         "args": [
+          {
+           "key": "gu-open-builtin",
+           "onPress": "[fn]",
+           "size": "small",
+           "text": "chip.details"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    ]
+   }
+  ]
+ ]
+}

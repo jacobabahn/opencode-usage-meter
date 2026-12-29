@@ -1,0 +1,15 @@
+{
+  "name": "opencode-usage-meter",
+  "private": true,
+  "description": "Usage Meter plugin for OpenCode Rune",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "lint": "eslint .",
+    "check": "npm run lint && npm run test && node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1"
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "type": "button",
+ "args": [
+  {
+   "disabled": false,
+   "key": "gu-export-csv",
+   "onPress": "[fn]",
+   "size": "small",
+   "text": "report.exportCsv",
+   "variant": "ghost"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "type": "row",
+ "args": [
+  {
+   "align": "center"
+  },
+  [
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "center",
+      "focusable": true,
+      "gap": 6,
+      "h": 28,
+      "help": "gpt.title\nwindow.rolling: left{\"percent\":5} · resets.in{\"duration\":\"1h\"}\nwindow.weekly: left{\"percent\":89} · resets.in{\"duration\":\"2d\"}",
+      "hover": "surface-hover",
+      "key": "gu-quota-s1",
+      "label": "gpt.title",
+      "onPress": "[fn]",
+      "press": "surface-press",
+      "px": 6,
+      "radius": 6,
+      "role": "button"
+     },
+     [
+      {
+       "type": "text",
+       "args": [
+        "gpt.chip.labelLeft{\"percent\":5}",
+        {
+         "color": "status-danger",
+         "noWrap": true,
+         "size": 12,
+         "tabular": true
+        }
+       ]
+      }
+     ]
+    ]
+   }
+  ]
+ ]
+}

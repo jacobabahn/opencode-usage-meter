@@ -1,0 +1,43 @@
+{
+ "type": "row",
+ "args": [
+  {
+   "align": "center"
+  },
+  [
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "center",
+      "focusable": true,
+      "h": 28,
+      "help": "stats.counts{\"turns\":1,\"steps\":2} · stats.speed{\"tps\":\"160.0\"}\nstats.recent: stats.speed{\"tps\":\"160.0\"}\nstats.turnAvg: stats.speed{\"tps\":\"130.0\"}\nstats.turnOutput: stats.tokens{\"tokens\":\"520\"}\nstats.peak: stats.speed{\"tps\":\"160.0\"}",
+      "hover": "surface-hover",
+      "key": "gu-stats-s1",
+      "label": "stats.counts{\"turns\":1,\"steps\":2} · stats.speed{\"tps\":\"160.0\"}",
+      "onPress": "[fn]",
+      "press": "surface-press",
+      "px": 6,
+      "radius": 6,
+      "role": "button"
+     },
+     [
+      {
+       "type": "text",
+       "args": [
+        "stats.speed{\"tps\":\"160.0\"}",
+        {
+         "color": "text-muted",
+         "noWrap": true,
+         "size": 12,
+         "tabular": true
+        }
+       ]
+      }
+     ]
+    ]
+   }
+  ]
+ ]
+}

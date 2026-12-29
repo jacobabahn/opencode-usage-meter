@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, tests and manifest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies, lint, test and check the manifest
+        shell: bash
+        run: |
+          # Tests use only Node built-ins and the stub host. Only lint and the manifest need ESLint.
+          trap 'wait' EXIT
+          node --test &
+          tests=$!
+          npm ci
+          node scripts/check.mjs &
+          manifest=$!
+          node_modules/.bin/eslint .
+          wait "$tests"
+          wait "$manifest"
+
+      - name: Check whitespace
+        run: git diff --check $(git hash-object -t tree /dev/null)

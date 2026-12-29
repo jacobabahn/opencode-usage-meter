@@ -1,0 +1,2771 @@
+{
+ "type": "col",
+ "args": [
+  {
+   "gap": 14,
+   "pb": 24
+  },
+  [
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "center",
+      "gap": 6,
+      "w": "full"
+     },
+     [
+      {
+       "type": "text",
+       "args": [
+        "report.title",
+        {
+         "color": "text-weak",
+         "size": 12
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "args": [
+        "/",
+        {
+         "color": "text-weaker",
+         "size": 11
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "args": [
+        "report.breadcrumb.provider",
+        {
+         "color": "text-base",
+         "size": 13,
+         "weight": "medium"
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "center",
+      "gap": 8,
+      "wrap": true
+     },
+     [
+      {
+       "type": "row",
+       "args": [
+        {
+         "fill": "surface-2",
+         "gap": 2,
+         "key": "gu-source",
+         "pad": 2,
+         "radius": 8
+        },
+        [
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-source:all",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.source.all",
+            "variant": "ghost-muted"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-source:local",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.source.local",
+            "variant": "neutral"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-source:console",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.source.console",
+            "variant": "ghost-muted"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "fill": "surface-2",
+         "gap": 2,
+         "key": "gu-range",
+         "pad": 2,
+         "radius": 8
+        },
+        [
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-range:day",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.range.day",
+            "variant": "ghost-muted"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-range:week",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.range.week",
+            "variant": "ghost-muted"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-range:month",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.range.month",
+            "variant": "neutral"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-range:quarter",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.range.quarter",
+            "variant": "ghost-muted"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "fill": "surface-2",
+         "gap": 2,
+         "key": "gu-view",
+         "pad": 2,
+         "radius": 8
+        },
+        [
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-view:cost",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.view.cost",
+            "variant": "neutral"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-view:tokens",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.view.tokens",
+            "variant": "ghost-muted"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-view:limits",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.view.limits",
+            "variant": "ghost-muted"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "iconButton",
+       "args": [
+        {
+         "disabled": false,
+         "help": "refresh",
+         "icon": "refresh",
+         "key": "gu-refresh",
+         "label": "refresh",
+         "onPress": "[fn]"
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "divider",
+    "args": []
+   },
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "start",
+      "border": "status-warning",
+      "fill": "status-warning-bg",
+      "gap": 10,
+      "key": "gu-bannerreport.breadcrumb.provider",
+      "pad": 10,
+      "radius": 8
+     },
+     [
+      {
+       "type": "icon",
+       "args": [
+        "warning",
+        {
+         "color": "status-warning",
+         "size": 16
+        }
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 2,
+         "grow": 1,
+         "minW": 0,
+         "shrink": true
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.breadcrumb.provider: banner.close{\"window\":\"window.weekly.adj\"}",
+           {
+            "color": "text-strong",
+            "size": 12,
+            "weight": "semibold",
+            "wrap": true
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "banner.close.body{\"percent\":55,\"duration\":\"2d 10h\"}",
+           {
+            "color": "text-weak",
+            "size": 11.5,
+            "wrap": true
+           }
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "start",
+      "border": "status-warning",
+      "fill": "status-warning-bg",
+      "gap": 10,
+      "key": "gu-bannerclaude.name",
+      "pad": 10,
+      "radius": 8
+     },
+     [
+      {
+       "type": "icon",
+       "args": [
+        "warning",
+        {
+         "color": "status-warning",
+         "size": 16
+        }
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 2,
+         "grow": 1,
+         "minW": 0,
+         "shrink": true
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "claude.name: banner.close{\"window\":\"window.weekly.adj\"}",
+           {
+            "color": "text-strong",
+            "size": 12,
+            "weight": "semibold",
+            "wrap": true
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "banner.close.body{\"percent\":80,\"duration\":\"1d\"}",
+           {
+            "color": "text-weak",
+            "size": 11.5,
+            "wrap": true
+           }
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "start",
+      "border": "status-warning",
+      "fill": "status-warning-bg",
+      "gap": 10,
+      "key": "gu-bannergpt.name",
+      "pad": 10,
+      "radius": 8
+     },
+     [
+      {
+       "type": "icon",
+       "args": [
+        "warning",
+        {
+         "color": "status-warning",
+         "size": 16
+        }
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 2,
+         "grow": 1,
+         "minW": 0,
+         "shrink": true
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "gpt.name: banner.close{\"window\":\"window.rolling.adj\"}",
+           {
+            "color": "text-strong",
+            "size": 12,
+            "weight": "semibold",
+            "wrap": true
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "banner.close.body{\"percent\":95,\"duration\":\"13m\"}",
+           {
+            "color": "text-weak",
+            "size": 11.5,
+            "wrap": true
+           }
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "col",
+    "args": [
+     {
+      "gap": 10,
+      "opacity": 1
+     },
+     [
+      {
+       "type": "metric",
+       "args": [
+        {
+         "color": "text-strong",
+         "size": 46,
+         "text": "0.0094",
+         "value": 0.0094,
+         "weight": "semibold"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "args": [
+        "report.sessions{\"count\":2} · report.prompts{\"count\":4}",
+        {
+         "color": "text-weak",
+         "size": 12,
+         "wrap": true
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "args": [
+        "report.unpricedTokens{\"tokens\":\"5.3K\"}",
+        {
+         "color": "text-weak",
+         "size": 12,
+         "wrap": true
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "col",
+    "args": [
+     {
+      "gap": 10,
+      "opacity": 1,
+      "w": "full"
+     },
+     [
+      {
+       "type": "row",
+       "args": [
+        {
+         "align": "center",
+         "gap": 24,
+         "justify": "between",
+         "w": "full",
+         "wrap": true
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.chart.cost.daily",
+           {
+            "color": "text-strong",
+            "size": 13,
+            "weight": "semibold"
+           }
+          ]
+         },
+         {
+          "type": "row",
+          "args": [
+           {
+            "gap": 14,
+            "wrap": true
+           },
+           [
+            {
+             "type": "row",
+             "args": [
+              {
+               "align": "center",
+               "gap": 6,
+               "key": "claude"
+              },
+              [
+               {
+                "type": "box",
+                "args": [
+                 {
+                  "fill": "avatar-orange",
+                  "h": 8,
+                  "radius": 4,
+                  "w": 8
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "claude.name",
+                 {
+                  "color": "text-weak",
+                  "size": 12
+                 }
+                ]
+               }
+              ]
+             ]
+            },
+            {
+             "type": "row",
+             "args": [
+              {
+               "align": "center",
+               "gap": 6,
+               "key": "opencode"
+              },
+              [
+               {
+                "type": "box",
+                "args": [
+                 {
+                  "fill": "status-info",
+                  "h": 8,
+                  "radius": 4,
+                  "w": 8
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "provider.opencode",
+                 {
+                  "color": "text-weak",
+                  "size": 12
+                 }
+                ]
+               }
+              ]
+             ]
+            },
+            {
+             "type": "row",
+             "args": [
+              {
+               "align": "center",
+               "gap": 6,
+               "key": "gpt"
+              },
+              [
+               {
+                "type": "box",
+                "args": [
+                 {
+                  "fill": "avatar-green",
+                  "h": 8,
+                  "radius": 4,
+                  "w": 8
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "gpt.name",
+                 {
+                  "color": "text-weak",
+                  "size": 12
+                 }
+                ]
+               }
+              ]
+             ]
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 6,
+         "w": "full"
+        },
+        [
+         {
+          "type": "row",
+          "args": [
+           {
+            "gap": 8,
+            "h": 300,
+            "w": "full"
+           },
+           [
+            {
+             "type": "col",
+             "args": [
+              {
+               "align": "end",
+               "h": 300,
+               "justify": "between",
+               "py": 1,
+               "w": 52
+              },
+              [
+               {
+                "type": "text",
+                "args": [
+                 "0.01",
+                 {
+                  "color": "text-weaker",
+                  "size": 11,
+                  "textAlign": "end"
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "0.005",
+                 {
+                  "color": "text-weaker",
+                  "size": 11,
+                  "textAlign": "end"
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "0",
+                 {
+                  "color": "text-weaker",
+                  "size": 11,
+                  "textAlign": "end"
+                 }
+                ]
+               }
+              ]
+             ]
+            },
+            {
+             "type": "box",
+             "args": [
+              {
+               "grow": 1,
+               "h": 300
+              },
+              [
+               {
+                "type": "image",
+                "args": [
+                 {
+                  "fit": "fill",
+                  "h": 300,
+                  "image": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"880\" height=\"300\" viewBox=\"0 0 880 300\"><line x1=\"0\" x2=\"880\" y1=\"292.00\" y2=\"292.00\" stroke=\"#112233\" stroke-opacity=\"0.26666666666666666\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><line x1=\"0\" x2=\"880\" y1=\"150.00\" y2=\"150.00\" stroke=\"#112233\" stroke-opacity=\"0.26666666666666666\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><line x1=\"0\" x2=\"880\" y1=\"8.00\" y2=\"8.00\" stroke=\"#112233\" stroke-opacity=\"0.26666666666666666\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#112233\" stop-opacity=\"0.34\"/><stop offset=\"1\" stop-color=\"#112233\" stop-opacity=\"0\"/></linearGradient></defs><path d=\"M0.00,70.48C10.11,70.48,20.23,70.48,30.34,70.48C40.46,70.48,50.57,70.48,60.69,70.48C70.80,70.48,80.92,70.48,91.03,70.48C101.15,70.48,111.26,70.48,121.38,70.48C131.49,70.48,141.61,70.48,151.72,70.48C161.84,70.48,171.95,70.48,182.07,70.48C192.18,70.48,202.30,70.48,212.41,70.48C222.53,70.48,232.64,70.48,242.76,70.48C252.87,70.48,262.99,70.48,273.10,70.48C283.22,70.48,293.33,70.48,303.45,70.48C313.56,70.48,323.68,70.48,333.79,70.48C343.91,70.48,354.02,70.48,364.14,70.48C374.25,70.48,384.37,70.48,394.48,70.48C404.60,70.48,414.71,70.48,424.83,70.48C434.94,70.48,445.06,70.48,455.17,70.48C465.29,70.48,475.40,70.48,485.52,70.48C495.63,70.48,505.75,70.48,515.86,70.48C525.98,70.48,536.09,70.48,546.21,70.48C556.32,70.48,566.44,70.48,576.55,70.48C586.67,70.48,596.78,70.48,606.90,70.48C617.01,70.48,627.13,70.48,637.24,70.48C647.36,70.48,657.47,70.48,667.59,70.48C677.70,70.48,687.82,70.48,697.93,70.48C708.05,70.48,718.16,70.48,728.28,70.48C738.39,70.48,748.51,70.48,758.62,70.48C768.74,70.48,778.85,70.48,788.97,70.48C799.08,70.48,809.20,70.48,819.31,70.48C829.43,70.48,839.54,70.48,849.66,70.48C859.77,70.48,869.89,70.48,880.00,70.48L880.00,292.00L0.00,292.00Z\" fill=\"url(#g)\"/><path d=\"M0.00,292.00C10.11,292.00,20.23,292.00,30.34,292.00C40.46,292.00,50.57,292.00,60.69,292.00C70.80,292.00,80.92,292.00,91.03,292.00C101.15,292.00,111.26,292.00,121.38,292.00C131.49,292.00,141.61,292.00,151.72,292.00C161.84,292.00,171.95,292.00,182.07,292.00C192.18,292.00,202.30,292.00,212.41,292.00C222.53,292.00,232.64,292.00,242.76,292.00C252.87,292.00,262.99,292.00,273.10,292.00C283.22,292.00,293.33,292.00,303.45,292.00C313.56,292.00,323.68,292.00,333.79,292.00C343.91,292.00,354.02,292.00,364.14,292.00C374.25,292.00,384.37,292.00,394.48,292.00C404.60,292.00,414.71,292.00,424.83,292.00C434.94,292.00,445.06,292.00,455.17,292.00C465.29,292.00,475.40,292.00,485.52,292.00C495.63,292.00,505.75,292.00,515.86,292.00C525.98,292.00,536.09,292.00,546.21,292.00C556.32,292.00,566.44,292.00,576.55,292.00C586.67,292.00,596.78,292.00,606.90,292.00C617.01,292.00,627.13,292.00,637.24,292.00C647.36,292.00,657.47,292.00,667.59,292.00C677.70,292.00,687.82,292.00,697.93,292.00C708.05,292.00,718.16,292.00,728.28,292.00C738.39,292.00,748.51,292.00,758.62,292.00C768.74,292.00,778.85,292.00,788.97,292.00C799.08,292.00,809.20,292.00,819.31,292.00C829.43,292.00,839.54,292.00,849.66,292.00C859.77,292.00,869.89,292.00,880.00,292.00\" fill=\"none\" stroke=\"#112233\" stroke-opacity=\"1\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0.00,246.56C10.11,246.56,20.23,246.56,30.34,246.56C40.46,246.56,50.57,246.56,60.69,246.56C70.80,246.56,80.92,246.56,91.03,246.56C101.15,246.56,111.26,246.56,121.38,246.56C131.49,246.56,141.61,246.56,151.72,246.56C161.84,246.56,171.95,246.56,182.07,246.56C192.18,246.56,202.30,246.56,212.41,246.56C222.53,246.56,232.64,246.56,242.76,246.56C252.87,246.56,262.99,246.56,273.10,246.56C283.22,246.56,293.33,246.56,303.45,246.56C313.56,246.56,323.68,246.56,333.79,246.56C343.91,246.56,354.02,246.56,364.14,246.56C374.25,246.56,384.37,246.56,394.48,246.56C404.60,246.56,414.71,246.56,424.83,246.56C434.94,246.56,445.06,246.56,455.17,246.56C465.29,246.56,475.40,246.56,485.52,246.56C495.63,246.56,505.75,246.56,515.86,246.56C525.98,246.56,536.09,246.56,546.21,246.56C556.32,246.56,566.44,246.56,576.55,246.56C586.67,246.56,596.78,246.56,606.90,246.56C617.01,246.56,627.13,246.56,637.24,246.56C647.36,246.56,657.47,246.56,667.59,246.56C677.70,246.56,687.82,246.56,697.93,246.56C708.05,246.56,718.16,246.56,728.28,246.56C738.39,246.56,748.51,246.56,758.62,246.56C768.74,246.56,778.85,246.56,788.97,246.56C799.08,246.56,809.20,246.56,819.31,246.56C829.43,246.56,839.54,246.56,849.66,246.56C859.77,246.56,869.89,246.56,880.00,246.56\" fill=\"none\" stroke=\"#112233\" stroke-opacity=\"1\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0.00,70.48C10.11,70.48,20.23,70.48,30.34,70.48C40.46,70.48,50.57,70.48,60.69,70.48C70.80,70.48,80.92,70.48,91.03,70.48C101.15,70.48,111.26,70.48,121.38,70.48C131.49,70.48,141.61,70.48,151.72,70.48C161.84,70.48,171.95,70.48,182.07,70.48C192.18,70.48,202.30,70.48,212.41,70.48C222.53,70.48,232.64,70.48,242.76,70.48C252.87,70.48,262.99,70.48,273.10,70.48C283.22,70.48,293.33,70.48,303.45,70.48C313.56,70.48,323.68,70.48,333.79,70.48C343.91,70.48,354.02,70.48,364.14,70.48C374.25,70.48,384.37,70.48,394.48,70.48C404.60,70.48,414.71,70.48,424.83,70.48C434.94,70.48,445.06,70.48,455.17,70.48C465.29,70.48,475.40,70.48,485.52,70.48C495.63,70.48,505.75,70.48,515.86,70.48C525.98,70.48,536.09,70.48,546.21,70.48C556.32,70.48,566.44,70.48,576.55,70.48C586.67,70.48,596.78,70.48,606.90,70.48C617.01,70.48,627.13,70.48,637.24,70.48C647.36,70.48,657.47,70.48,667.59,70.48C677.70,70.48,687.82,70.48,697.93,70.48C708.05,70.48,718.16,70.48,728.28,70.48C738.39,70.48,748.51,70.48,758.62,70.48C768.74,70.48,778.85,70.48,788.97,70.48C799.08,70.48,809.20,70.48,819.31,70.48C829.43,70.48,839.54,70.48,849.66,70.48C859.77,70.48,869.89,70.48,880.00,70.48\" fill=\"none\" stroke=\"#112233\" stroke-opacity=\"1\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+                  "label": "report.total",
+                  "w": "full"
+                 }
+                ]
+               },
+               {
+                "type": "row",
+                "args": [
+                 {
+                  "pin": {
+                   "bottom": 0,
+                   "left": 0,
+                   "right": 0,
+                   "top": 0
+                  }
+                 },
+                 [
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 0.5,
+                     "h": "full",
+                     "key": "1",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "2",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "3",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "4",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "5",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "6",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "7",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "8",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "9",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "10",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "11",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "12",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "13",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "14",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "15",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "16",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "17",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "18",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "19",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "20",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "21",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "22",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "23",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "24",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "25",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "26",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "27",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "28",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 1,
+                     "h": "full",
+                     "key": "29",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "cursor": "crosshair",
+                     "grow": 0.5,
+                     "h": "full",
+                     "key": "30",
+                     "onHover": "[fn]"
+                    }
+                   ]
+                  }
+                 ]
+                ]
+               }
+              ]
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "row",
+          "args": [
+           {
+            "justify": "between",
+            "pl": 60,
+            "w": "full"
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "MONTHDAY:2026-11-22T00:00:00.000Z",
+              {
+               "color": "text-weaker",
+               "size": 11
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "MONTHDAY:2026-12-06T00:00:00.000Z",
+              {
+               "color": "text-weaker",
+               "size": 11
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "MONTHDAY:2026-12-21T00:00:00.000Z",
+              {
+               "color": "text-weaker",
+               "size": 11
+              }
+             ]
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "divider",
+    "args": []
+   },
+   {
+    "type": "text",
+    "args": [
+     "report.totals",
+     {
+      "color": "text-strong",
+      "size": 13,
+      "weight": "semibold"
+     }
+    ]
+   },
+   {
+    "type": "row",
+    "args": [
+     {
+      "gap": 10,
+      "wrap": true
+     },
+     [
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 4,
+         "key": "report.processed",
+         "w": 170
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.processed",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "14.9K",
+           {
+            "color": "text-strong",
+            "size": 20,
+            "tabular": true,
+            "weight": "semibold"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 4,
+         "key": "report.cached",
+         "w": 170
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.cached",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "12K",
+           {
+            "color": "text-strong",
+            "size": 20,
+            "tabular": true,
+            "weight": "semibold"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 4,
+         "key": "report.uncached",
+         "w": 170
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.uncached",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "1.9K",
+           {
+            "color": "text-strong",
+            "size": 20,
+            "tabular": true,
+            "weight": "semibold"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 4,
+         "key": "report.output",
+         "w": 170
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.output",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "750",
+           {
+            "color": "text-strong",
+            "size": 20,
+            "tabular": true,
+            "weight": "semibold"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 4,
+         "help": "report.value.hint\n\nreport.unpricedTokens{\"tokens\":\"5.3K\"}",
+         "key": "report.value",
+         "w": 170
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.value",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "0.0094",
+           {
+            "color": "text-strong",
+            "size": 20,
+            "tabular": true,
+            "weight": "semibold"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 4,
+         "help": "report.savings.hint",
+         "key": "report.savings",
+         "w": 170
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.savings",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "0.0188",
+           {
+            "color": "text-strong",
+            "size": 20,
+            "tabular": true,
+            "weight": "semibold"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "col",
+       "args": [
+        {
+         "gap": 4,
+         "help": "report.cacheHitRate.hint",
+         "key": "report.cacheHitRate",
+         "w": 170
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "report.cacheHitRate",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "84.5%",
+           {
+            "color": "text-strong",
+            "size": 20,
+            "tabular": true,
+            "weight": "semibold"
+           }
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "divider",
+    "args": []
+   },
+   {
+    "type": "text",
+    "args": [
+     "report.costByType",
+     {
+      "color": "text-strong",
+      "size": 13,
+      "weight": "semibold"
+     }
+    ]
+   },
+   {
+    "type": "col",
+    "args": [
+     {
+      "gap": 8
+     },
+     [
+      {
+       "type": "row",
+       "args": [
+        {
+         "clip": true,
+         "gap": 2,
+         "h": 10,
+         "maxW": 640,
+         "radius": 5
+        },
+        [
+         {
+          "type": "box",
+          "args": [
+           {
+            "fill": "text-strong",
+            "grow": 202.1276595744681,
+            "h": 10,
+            "help": "report.type.input: 0.0018999999999999998",
+            "key": "input",
+            "opacity": 0.78
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "fill": "text-strong",
+            "grow": 127.65957446808513,
+            "h": 10,
+            "help": "report.type.cache: 0.0012000000000000001",
+            "key": "cache",
+            "opacity": 0.34
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "fill": "text-strong",
+            "grow": 85.10638297872342,
+            "h": 10,
+            "help": "report.type.write: 0.0008",
+            "key": "write",
+            "opacity": 0.2
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "fill": "status-info",
+            "grow": 585.1063829787234,
+            "h": 10,
+            "help": "report.type.output: 0.0055",
+            "key": "output",
+            "opacity": 1
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "gap": 18,
+         "wrap": true
+        },
+        [
+         {
+          "type": "row",
+          "args": [
+           {
+            "align": "center",
+            "gap": 6,
+            "key": "input"
+           },
+           [
+            {
+             "type": "box",
+             "args": [
+              {
+               "fill": "text-strong",
+               "h": 8,
+               "opacity": 0.78,
+               "radius": 2,
+               "w": 8
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "report.type.input",
+              {
+               "color": "text-weak",
+               "size": 12
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "0.0018999999999999998",
+              {
+               "color": "text-base",
+               "size": 13,
+               "tabular": true,
+               "weight": "medium"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "row",
+          "args": [
+           {
+            "align": "center",
+            "gap": 6,
+            "key": "cache"
+           },
+           [
+            {
+             "type": "box",
+             "args": [
+              {
+               "fill": "text-strong",
+               "h": 8,
+               "opacity": 0.34,
+               "radius": 2,
+               "w": 8
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "report.type.cache",
+              {
+               "color": "text-weak",
+               "size": 12
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "0.0012000000000000001",
+              {
+               "color": "text-base",
+               "size": 13,
+               "tabular": true,
+               "weight": "medium"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "row",
+          "args": [
+           {
+            "align": "center",
+            "gap": 6,
+            "key": "write"
+           },
+           [
+            {
+             "type": "box",
+             "args": [
+              {
+               "fill": "text-strong",
+               "h": 8,
+               "opacity": 0.2,
+               "radius": 2,
+               "w": 8
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "report.type.write",
+              {
+               "color": "text-weak",
+               "size": 12
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "0.0008",
+              {
+               "color": "text-base",
+               "size": 13,
+               "tabular": true,
+               "weight": "medium"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "row",
+          "args": [
+           {
+            "align": "center",
+            "gap": 6,
+            "key": "output"
+           },
+           [
+            {
+             "type": "box",
+             "args": [
+              {
+               "fill": "status-info",
+               "h": 8,
+               "opacity": 1,
+               "radius": 2,
+               "w": 8
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "report.type.output",
+              {
+               "color": "text-weak",
+               "size": 12
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "args": [
+              "0.0055",
+              {
+               "color": "text-base",
+               "size": 13,
+               "tabular": true,
+               "weight": "medium"
+              }
+             ]
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "divider",
+    "args": []
+   },
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "center",
+      "justify": "between"
+     },
+     [
+      {
+       "type": "text",
+       "args": [
+        "report.breakdown",
+        {
+         "color": "text-strong",
+         "size": 13,
+         "weight": "semibold"
+        }
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "fill": "surface-2",
+         "gap": 2,
+         "key": "gu-breakdown",
+         "pad": 2,
+         "radius": 8
+        },
+        [
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-breakdown:model",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.by.model",
+            "variant": "neutral"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-breakdown:day",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.by.day",
+            "variant": "ghost-muted"
+           }
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "col",
+    "args": [
+     {
+      "gap": 0
+     },
+     [
+      {
+       "type": "row",
+       "args": [
+        {
+         "align": "center",
+         "gap": 10,
+         "key": "head",
+         "py": 6
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "#",
+           {
+            "color": "text-weaker",
+            "size": 11,
+            "w": 24
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "grow": 1,
+            "minW": 0,
+            "shrink": true
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "report.col.model",
+              {
+               "color": "text-weaker",
+               "size": 11
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 90
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "report.col.value",
+              {
+               "color": "text-weaker",
+               "size": 11,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 64
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "report.col.share",
+              {
+               "color": "text-weaker",
+               "size": 11,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 72
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "report.col.tokens",
+              {
+               "color": "text-weaker",
+               "size": 11,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "align": "center",
+         "gap": 10,
+         "key": "opus",
+         "py": 6
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "1",
+           {
+            "color": "text-weaker",
+            "size": 11,
+            "w": 24
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "grow": 1,
+            "minW": 0,
+            "shrink": true
+           },
+           [
+            {
+             "type": "col",
+             "args": [
+              {
+               "gap": 3
+              },
+              [
+               {
+                "type": "text",
+                "args": [
+                 "Opus",
+                 {
+                  "color": "text-base",
+                  "size": 13,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "claude.name  ·  model.cacheHit{\"rate\":\"90.9%\"}",
+                 {
+                  "color": "text-weaker",
+                  "size": 11,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "row",
+                "args": [
+                 {
+                  "clip": true,
+                  "h": 3,
+                  "radius": 2,
+                  "w": "full"
+                 },
+                 [
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "fill": "avatar-orange",
+                     "grow": 31.103678929765888,
+                     "h": 3
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "grow": 68.89642107023411,
+                     "h": 3
+                    }
+                   ]
+                  }
+                 ]
+                ]
+               }
+              ]
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 90
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "0.0078",
+              {
+               "color": "text-base",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 64
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "31.1%",
+              {
+               "color": "text-weak",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 72
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "4.7k",
+              {
+               "color": "text-weak",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "align": "center",
+         "gap": 10,
+         "key": "ds",
+         "py": 6
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "2",
+           {
+            "color": "text-weaker",
+            "size": 11,
+            "w": 24
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "grow": 1,
+            "minW": 0,
+            "shrink": true
+           },
+           [
+            {
+             "type": "col",
+             "args": [
+              {
+               "gap": 3
+              },
+              [
+               {
+                "type": "text",
+                "args": [
+                 "DS",
+                 {
+                  "color": "text-base",
+                  "size": 13,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "provider.opencode  ·  model.cacheHit{\"rate\":\"83.3%\"}",
+                 {
+                  "color": "text-weaker",
+                  "size": 11,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "row",
+                "args": [
+                 {
+                  "clip": true,
+                  "h": 3,
+                  "radius": 2,
+                  "w": "full"
+                 },
+                 [
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "fill": "status-info",
+                     "grow": 33.77926421404682,
+                     "h": 3
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "grow": 66.22083578595318,
+                     "h": 3
+                    }
+                   ]
+                  }
+                 ]
+                ]
+               }
+              ]
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 90
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "0.0016",
+              {
+               "color": "text-base",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 64
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "33.8%",
+              {
+               "color": "text-weak",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 72
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "5k",
+              {
+               "color": "text-weak",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "align": "center",
+         "gap": 10,
+         "key": "gpt",
+         "py": 6
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "3",
+           {
+            "color": "text-weaker",
+            "size": 11,
+            "w": 24
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "grow": 1,
+            "minW": 0,
+            "shrink": true
+           },
+           [
+            {
+             "type": "col",
+             "args": [
+              {
+               "gap": 3
+              },
+              [
+               {
+                "type": "text",
+                "args": [
+                 "GPT",
+                 {
+                  "color": "text-base",
+                  "size": 13,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "args": [
+                 "gpt.name  ·  model.cacheHit{\"rate\":\"80.0%\"}",
+                 {
+                  "color": "text-weaker",
+                  "size": 11,
+                  "truncate": true
+                 }
+                ]
+               },
+               {
+                "type": "row",
+                "args": [
+                 {
+                  "clip": true,
+                  "h": 3,
+                  "radius": 2,
+                  "w": "full"
+                 },
+                 [
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "fill": "avatar-green",
+                     "grow": 35.11705685618729,
+                     "h": 3
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "args": [
+                    {
+                     "grow": 64.88304314381271,
+                     "h": 3
+                    }
+                   ]
+                  }
+                 ]
+                ]
+               }
+              ]
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 90
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "report.unpriced",
+              {
+               "color": "text-weak",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 64
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "35.1%",
+              {
+               "color": "text-weak",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         },
+         {
+          "type": "box",
+          "args": [
+           {
+            "align": "end",
+            "w": 72
+           },
+           [
+            {
+             "type": "text",
+             "args": [
+              "5.3k",
+              {
+               "color": "text-weak",
+               "size": 12,
+               "tabular": true,
+               "textAlign": "end"
+              }
+             ]
+            }
+           ]
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "text",
+    "args": [
+     "report.note stat.days{\"count\":3} · stat.streak{\"count\":2}",
+     {
+      "color": "text-weaker",
+      "size": 11,
+      "wrap": true
+     }
+    ]
+   },
+   {
+    "type": "divider",
+    "args": []
+   },
+   {
+    "type": "row",
+    "args": [
+     {
+      "fill": "surface-1",
+      "gap": 18,
+      "hover": "surface-hover",
+      "key": "gu-limits-strip",
+      "label": "report.view.limits",
+      "onPress": "[fn]",
+      "pad": 10,
+      "radius": 8,
+      "role": "button",
+      "wrap": true
+     },
+     [
+      {
+       "type": "row",
+       "args": [
+        {
+         "align": "center",
+         "gap": 6,
+         "key": "rolling"
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "window.rolling",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "used{\"percent\":10}",
+           {
+            "color": "text-base",
+            "size": 13,
+            "weight": "medium"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "resets.in{\"duration\":\"1h\"}",
+           {
+            "color": "text-weaker",
+            "size": 11
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "align": "center",
+         "gap": 6,
+         "key": "weekly"
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "window.weekly",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "used{\"percent\":55}",
+           {
+            "color": "status-warning",
+            "size": 13,
+            "weight": "medium"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "resets.in{\"duration\":\"4d\"}",
+           {
+            "color": "text-weaker",
+            "size": 11
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "row",
+       "args": [
+        {
+         "align": "center",
+         "gap": 6,
+         "key": "monthly"
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "window.monthly",
+           {
+            "color": "text-weak",
+            "size": 12
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "used{\"percent\":30}",
+           {
+            "color": "text-base",
+            "size": 13,
+            "weight": "medium"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "resets.in{\"duration\":\"20d\"}",
+           {
+            "color": "text-weaker",
+            "size": 11
+           }
+          ]
+         }
+        ]
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "settingsList",
+    "args": [
+     {
+      "key": "gu-display-chip",
+      "title": "display.chip"
+     },
+     [
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.showStatsChip.description",
+         "id": "show-stats-chip",
+         "title": "display.showStatsChip"
+        },
+        {
+         "type": "switch",
+         "args": [
+          {
+           "checked": true,
+           "key": "gu-show-stats-chip",
+           "label": "display.showStatsChip",
+           "onChange": "[fn]"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.showQuotaChip.description",
+         "id": "show-quota-chip",
+         "title": "display.showQuotaChip"
+        },
+        {
+         "type": "switch",
+         "args": [
+          {
+           "checked": true,
+           "key": "gu-show-quota-chip",
+           "label": "display.showQuotaChip",
+           "onChange": "[fn]"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.chipShows.description",
+         "id": "display",
+         "title": "display.chipShows"
+        },
+        {
+         "type": "select",
+         "args": [
+          {
+           "key": "gu-chip-shows",
+           "onChange": "[fn]",
+           "options": [
+            {
+             "label": "display.used",
+             "value": "used"
+            },
+            {
+             "label": "display.remaining",
+             "value": "remaining"
+            }
+           ],
+           "value": "remaining"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.number.description",
+         "id": "number",
+         "title": "display.number"
+        },
+        {
+         "type": "select",
+         "args": [
+          {
+           "key": "gu-chip-number",
+           "onChange": "[fn]",
+           "options": [
+            {
+             "label": "display.number.monthly",
+             "value": "monthly"
+            },
+            {
+             "label": "display.number.short",
+             "value": "short"
+            }
+           ],
+           "value": "monthly"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "settingsList",
+    "args": [
+     {
+      "key": "gu-display-titlebar",
+      "title": "display.titlebar"
+     },
+     [
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.titlebarMeters.description",
+         "id": "show-quota-titlebar",
+         "title": "display.titlebarMeters"
+        },
+        {
+         "type": "switch",
+         "args": [
+          {
+           "checked": false,
+           "key": "gu-show-quota-titlebar",
+           "label": "display.titlebarMeters",
+           "onChange": "[fn]"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "settingsList",
+    "args": [
+     {
+      "key": "gu-display-bottom",
+      "title": "display.sidebar"
+     },
+     [
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.showQuota.description",
+         "id": "quota",
+         "title": "sidebar.showQuota"
+        },
+        {
+         "type": "switch",
+         "args": [
+          {
+           "checked": true,
+           "key": "gu-show-quota",
+           "label": "sidebar.showQuota",
+           "onChange": "[fn]"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.sidebarShows.description",
+         "id": "quota-shows",
+         "title": "display.sidebarShows"
+        },
+        {
+         "type": "select",
+         "args": [
+          {
+           "disabled": false,
+           "key": "gu-sidebar-shows",
+           "onChange": "[fn]",
+           "options": [
+            {
+             "label": "display.used",
+             "value": "used"
+            },
+            {
+             "label": "display.remaining",
+             "value": "remaining"
+            }
+           ],
+           "value": "remaining"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.details.description",
+         "id": "details",
+         "title": "display.details"
+        },
+        {
+         "type": "button",
+         "args": [
+          {
+           "key": "gu-open-builtin",
+           "onPress": "[fn]",
+           "size": "small",
+           "text": "chip.details"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    ]
+   }
+  ]
+ ]
+}
