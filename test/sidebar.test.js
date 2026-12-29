@@ -44,6 +44,22 @@ test("a used-up window counts down to its reset", async (t) => {
   assert.match(plain(byKey(tree, "meter-go")), /"2h"/);
 });
 
+test("hovering names the limits that are low and the next reset, once", async (t) => {
+  const none = async () => ({ ok: true, stdout: "none" });
+  const hover = async (go) => {
+    const host = createHost({ process: none, request: (url) => (url.includes("/usage/limits") ? { ok: true, status: 200, json: { data: { go } } } : undefined) });
+    t.after(() => host.dispose());
+    const { help } = byKey(await host.settle(() => host.render(host.slots.sidebar, props)), "gu-sidebar-quota").args[0];
+    return help.split("\n").filter((line) => /window\./.test(line));
+  };
+  const at = (percent, hours) => ({ percent, resetsAt: NOW + hours * HOUR });
+  const weekly = 'sidebar.title · window.weekly.short: left{"percent":10} · resets.in{"duration":"1d"}';
+  const next = 'sidebar.nextReset{"limit":"sidebar.title · window.rolling.short","duration":"2h"}';
+  assert.deepEqual(await hover({ rolling: at(20, 2), weekly: at(90, 24) }), [weekly, next]);
+  assert.deepEqual(await hover({ rolling: at(0, 2), weekly: at(90, 24) }), [weekly], "an untouched limit has no reset to wait for");
+  assert.deepEqual(await hover({ rolling: at(20, 2), weekly: at(30, 24) }), [next]);
+});
+
 test("a plan that needs a sign-in says so in its own column, and one that is not installed only in the tooltip", async (t) => {
   const signedOut = '{"id":2,"result":{"account":null}}\n';
   const host = createHost({

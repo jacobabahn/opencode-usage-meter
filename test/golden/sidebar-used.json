@@ -13,7 +13,7 @@
       "fill": "bg-base",
       "focusable": true,
       "gap": 10,
-      "help": "sidebar.used\nclaude.name · window.rolling: used{\"percent\":24} · resets.in{\"duration\":\"1h\"}\nclaude.name · window.weekly: used{\"percent\":80} · resets.in{\"duration\":\"3d\"}\ngpt.name · window.rolling: used{\"percent\":95} · resets.in{\"duration\":\"1h\"}\ngpt.name · window.weekly: used{\"percent\":11} · resets.in{\"duration\":\"2d\"}\nsidebar.title · window.rolling: used{\"percent\":10} · resets.in{\"duration\":\"1h\"}\nsidebar.title · window.weekly: used{\"percent\":55} · resets.in{\"duration\":\"4d\"}\nsidebar.title · window.monthly: used{\"percent\":30} · resets.in{\"duration\":\"20d\"}",
+      "help": "claude.name · window.weekly.short: used{\"percent\":80} · resets.in{\"duration\":\"3d\"}\ngpt.name · window.rolling.short: used{\"percent\":95} · resets.in{\"duration\":\"1h\"}\nsidebar.title · window.weekly.short: used{\"percent\":55} · resets.in{\"duration\":\"4d\"}\nsidebar.nextReset{\"limit\":\"claude.name · window.rolling.short\",\"duration\":\"1h\"}",
       "hover": "surface-hover",
       "key": "gu-sidebar-quota",
       "label": "plugin.title · sidebar.used",

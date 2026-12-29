@@ -29,6 +29,7 @@
   "sidebar.agyShort": "Agy",
   "sidebar.remaining": "Left",
   "sidebar.used": "Spent",
+  "sidebar.nextReset": "Next reset: {{limit}} in {{duration}}",
   "go.error.signin": "No OpenCode Go sign-in found. Log in to OpenCode Go, then reload.",
   "display.chip": "Header badges",
   "display.sidebar": "Sidebar block",

@@ -13,7 +13,7 @@
       "fill": "bg-base",
       "focusable": true,
       "gap": 10,
-      "help": "sidebar.remaining\nclaude.name · window.rolling: left{\"percent\":76} · resets.in{\"duration\":\"1h\"}\nclaude.name · window.weekly: left{\"percent\":20} · resets.in{\"duration\":\"3d\"}\ngpt.name · window.rolling: left{\"percent\":5} · resets.in{\"duration\":\"1h\"}\ngpt.name · window.weekly: left{\"percent\":89} · resets.in{\"duration\":\"2d\"}\nsidebar.title · window.rolling: left{\"percent\":90} · resets.in{\"duration\":\"1h\"}\nsidebar.title · window.weekly: left{\"percent\":45} · resets.in{\"duration\":\"4d\"}\nsidebar.title · window.monthly: left{\"percent\":70} · resets.in{\"duration\":\"20d\"}",
+      "help": "claude.name · window.weekly.short: left{\"percent\":20} · resets.in{\"duration\":\"3d\"}\ngpt.name · window.rolling.short: left{\"percent\":5} · resets.in{\"duration\":\"1h\"}\nsidebar.title · window.weekly.short: left{\"percent\":45} · resets.in{\"duration\":\"4d\"}\nsidebar.nextReset{\"limit\":\"claude.name · window.rolling.short\",\"duration\":\"1h\"}",
       "hover": "surface-hover",
       "key": "gu-sidebar-quota",
       "label": "plugin.title · sidebar.remaining",

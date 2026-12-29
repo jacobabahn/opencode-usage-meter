@@ -55,7 +55,7 @@ test("the sidebar has one meter for both Antigravity groups, with the tighter on
   assert.deepEqual(host.errors, []);
   assert.match(plain(byKey(tree, "meter-agy")), /"20%"/);
   const { help } = byKey(tree, "gu-sidebar-quota").args[0];
-  assert.match(help, /agy\.gemini\.name/);
+  assert.match(help, /agy\.3p\.name · window\.rolling\.short/);
   assert.match(help, /agy\.3p\.name/);
   const card = await host.settle(() => host.render(host.popovers["sidebar-quota"], { data: { directory: "/w" } }));
   assert.ok(byKey(card, "card-agy-gemini"));

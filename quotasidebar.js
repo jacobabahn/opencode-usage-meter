@@ -42,20 +42,28 @@ module.exports = function createQuotaSidebar(deps) {
     });
   }
 
-  // Failures first, then every window in words.
-  function tooltip({ vendors, plans, goError, heading, now, mode }) {
+  // What the block has no room for: why a plan failed, which of its limits are low, and which is the next to reset.
+  // The card has the rest.
+  function tooltip({ vendors, plans, goError, now, mode }) {
     const failures = ["gpt", "claude", "agy"].flatMap((kind) => {
       const [reading] = vendors[kind];
       const note = reading?.error ? providerNote(kind, reading, now) : undefined;
       return note === undefined ? [] : [`${f.t(kind + ".name")}: ${note}`];
     });
-    const figures = plans.flatMap(({ name, windows }) =>
-      windows.map((window) => {
-        const label = `${f.t(name)} · ${f.t("window." + window.key)}`;
-        return `${label}: ${shownText(window, mode)} · ${resetText(window.resetsAt, now)}`;
-      }),
-    );
-    return [...failures, ...(goError ? [goError] : []), ...(plans.length > 0 ? [heading] : []), ...figures].join("\n");
+    const limitsOf = ({ name, windows }) =>
+      windows.map((window) => ({ window, limit: `${f.t(name)} · ${f.t("window." + window.key + ".short")}` }));
+    const all = plans.flatMap(limitsOf);
+    const low = all.filter(({ window }) => window.level >= 1);
+    const lines = low.map(({ window, limit }) => `${limit}: ${shownText(window, mode)} · ${resetText(window.resetsAt, now)}`);
+
+    // A reset changes nothing for a limit that was not touched.
+    const [next] = all
+      .filter(({ window }) => window.used >= 1 && window.resetsAt > now)
+      .sort((a, b) => a.window.resetsAt - b.window.resetsAt);
+    if (next && !low.includes(next)) {
+      lines.push(f.t("sidebar.nextReset", { limit: next.limit, duration: duration(next.window.resetsAt - now) }));
+    }
+    return [...failures, ...(goError ? [goError] : []), ...lines].join("\n");
   }
 
   const planInUse = () => kindOf(modelInUse(sessions.Routed()?.id)?.providerId);
@@ -119,7 +127,7 @@ module.exports = function createQuotaSidebar(deps) {
       message: f.t(loading ? "loading" : "sidebar.unavailable"),
       mode,
       label: f.t("plugin.title") + " · " + heading,
-      help: tooltip({ vendors, plans, goError, heading, now, mode }),
+      help: tooltip({ vendors, plans, goError, now, mode }) || undefined,
       open: columns.length > 0 ? openCard : openQuotas,
       measure,
     });
