@@ -18,9 +18,9 @@ const FIGURE = text(12, "text-strong", { weight: "medium", tabular: true });
 const CARD = Object.freeze({ gap: 14, pad: 16, radius: 8, border: "border-base", borderWidth: 0.5 });
 
 // Widths in a table's row. On a narrow page the share bar gives way first, before the name.
-const NAME = 110;
+const NAME = 100;
 const BAR = 72;
-const COLUMNS = [48, 60, 88]; // the figures, left to right
+const COLUMNS = [48, 60, 96]; // the figures, left to right
 
 // Capitals for plain letters only, so a translated label keeps its other characters.
 const asciiUpper = (value) => String(value).replace(/[a-z]+/g, (letters) => letters.toUpperCase());
@@ -42,12 +42,13 @@ function segmented({ key, current, options, pick, changed, plain }) {
   return ui.row({ key, gap: 2, ...track }, options.map(choice));
 }
 
+// Children of a `ui.box` lie side by side at their full width, so what must truncate is in a `ui.col`.
 // A column at a time: `name` takes the room left over, then the bar, then one node per figure.
 function tableRow(key, name, bar, figures) {
   return ui.row({ key, gap: 12, align: "center", py: 9 }, [
-    ui.box({ grow: 1, shrink: true, minW: NAME }, [name]),
+    ui.col({ grow: 1, w: 0, shrink: true, minW: NAME }, [name]),
     ui.box({ w: BAR, shrink: true, minW: 0, clip: true }, bar ? [bar] : []),
-    ...figures.map((node, column) => ui.box({ w: COLUMNS[column], align: "end" }, [node])),
+    ...figures.map((node, column) => ui.row({ w: COLUMNS[column], justify: "end" }, [node])),
   ]);
 }
 

@@ -32,7 +32,7 @@ const dot = (size, color) => ui.box({ w: size, h: size, radius: size / 2, fill: 
 // `node` over one slot of the plot.
 function overSlot(index, count, node) {
   const side = (slots) => (slots > 0 ? [ui.box({ grow: slots })] : []);
-  return ui.row({ pin: COVER }, [...side(index), ui.box({ grow: 1, h: "full", align: "center" }, [node]), ...side(count - 1 - index)]);
+  return ui.row({ pin: COVER }, [...side(index), ui.row({ grow: 1, h: "full", justify: "center" }, [node]), ...side(count - 1 - index)]);
 }
 
 const highlight = () => ui.box({ w: "full", h: PLOT, mt: PAD_TOP, radius: 4, fill: "text-strong", opacity: 0.07 });
@@ -80,7 +80,7 @@ function hitCells(count, onHover) {
 function amountAxis(ticks, top, format) {
   const short = ticks.every(Number.isInteger) ? (tick) => format(tick).replace(/\D00(?=\D*$)/, "") : format;
   const labels = ticks.map((tick) =>
-    ui.box({ key: "yt" + tick, pin: { left: 0, right: 0, top: height(tick / top) - LINE / 2 }, h: LINE, align: "end", justify: "center" }, [
+    ui.row({ key: "yt" + tick, pin: { left: 0, right: 0, top: height(tick / top) - LINE / 2 }, h: LINE, justify: "end" }, [
       ui.text(short(tick), WEAKER, { lineHeight: LINE, tabular: true, noWrap: true }),
     ]),
   );
@@ -95,7 +95,7 @@ function timeAxis(count, labelOf) {
   const blank = count - groups * size;
   const labels = Array.from({ length: groups }, (_, group) => {
     const index = blank + group * size + (size - 1) / 2;
-    return ui.box({ key: "xt" + index, grow: size, w: 0, align: "center" }, [ui.text(labelOf(index), WEAKER, { noWrap: true })]);
+    return ui.row({ key: "xt" + index, grow: size, w: 0, justify: "center" }, [ui.text(labelOf(index), WEAKER, { noWrap: true })]);
   });
   return ui.row({ w: "full", pl: AXIS + 10 }, [...(blank > 0 ? [ui.box({ grow: blank, w: 0 })] : []), ...labels]);
 }

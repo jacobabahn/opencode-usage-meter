@@ -55,12 +55,13 @@ function modelValue(f, { priced, free, value }, onPlan) {
 
 function modelRows({ f, src, metric, whole, sum, valuation, compactUpper, providerName, modelName, colorFor, charted }) {
   return ranked(Ledger.modelRows(whole, valuation), metric).map((row) => {
+    const detail = modelDetail(f, row, providerName);
     const tokens = Ledger.processed(row.tokens);
     const share = shareOf(sum, metric, tokens, row.value);
     const provider = row.providerIDs[0] ?? "";
     const name = ui.col({ gap: 2 }, [
       ui.text(modelName(row.providerID, row.id), BODY, { weight: "medium", color: "text-strong", truncate: true }),
-      ui.text(modelDetail(f, row, providerName), WEAKER, { truncate: true }),
+      ui.text(detail, WEAKER, { truncate: true, help: detail }),
     ]);
     // Only this computer's own report can tell a free model from one that a plan pays for.
     const onPlan = src !== "local" || provider === CLAUDE || provider === GPT;
