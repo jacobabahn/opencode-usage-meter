@@ -119,7 +119,7 @@ module.exports = plugin.defineWindow((ctx) => {
   };
 
   const statsView = createStatsView(shared);
-  const quotaView = createQuotaView({ ...shared, quotaPopoverLayout: trackWindow(ctx, layout, isDisposed) });
+  const quotaView = createQuotaView({ ...shared, popoverWidth: trackWindow(ctx, isDisposed) });
   const { renderSidebarQuota } = createQuotaSidebar({ ...shared, ...quotaView });
 
   // A host without this place for it also gets no settings for the sidebar block.

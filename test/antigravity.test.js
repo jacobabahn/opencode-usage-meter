@@ -84,7 +84,7 @@ test("session header chip matches the selected Antigravity model's quota group",
 });
 
 test("titlebar, popover and report show Antigravity groups and collapse errors cleanly", async (t) => {
-  const host = agyHost({ stores: { displayPreferences: { titlebarMeters: true } } });
+  const host = agyHost({ provider: "oc-agy", model: "gemini-neon", stores: { displayPreferences: { titlebarMeters: true } } });
   t.after(() => host.dispose());
 
   const titlebar = await host.settle(() => host.render(host.slots["quota-titlebar"], props));
@@ -93,7 +93,7 @@ test("titlebar, popover and report show Antigravity groups and collapse errors c
 
   const popover = await host.settle(() => host.render(host.popovers.quota, { ...props, data: { directory: "/w" } }));
   assert.match(plain(popover), /agy\.gemini\.title/);
-  assert.match(plain(popover), /agy\.3p\.title/);
+  assert.ok(byKey(popover, "plan-agy-3p"), "the other quota has a line of its own");
 
   const report = await host.settle(() => host.render(host.pages.report));
   byKey(report, "gu-view:limits").args[0].onPress();
@@ -101,7 +101,7 @@ test("titlebar, popover and report show Antigravity groups and collapse errors c
   assert.ok(byKey(limits, "gu-limits-agy-gemini"));
   assert.ok(byKey(limits, "gu-limits-agy-3p"));
 
-  const missingHost = agyHost({ agyStdout: "none" });
+  const missingHost = agyHost({ provider: "oc-agy", agyStdout: "none" });
   t.after(() => missingHost.dispose());
   const missingPopover = await missingHost.settle(() => missingHost.render(missingHost.popovers.quota, { ...props, data: { directory: "/w" } }));
   assert.match(plain(missingPopover), /agy\.title/);

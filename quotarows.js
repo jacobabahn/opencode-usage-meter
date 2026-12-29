@@ -1,18 +1,17 @@
-// Quota windows as text and as rows, for the header chip, the popover, the panel and the sidebar.
+// Quota windows as text and as rows, for the header chip, the popover and the sidebar.
 
 const { duration } = require("./format");
 const Windows = require("./windows");
 
 const LABEL = Object.freeze({ size: 12, color: "text-weak" });
 const FIGURE = Object.freeze({ size: 12, color: "text-strong", tabular: true, textAlign: "end" });
-const FOOTNOTE = Object.freeze({ size: 11, color: "text-weaker" });
+const FOOTNOTE = Object.freeze({ size: 11, color: "text-weak" });
 
 // The window's share in whole percent.
 const percentOf = (window, mode) => Math.floor(Windows.shown(window, mode) + 0.5);
 
 function createQuotaRows(ui, f) {
   const nameOf = (window) => f.t("window." + window.key);
-  const paceText = (window) => f.t("pace." + window.pace);
   const strong = (window) => Windows.levelColor(window.level, "text-strong");
 
   function resetText(resetsAt, now) {
@@ -41,29 +40,38 @@ function createQuotaRows(ui, f) {
     ];
   }
 
-  // What a single line leaves out is in its tooltip.
-  function denseRow(window, now, mode) {
-    const summary = [`${nameOf(window)}: ${shownText(window, mode)}`, paceText(window), resetText(window.resetsAt, now)].join(" · ");
-    const wait = ui.text(duration(window.resetsAt - now), { ...FOOTNOTE, tabular: true, textAlign: "end", w: 50, noWrap: true });
-    return ui.row({ key: window.key, w: "full", gap: 8, align: "center", label: summary, help: summary }, [...barCells(window, mode), wait]);
+  // A window in two lines, and a third while it is being spent faster than it lasts.
+  function windowRow(window, now, mode) {
+    const fades = { truncate: true, shrink: true, minW: 0 };
+    const nodes = [
+      ui.row({ w: "full", gap: 8, align: "center" }, [
+        ui.text(nameOf(window), { ...LABEL, color: "text-base", noWrap: true }),
+        ui.text(resetText(window.resetsAt, now), { ...FOOTNOTE, grow: 1, ...fades }),
+        ui.text(shownText(window, mode), { ...FIGURE, noWrap: true, color: strong(window) }),
+      ]),
+      meter(window, Windows.shown(window, mode)),
+    ];
+    if (window.runsOutAt !== undefined) {
+      const text = f.t("runs.out", { duration: duration(window.runsOutAt - now) });
+      nodes.push(ui.text(text, { ...FOOTNOTE, color: "status-warning", wrap: true }));
+    }
+    return ui.col({ key: window.key, w: "full", gap: 6 }, nodes);
   }
 
-  function roomyRow(window, now, mode) {
-    const ends = (left, right) => ui.row({ justify: "between", gap: 16 }, [left, right]);
-    return ui.col({ key: window.key, gap: 4 }, [
-      ends(ui.text(nameOf(window), LABEL, { color: "text-base" }), ui.text(shownText(window, mode), FIGURE, { color: strong(window) })),
-      meter(window, Windows.shown(window, mode)),
-      ends(ui.text(paceText(window), FOOTNOTE), ui.text(resetText(window.resetsAt, now), FOOTNOTE)),
+  // A whole plan in one line: its name and what is left of the window that matters most.
+  function planRow({ id, name, windows }, now, mode, note) {
+    const worst = Windows.tightest(windows);
+    const help = [...windows.map((window) => windowLine(window, now, mode)), ...(note === undefined ? [] : [note])].join("\n");
+    const state = worst
+      ? [ui.text(f.t("window." + worst.key + ".short"), { ...FOOTNOTE, noWrap: true }), ui.text(shownText(worst, mode), { ...FIGURE, noWrap: true, color: strong(worst) })]
+      : [ui.text(note ?? f.t("loading"), { ...FOOTNOTE, truncate: true, shrink: true, minW: 0 })];
+    return ui.row({ key: "plan-" + id, w: "full", gap: 8, align: "center", help }, [
+      ui.text(f.t(name), { ...LABEL, color: "text-base", truncate: true, grow: 1, shrink: true, minW: 0 }),
+      ...state,
     ]);
   }
 
-  // A plan's windows under each other, then `extra` nodes.
-  function windowList(windows, now, mode, dense, extra = []) {
-    const row = dense ? denseRow : roomyRow;
-    return ui.col({ w: "full", gap: dense ? 4 : 10 }, [...windows.map((window) => row(window, now, mode)), ...extra]);
-  }
-
-  return { resetText, shownText, windowLine, barCells, windowList };
+  return { resetText, shownText, windowLine, barCells, windowRow, planRow };
 }
 
 module.exports = { LABEL, percentOf, createQuotaRows };

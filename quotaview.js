@@ -15,8 +15,8 @@ const CHIP_KEYS = { go: "chip", claude: "claude.chip", gpt: "gpt.chip", agy: "ag
 
 module.exports = function createQuotaView(deps) {
   const {
-    ui, f, display, sessions, composer, popover, commands,
-    headerHold, routedDir, openReport, popoverCard, quotaPopoverLayout, glyphs,
+    ui, f, display, sessions, composer, popover,
+    headerHold, routedDir, openQuotas, popoverCard, popoverWidth, glyphs,
   } = deps;
   const plans = createQuotaPlans(deps);
   const rows = createQuotaRows(ui, f);
@@ -62,9 +62,9 @@ module.exports = function createQuotaView(deps) {
 
   function opener(props, { px, label, help }, children) {
     const key = chipKey(props);
-    const { directory } = props;
+    const { directory, sessionId } = props;
     const onPress = () => {
-      popover.Toggle({ id: "quota", anchorKey: key, triggerKey: key, side: "bottom", align: "end", data: { directory } });
+      popover.Toggle({ id: "quota", anchorKey: key, triggerKey: key, side: "bottom", align: "end", data: { directory, sessionId } });
     };
     return ui.row({ align: "center" }, [
       ui.row(
@@ -138,71 +138,63 @@ module.exports = function createQuotaView(deps) {
     return undefined;
   }
 
-  // The windows of a vendor's plan, and why they are missing or old.
-  function providerBody(kind, reading, windows, now, mode, dense) {
-    const note = plans.providerNote(kind, reading, now);
-    const extra = [];
-    if (note !== undefined) {
-      extra.push(ui.text(note, { size: 11, color: "text-weak", wrap: true, w: "full" }));
-    } else if (windows.length === 0) {
-      extra.push(ui.shimmer(f.t(kind + ".loading"), LABEL));
-    }
-    return rows.windowList(windows, now, mode, dense, extra);
+  // The plan the popover is about: the one behind the model in use, or else the first that has something to say.
+  function currentSection({ sections, agyGroups }, sessionId) {
+    const model = modelInUse(sessionId);
+    const own = kindOf(model?.providerId);
+    const known = sections.filter(({ reading, windows }) => reading || windows.length > 0);
+    const agyWindows = own === "agy" ? Antigravity.windowsForModel(agyGroups, model?.modelId) : undefined;
+    return (
+      known.find(({ kind, windows }) => kind === own && (agyWindows === undefined || windows === agyWindows)) ??
+      known.find(({ kind }) => kind === own) ??
+      known.find(({ windows }) => windows.length > 0) ??
+      known[0] ??
+      sections[0]
+    );
   }
 
-  function heading({ title, windows }, mode, dense) {
-    const name = ui.text(f.t(title), { size: 13, weight: "semibold", color: "text-strong" });
-    if (!dense || windows.length === 0) return name;
-    // Single lines have two bare figures at their end; this says what they are.
-    const columns = f.t(mode === "used" ? "popover.columnsUsed" : "popover.columnsLeft");
-    return ui.row({ w: "full", gap: 8, justify: "between", align: "center" }, [
-      name,
-      ui.text(columns, { size: 11, color: "text-weaker", truncate: true, shrink: true, minW: 0, textAlign: "end" }),
-    ]);
+  const noteOf = ({ kind, reading }, now) => (reading ? plans.providerNote(kind, reading, now) : undefined);
+
+  // That plan's windows, and why they are missing or old.
+  function currentPlan(section, now, mode) {
+    const { kind, title, reading, windows } = section;
+    const note = noteOf(section, now);
+    const nodes = [ui.text(f.t(title), { size: 13, weight: "semibold", color: "text-strong" }), ...windows.map((window) => rows.windowRow(window, now, mode))];
+    if (note !== undefined) nodes.push(ui.text(note, { size: 11, color: "text-weak", wrap: true, w: "full" }));
+    else if (reading && windows.length === 0) nodes.push(ui.shimmer(f.t(kind + ".loading"), LABEL));
+    return ui.col({ key: "gu-quota-current", w: "full", gap: 10 }, nodes);
   }
 
-  // Go is there without a reading of its own, unless it has nothing to show and another plan does.
-  function popoverBody({ sections, now }, mode, dense) {
-    const connected = sections.filter(({ reading }) => reading);
-    const [go] = sections;
-    const listed = go.windows.length > 0 || connected.length === 0 ? [go, ...connected] : connected;
-    return listed.flatMap((section, index) => {
-      const { kind, reading, windows } = section;
-      const content = reading ? providerBody(kind, reading, windows, now, mode, dense) : rows.windowList(windows, now, mode, dense);
-      return [...(index > 0 ? [ui.divider()] : []), heading(section, mode, dense), content];
-    });
-  }
-
-  function action(key, text, variant, run) {
-    const onPress = () => {
-      popover.Close();
-      run();
-    };
-    return ui.button({ key, text: f.t(text), variant, size: "small", onPress });
-  }
-
-  // The dialog of the app's own Usage plugin, with the whole allowance and budgets, where there is one.
-  function openDetails() {
-    if (!commands.Run("usage.view")) openReport();
+  function popoverBody(found, sessionId, mode) {
+    const { sections, now } = found;
+    const current = currentSection(found, sessionId);
+    const others = sections.filter((section) => section !== current && (section.reading || section.windows.length > 0));
+    if (others.length === 0) return [currentPlan(current, now, mode)];
+    const lines = others.map((section) => rows.planRow(section, now, mode, noteOf(section, now)));
+    return [currentPlan(current, now, mode), ui.divider(), ui.col({ key: "gu-quota-others", w: "full", gap: 8 }, lines)];
   }
 
   function renderQuotaPopover(view, { data }) {
-    const found = plans.survey((isTable(data) ? data.directory : undefined) ?? routedDir());
-    const { width, dense } = quotaPopoverLayout();
-    const gap = dense ? 6 : 10;
-    const body = popoverBody(found, modeOf(display.Get()), dense);
-    const actions = [
-      action("gu-quota-details", "chip.details", "ghost-muted", openDetails),
-      action("gu-quota-report", "chip.report", "neutral", openReport),
-    ];
-    // Where even single lines are too many the limits scroll, and the actions stay in view.
+    const { directory, sessionId } = isTable(data) ? data : {};
+    const found = plans.survey(directory ?? routedDir());
+    const all = ui.button({
+      key: "gu-quota-all",
+      text: f.t("chip.allQuotas"),
+      variant: "ghost-muted",
+      size: "small",
+      onPress: () => {
+        popover.Close();
+        openQuotas();
+      },
+    });
+    // In a window too low for it the limits scroll, and the button stays in view.
     const content = ui.col({ w: "full", shrink: true, minH: 0 }, [
       ui.col({ key: "gu-quota-scroll", w: "full", shrink: true, minH: 0, scrollY: true }, [
-        ui.col({ w: "full", px: 12, pt: 12, gap }, body),
+        ui.col({ w: "full", px: 14, pt: 12, gap: 12 }, popoverBody(found, sessionId, modeOf(display.Get()))),
       ]),
-      ui.row({ w: "full", px: 12, pt: gap, pb: 12, gap: 6, justify: "end", wrap: true }, actions),
+      ui.row({ w: "full", px: 8, pt: 8, pb: 8, justify: "end" }, [all]),
     ]);
-    return popoverCard(content, width);
+    return popoverCard(content, popoverWidth());
   }
 
   const { claudeFor, gptFor, agyFor, providerNote, reportProviders } = plans;

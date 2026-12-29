@@ -30,39 +30,35 @@ test("the stats and quota chips open their popovers", async (t) => {
   press(tree, "gu-quota-s1");
   assert.deepEqual(callsOf(host, "Popover.Toggle"), [
     [{ id: "stats", anchorKey: "gu-stats-s1", triggerKey: "gu-stats-s1", side: "bottom", align: "end", data: { sessionId: "s1" } }],
-    [{ id: "quota", anchorKey: "gu-quota-s1", triggerKey: "gu-quota-s1", side: "bottom", align: "end", data: { directory: "/w" } }],
+    [{ id: "quota", anchorKey: "gu-quota-s1", triggerKey: "gu-quota-s1", side: "bottom", align: "end", data: { directory: "/w", sessionId: "s1" } }],
   ]);
 });
 
-test("the quota popover's details button runs the usage view and falls back to the report", async (t) => {
+test("the quota popover's button closes it and opens the quotas", async (t) => {
   const host = createHost();
   t.after(() => host.dispose());
   const tree = await host.settle(() => host.render(host.popovers.quota, { ...props, data: { directory: "/w" } }));
-  assert.deepEqual(host.errors, []);
-  press(tree, "gu-quota-details");
-  assert.deepEqual(callsOf(host, "Popover.Close"), [[]]);
-  assert.deepEqual(callsOf(host, "Commands.Run"), [["usage.view"]]);
-  assert.deepEqual(callsOf(host, "Layout.OpenSettings"), []);
-
-  const fallback = createHost({ commandsRun: () => false });
-  t.after(() => fallback.dispose());
-  const fallbackTree = await fallback.settle(() => fallback.render(fallback.popovers.quota, { ...props, data: { directory: "/w" } }));
-  assert.deepEqual(fallback.errors, []);
-  press(fallbackTree, "gu-quota-details");
-  assert.deepEqual(callsOf(fallback, "Popover.Close"), [[]]);
-  assert.deepEqual(callsOf(fallback, "Commands.Run"), [["usage.view"]]);
-  assert.deepEqual(callsOf(fallback, "Layout.OpenSettings"), [["report"]]);
-});
-
-test("the quota popover's report button closes and opens the report", async (t) => {
-  const host = createHost();
-  t.after(() => host.dispose());
-  const tree = await host.settle(() => host.render(host.popovers.quota, { ...props, data: { directory: "/w" } }));
-  assert.deepEqual(host.errors, []);
-  press(tree, "gu-quota-report");
+  press(tree, "gu-quota-all");
   assert.deepEqual(callsOf(host, "Popover.Close"), [[]]);
   assert.deepEqual(callsOf(host, "Layout.OpenSettings"), [["report"]]);
-  assert.deepEqual(callsOf(host, "Commands.Run"), []);
+  assert.equal(byKey(await host.settle(() => host.render(host.pages.report)), "gu-view:limits").args[0].variant, "neutral");
+  assert.deepEqual(host.errors, []);
+});
+
+test("the quota popover details the plan of the model in use and gives the others a line each", async (t) => {
+  for (const [provider, title, others] of [
+    ["openai", "gpt.title", ["go", "claude"]],
+    ["claude-agent", "claude.title", ["go", "gpt"]],
+    ["opencode-go", "chip.title", ["claude", "gpt"]],
+    ["elsewhere", "chip.title", ["claude", "gpt"]],
+  ]) {
+    const host = createHost({ provider });
+    t.after(() => host.dispose());
+    const tree = await host.settle(() => host.render(host.popovers.quota, { ...props, data: { directory: "/w", sessionId: "s1" } }));
+    assert.equal(byKey(tree, "gu-quota-current").args[1][0].args[0], title, provider);
+    assert.deepEqual(byKey(tree, "gu-quota-others").args[1].map((row) => row.args[0].key), others.map((id) => "plan-" + id));
+    assert.deepEqual(host.errors, []);
+  }
 });
 
 test("the sidebar collapses and expands through its store and keeps its other fields", async (t) => {

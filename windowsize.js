@@ -1,24 +1,23 @@
-// The quota popover's size for the window it opens in. No service tells the window's size, but the host hands it to
+// The quota popover's width for the window it opens in. No service tells the window's size, but the host hands it to
 // whatever draws in the `window.overlay` slot; this one draws nothing and takes note.
 
 const optional = require("./optional");
-const { popoverSize } = require("./popoversize");
+const { popoverWidth } = require("./popoversize");
 
-// Returns a function for renders. On a host without the slot, only its own idea of "narrow" counts.
-module.exports = function trackWindow(ctx, layout, isDisposed) {
+// Returns a function for renders.
+module.exports = function trackWindow(ctx, isDisposed) {
   const resized = ctx.CreateSignal();
-  let size = {};
+  let current = popoverWidth();
 
   function announce() {
     if (!isDisposed()) resized.Fire();
   }
 
-  function note(_view, { width, height }) {
-    const before = popoverSize(size, false);
-    size = { width, height };
-    const after = popoverSize(size, false);
+  function note(_view, { width }) {
+    const before = current;
+    current = popoverWidth(width);
     // Not during a render, and only when the popover would look different.
-    if (after.width !== before.width || after.dense !== before.dense) setTimeout(announce, 0);
+    if (current !== before) setTimeout(announce, 0);
     return undefined;
   }
 
@@ -26,6 +25,6 @@ module.exports = function trackWindow(ctx, layout, isDisposed) {
 
   return () => {
     const _ = resized.Version();
-    return popoverSize(size, layout.Narrow());
+    return current;
   };
 };
