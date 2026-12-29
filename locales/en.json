@@ -20,6 +20,8 @@
   "stats.tokens": "{{tokens}} tokens",
   "chip.title": "OpenCode Go quota",
   "sidebar.showQuota": "Display quota block in the sidebar",
+  "sidebar.expand": "Show every limit",
+  "sidebar.collapse": "Show one limit per plan",
   "sidebar.signin": "Sign in",
   "sidebar.failed": "Error",
   "sidebar.loading": "Loading…",

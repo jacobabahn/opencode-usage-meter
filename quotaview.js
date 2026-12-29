@@ -174,8 +174,9 @@ module.exports = function createQuotaView(deps) {
     return [currentPlan(current, now, mode), ui.divider(), ui.col({ key: "gu-quota-others", w: "full", gap: 8 }, lines)];
   }
 
-  // A popover's card around `body`, with the way to the quotas page.
-  function quotaCard(body) {
+  function renderQuotaPopover(view, { data }) {
+    const { directory, sessionId } = isTable(data) ? data : {};
+    const found = plans.survey(directory ?? routedDir());
     const all = ui.button({
       key: "gu-quota-all",
       text: f.t("chip.allQuotas"),
@@ -189,23 +190,17 @@ module.exports = function createQuotaView(deps) {
     // In a window too low for it the limits scroll, and the button stays in view.
     const content = ui.col({ w: "full", shrink: true, minH: 0 }, [
       ui.col({ key: "gu-quota-scroll", w: "full", shrink: true, minH: 0, scrollY: true }, [
-        ui.col({ w: "full", px: 14, pt: 12, gap: 12 }, body),
+        ui.col({ w: "full", px: 14, pt: 12, gap: 12 }, popoverBody(found, sessionId, modeOf(display.Get()))),
       ]),
       ui.row({ w: "full", px: 8, pt: 8, pb: 8, justify: "end" }, [all]),
     ]);
     return popoverCard(content, popoverWidth());
   }
 
-  function renderQuotaPopover(view, { data }) {
-    const { directory, sessionId } = isTable(data) ? data : {};
-    const found = plans.survey(directory ?? routedDir());
-    return quotaCard(popoverBody(found, sessionId, modeOf(display.Get())));
-  }
-
   const { claudeFor, gptFor, agyFor, providerNote, reportProviders } = plans;
   const { resetText, shownText, lineRow } = rows;
   return {
     renderQuotaChip, renderTitlebarPill, titlebarInputs, renderQuotaPopover,
-    claudeFor, gptFor, agyFor, providerNote, reportProviders, resetText, shownText, lineRow, modelInUse, quotaCard,
+    claudeFor, gptFor, agyFor, providerNote, reportProviders, resetText, shownText, lineRow, modelInUse,
   };
 };

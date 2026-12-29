@@ -120,7 +120,7 @@ module.exports = plugin.defineWindow((ctx) => {
 
   const statsView = createStatsView(shared);
   const quotaView = createQuotaView({ ...shared, popoverWidth: trackWindow(ctx, isDisposed) });
-  const { renderSidebarQuota, renderSidebarCard } = createQuotaSidebar({ ...shared, ...quotaView });
+  const { renderSidebarQuota } = createQuotaSidebar({ ...shared, ...quotaView });
 
   // A host without this place for it also gets no settings for the sidebar block.
   const hasSidebar = optional(() => {
@@ -144,7 +144,6 @@ module.exports = plugin.defineWindow((ctx) => {
   const framed = fork ? { surface: true } : {};
   ctx.AddPopover({ id: "stats", title: f.t("stats.title"), width: 320, render: statsView.renderStatsPopover, ...framed });
   ctx.AddPopover({ id: "quota", title: f.t("section.limits"), width: CARD, render: quotaView.renderQuotaPopover, ...framed });
-  if (hasSidebar) ctx.AddPopover({ id: "sidebar-quota", title: f.t("section.limits"), width: CARD, render: renderSidebarCard, ...framed });
 
   const actions = { openReport, refreshQuota };
   Entries.addReportPage(ctx, f, report, hasSidebar);

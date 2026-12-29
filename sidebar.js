@@ -1,4 +1,4 @@
-// How the quota block at the foot of the sidebar is drawn: a column per plan, all of it one button.
+// How the quota block at the foot of the sidebar is drawn: a column per plan, or every limit once expanded.
 
 const Windows = require("./windows");
 
@@ -17,17 +17,29 @@ function meter(ui, { window, wait }, mode) {
   ];
 }
 
+const FRAME = { w: "full", px: 8, py: 6, fill: "bg-base", border: "border-weak", radius: 8 };
+const button = (label, onPress) => ({ role: "button", focusable: true, hover: "surface-hover", label, onPress });
+
 /**
  * `plans`: `{ id, name, window, wait }`, or `{ id, name, note }` for one without figures. `message` stands in for them
  * while there are none. `current` is the id of the plan behind the model in use, whose name stands out.
  */
-module.exports = function sidebarCard(ui, { key, plans, current, message, mode, label, help, open }) {
+function compact(ui, { plans, current, message, mode, label, help, press }) {
   const column = (plan) =>
     ui.col({ key: (plan.window ? "meter-" : "meter-note-") + plan.id, w: 0, grow: 1, shrink: true, minW: 0, gap: 2 }, [
       ui.text(plan.name, plan.id === current ? CURRENT : SMALL),
       ...(plan.window ? meter(ui, plan, mode) : [ui.text(plan.note, SMALL)]),
     ]);
-  const frame = { w: "full", gap: 10, px: 8, py: 6, fill: "bg-base", border: "border-weak", radius: 8 };
-  const press = { role: "button", focusable: true, hover: "surface-hover", press: "surface-press", label, help, onPress: open };
-  return ui.row({ key, ...frame, ...press }, plans.length > 0 ? plans.map(column) : [ui.text(message, SMALL)]);
-};
+  const look = { ...FRAME, gap: 10, press: "surface-press", help };
+  return ui.row({ key: "gu-sidebar-quota", ...look, ...button(label, press) }, plans.length > 0 ? plans.map(column) : [ui.text(message, SMALL)]);
+}
+
+// Every limit. A press on them shrinks the block again; the `footer` under them has a button of its own.
+function expanded(ui, { groups, label, press, footer }) {
+  return ui.col({ key: "gu-sidebar-expanded", ...FRAME, px: 0, py: 0 }, [
+    ui.col({ key: "gu-sidebar-quota", w: "full", px: 8, py: 6, gap: 9, radius: 8, ...button(label, press) }, groups),
+    ui.row({ w: "full", px: 2, pb: 2, justify: "end" }, [footer]),
+  ]);
+}
+
+module.exports = { compact, expanded };
