@@ -5,10 +5,10 @@
    "border": "border-weak",
    "fill": "surface-1",
    "minH": 0,
-   "radius": 12,
+   "radius": 8,
    "shadow": "floating",
    "shrink": true,
-   "w": 320
+   "w": 226
   },
   [
    {
@@ -37,7 +37,7 @@
            {
             "gap": 12,
             "pt": 12,
-            "px": 14,
+            "px": 8,
             "w": "full"
            },
            [
@@ -55,7 +55,7 @@
                 "args": [
                  "claude.name",
                  {
-                  "color": "text-strong",
+                  "color": "text-weak",
                   "size": 12,
                   "truncate": true,
                   "weight": "semibold"
@@ -423,7 +423,7 @@
                 "args": [
                  "sidebar.title",
                  {
-                  "color": "text-strong",
+                  "color": "text-weak",
                   "size": 12,
                   "truncate": true,
                   "weight": "semibold"
@@ -686,7 +686,7 @@
          "justify": "end",
          "pb": 8,
          "pt": 8,
-         "px": 8,
+         "px": 2,
          "w": "full"
         },
         [

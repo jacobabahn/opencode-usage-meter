@@ -64,11 +64,18 @@ test("the quota popover details the plan of the model in use and gives the other
 test("the sidebar opens a card above it, and the card's button the quotas", async (t) => {
   const host = createHost();
   t.after(() => host.dispose());
-  press(await host.settle(() => host.render(host.slots.sidebar, props)), "gu-sidebar-quota");
   const key = "gu-sidebar-quota";
-  assert.deepEqual(callsOf(host, "Popover.Toggle"), [
-    [{ id: "sidebar-quota", anchorKey: key, triggerKey: key, side: "top", align: "start", data: { directory: "/w" } }],
-  ]);
+  const tree = await host.settle(() => host.render(host.slots.sidebar, props));
+  press(tree, key);
+  const { onDrag } = byKey(tree, key).args[0];
+  onDrag({ phase: "down", x: 75, fx: 0.25 });
+  onDrag({ phase: "up", x: 80, fx: 0.9 });
+  press(tree, key);
+  onDrag({ phase: "down", x: 0, fx: 0 });
+  press(tree, key);
+  const toggles = callsOf(host, "Popover.Toggle").map(([spec]) => spec);
+  const place = { id: "sidebar-quota", anchorKey: key, triggerKey: key, side: "top", align: "center", gap: 6 };
+  assert.deepEqual(toggles, [226, 300, 300].map((width) => ({ ...place, data: { directory: "/w", width } })), "as wide as the block");
   assert.deepEqual(callsOf(host, "Layout.OpenSettings"), []);
 
   press(await host.settle(() => host.render(host.popovers["sidebar-quota"], { data: { directory: "/w" } })), "gu-quota-all");

@@ -17,6 +17,7 @@
       "hover": "surface-hover",
       "key": "gu-sidebar-quota",
       "label": "plugin.title · sidebar.used",
+      "onDrag": "[fn]",
       "onPress": "[fn]",
       "press": "surface-press",
       "px": 8,

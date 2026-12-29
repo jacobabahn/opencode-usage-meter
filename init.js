@@ -144,7 +144,7 @@ module.exports = plugin.defineWindow((ctx) => {
   const framed = fork ? { surface: true } : {};
   ctx.AddPopover({ id: "stats", title: f.t("stats.title"), width: 320, render: statsView.renderStatsPopover, ...framed });
   ctx.AddPopover({ id: "quota", title: f.t("section.limits"), width: CARD, render: quotaView.renderQuotaPopover, ...framed });
-  if (hasSidebar) ctx.AddPopover({ id: "sidebar-quota", title: f.t("section.limits"), width: CARD, render: renderSidebarCard, ...framed });
+  if (hasSidebar) ctx.AddPopover({ id: "sidebar-quota", title: f.t("section.limits"), render: renderSidebarCard });
 
   const actions = { openReport, refreshQuota };
   Entries.addReportPage(ctx, f, report, hasSidebar);
