@@ -195,4 +195,10 @@ function plain(tree) {
   }, 1);
 }
 
-module.exports = { createHost, byKey, find, plain, NOW };
+// The report as it settles after a press on one of its sources.
+async function pickSource(host, draw, source) {
+  byKey(await host.settle(draw), "gu-source:" + source).args[0].onPress();
+  return host.settle(draw);
+}
+
+module.exports = { createHost, byKey, find, plain, pickSource, NOW };

@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { createHost, byKey, NOW } = require("../testing/host");
+const { createHost, byKey, pickSource, NOW } = require("../testing/host");
 const Calendar = require("../calendar");
 const { DAY, HOUR } = require("../lib");
 
@@ -26,7 +26,7 @@ test("redraws check a single bucket and reload at local and UTC midnight", async
   };
   const draw = () => host.render(host.pages.report);
   const stats = () => host.requests.filter((url) => url.includes("/session/stats"));
-  const tree = await host.settle(draw);
+  const tree = await pickSource(host, draw, "local");
   byKey(tree, "gu-range:quarter").args[0].onPress();
   await host.settle(draw);
   const before = stats().length;

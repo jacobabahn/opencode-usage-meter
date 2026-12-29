@@ -15,9 +15,9 @@ function createReportData({ ctx, deps, changed, localUsage }) {
   const system = ctx.GetService("System");
   if (typeof system.UtcOffset === "function") Calendar.setUtcOffset((ms) => system.UtcOffset(ms));
 
-  // `source` is "all", "local" or "console", or undefined until one is picked. `localGen` counts the loads of this
+  // `source` is "all", "local" or "console". `localGen` counts the loads of this
   // computer's report; the chart is drawn again for each.
-  const state = { range: "month", source: undefined, localGen: 0 };
+  const state = { range: "month", source: "all", localGen: 0 };
   const account = createConsoleReports({ ctx, changed });
   const local = createLocalReports({
     ctx,
@@ -28,7 +28,7 @@ function createReportData({ ctx, deps, changed, localUsage }) {
   });
   let combined; // the last combined report, with the parts it was made of
 
-  const source = () => state.source ?? (account.connected() ? "all" : "local");
+  const source = () => state.source;
   const directory = () => sessions.Routed()?.directory ?? undefined;
 
   // Codex's files count only where ChatGPT is connected in OpenCode, so where they are all there is to read, they are

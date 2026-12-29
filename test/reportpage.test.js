@@ -1,7 +1,7 @@
 // What the usage report's controls do: stored settings, refresh, CSV export, hover, Console and actions.
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { createHost, byKey, find, plain } = require("../testing/host");
+const { createHost, byKey, find, plain, pickSource } = require("../testing/host");
 
 const props = { sessionId: "s1", directory: "/w", width: 420 };
 const statsURL = (url) => url.includes("/session/stats");
@@ -16,7 +16,7 @@ async function openReport(t, options) {
   t.after(() => host.dispose());
   const spec = host.pages.report;
   const draw = () => host.render(spec, props);
-  const tree = await host.settle(draw);
+  const tree = options?.source ? await pickSource(host, draw, options.source) : await host.settle(draw);
   assert.deepEqual(host.errors, []);
   return { host, spec, draw, tree };
 }
@@ -118,6 +118,7 @@ test("each display switch and select stores its exact value and keeps the other 
 
 test("refresh re-reads limits and stats and drops the bucket cache", async (t) => {
   const { host, spec, tree } = await openReport(t);
+  assert.equal(byKey(tree, "gu-source:all").args[0].variant, "neutral", "every source counts at first");
   const countRequests = () => {
     const counts = new Map();
     for (const url of host.requests) {
@@ -145,9 +146,8 @@ test("refresh re-reads limits and stats and drops the bucket cache", async (t) =
 });
 
 test("CSV export writes the whole local report under its exact name", async (t) => {
-  const { host, spec } = await openReport(t);
-  const writes = [];
-  const reveals = [];
+  const { host, spec } = await openReport(t, { source: "local" });
+  const [writes, reveals] = [[], []];
   host.services.App.WriteDataFileAsync = async (...args) => {
     writes.push(args);
     return { ok: true };
@@ -220,7 +220,7 @@ test("open in Console buttons open the workspace usage URL", async (t) => {
 });
 
 test("hovering a chart column enters and leaves the hover card", async (t) => {
-  const { host, spec, tree } = await openReport(t);
+  const { host, spec, tree } = await openReport(t, { source: "local" });
   const cell = find(tree, (n) => n.args[0]?.key === "3" && typeof n.args[0].onHover === "function");
   assert.ok(cell);
   cell.args[0].onHover({ entered: true });
@@ -267,7 +267,7 @@ test("one price lookup per provider and model per render, including missing pric
     model: { providerID, id: "shared" }, steps: 1, tokens: { input: 1_000_000, cache: {} },
   }));
   const { host, tree, draw } = await openReport(t, {
-    request: (url) => statsURL(url) ? { ok: true, json: { data: { models } } } : undefined,
+    source: "local", request: (url) => statsURL(url) ? { ok: true, json: { data: { models } } } : undefined,
   });
   const catalog = [{ providerID: "a", id: "shared", cost: [{ input: 2 }] }, { providerID: "b", id: "shared" }];
   host.services.Server.Resource = (url) => ({ json: { data: url.startsWith("/api/model") ? catalog : [] } });
@@ -297,7 +297,7 @@ function exporter(host, spec) {
 
 test("nothing is exported for a new range until its own report has loaded", async (t) => {
   let answer = () => undefined;
-  const { host, spec, draw, tree } = await openReport(t, { request: (url) => (statsURL(url) ? answer() : undefined) });
+  const { host, spec, draw, tree } = await openReport(t, { source: "local", request: (url) => (statsURL(url) ? answer() : undefined) });
   const csv = exporter(host, spec);
   assert.equal(csv.disabled(), false);
 
@@ -363,7 +363,7 @@ const oneLost = (lost) => (url) => {
 
 test("a day that could not be read is shown and exported as missing, not as zero", async (t) => {
   let lost = true;
-  const { host, spec, draw, tree } = await openReport(t, { request: oneLost(() => lost) });
+  const { host, spec, draw, tree } = await openReport(t, { source: "local", request: oneLost(() => lost) });
   assert.ok(byKey(tree, "gu-incomplete"), "the report says it is incomplete");
   const csv = exporter(host, spec);
   await csv.press();
