@@ -53,7 +53,7 @@ function createReport(ctx, deps) {
   const { state, account } = data;
   const csv = createCsvExport({ data, app, system });
   const chartUi = ReportChart.new({ ctx, data, changed, f });
-  const limitsUi = createLimitsUi({ ctx, f, goName });
+  const limitsUi = createLimitsUi({ ctx, f });
   const page = { view: "tokens", breakdown: "model" };
 
   // The report's compact numbers have a capital letter: 1.51B, 82.1M.
@@ -124,12 +124,10 @@ function createReport(ctx, deps) {
   }
 
   // What the user should know before reading the figures.
-  function notices({ src, dir, entry, now, others }, report) {
+  function notices({ src, dir }, report) {
     const lostSlots = report !== undefined && report.perDay.some(Ledger.missing);
     const lostCodex = src === "all" && localUsage.codexOnly && localUsage.failed && deps.gptLinked(dir);
     return present([
-      limitsUi.banner(entry, now, others.length > 0 ? goName : undefined),
-      ...others.map(({ windows, name }) => limitsUi.bannerView(windows, now, name)),
       consoleNotice(src),
       src !== "console" && data.local.failed ? ui.text(f.t("stats.error"), WEAK) : undefined,
       lostSlots ? ui.text(f.t("report.incomplete"), WEAK, { key: "gu-incomplete", wrap: true }) : undefined,

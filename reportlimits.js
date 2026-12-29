@@ -1,5 +1,5 @@
-// Plan limits in the usage report: a banner for the one about to stop the user, a row per window with its pace, the
-// Console's budgets, and a strip that sums the windows up under the other views. The side panel shows the rows too.
+// Plan limits in the usage report: a row per window with its pace, the Console's budgets, and a strip that sums the
+// windows up under the other views. The side panel shows the rows too.
 
 const ui = require("@opencode/ui");
 const { duration } = require("./format");
@@ -11,9 +11,6 @@ const BAR = 6;
 const EMPHASIS = { weight: "medium" };
 const WRAP = { wrap: true };
 const FILL_ROW = { grow: 1, shrink: true, minW: 0 };
-
-const LIMITED = { title: "banner.limited", icon: "circle-ban-sign", color: "status-danger" };
-const CLOSE = { title: "banner.close", icon: "warning", color: "status-warning" };
 
 const nearest = (percent) => Math.floor(percent + 0.5);
 const goWindows = (entry, now) => Windows.readAll(entry.info?.go, now);
@@ -35,8 +32,7 @@ function emptyReason({ error, info }) {
   return info === undefined ? "loading" : "none.body";
 }
 
-// `goName` is what the Go plan is called where other plans are shown beside it.
-function createLimitsUi({ ctx, f, goName }) {
+function createLimitsUi({ ctx, f }) {
   const i18n = ctx.GetService("I18n");
   const resetsIn = (ms) => f.t("resets.in", { duration: duration(ms) });
 
@@ -70,40 +66,13 @@ function createLimitsUi({ ctx, f, goName }) {
     return ui.col({ key, gap: 6 }, nodes);
   }
 
-  function bannerBody({ limited, used, resetsAt, runsOutAt }, now, name) {
-    if (limited) {
-      const own = name === undefined || name === goName;
-      return f.t(own ? "banner.limited.body" : "banner.limited.other", { duration: duration(resetsAt - now) });
-    }
-    const [key, until] = runsOutAt === undefined ? ["banner.close.reset", resetsAt] : ["banner.close.body", runsOutAt];
-    return f.t(key, { percent: nearest(used), duration: duration(until - now) });
-  }
-
-  // Undefined while no window is limited or close to it. `name` says whose limit it is.
-  function bannerView(windows, now, name) {
-    const worst = Windows.tightest(windows);
-    if (!worst || !(worst.limited || worst.level >= 1)) return undefined;
-    const { title, icon, color } = worst.limited ? LIMITED : CLOSE;
-    const heading = f.t(title, { window: f.t("window." + worst.key + ".adj") });
-    const box = { key: "gu-banner" + (name ?? ""), gap: 10, pad: 10, radius: 8, align: "start", fill: color + "-bg", border: color };
-    return ui.row(box, [
-      ui.icon(icon, { size: 16, color }),
-      ui.col({ gap: 2, ...FILL_ROW }, [
-        ui.text(name === undefined ? heading : `${name}: ${heading}`, { size: 12, weight: "semibold", color: "text-strong", wrap: true }),
-        ui.text(bannerBody(worst, now, name), { size: 11.5, color: "text-weak", wrap: true }),
-      ]),
-    ]);
-  }
-
-  // A plan other than Go: `{ id, name, title, windows, note }`.
-  function providerLimits({ id, name, title, windows, note }, now) {
-    const banner = bannerView(windows, now, name);
+  // A plan other than Go: `{ id, title, windows, note }`.
+  function providerLimits({ id, title, windows, note }, now) {
     const rows = windows.map((window) => windowRow(window, now));
     if (note !== undefined) rows.push(ui.text(note, WEAK, WRAP));
     else if (rows.length === 0) rows.push(ui.shimmer(f.t(id + ".loading"), WEAK));
     return ui.col({ key: "gu-limits-" + id, gap: 12 }, [
       ui.text(title, H2),
-      ...(banner ? [banner] : []),
       ui.col(CARD, { gap: 16 }, rows),
     ]);
   }
@@ -127,8 +96,7 @@ function createLimitsUi({ ctx, f, goName }) {
     const group = (rows, cardGap, plainGap) => (plain ? ui.col({ w: "full", gap: plainGap }, rows) : ui.col(CARD, { gap: cardGap }, rows));
     const { error, updatedAt, info } = entry;
     const windows = goWindows(entry, now);
-    const banner = bannerView(windows, now);
-    const nodes = banner ? [banner] : [];
+    const nodes = [];
     if (windows.length === 0) {
       nodes.push(ui.text(f.t(emptyReason(entry)), WEAK, WRAP));
     } else {
@@ -163,9 +131,8 @@ function createLimitsUi({ ctx, f, goName }) {
       windows.map((window) => stripItem(window, now)),
     );
   }
-  const banner = (entry, now, name) => bannerView(goWindows(entry, now), now, name);
 
-  return { banner, bannerView, providerLimits, limitsView, strip };
+  return { providerLimits, limitsView, strip };
 }
 
 module.exports = { createLimitsUi };

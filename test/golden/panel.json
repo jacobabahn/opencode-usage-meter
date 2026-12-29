@@ -118,68 +118,6 @@
               },
               [
                {
-                "type": "row",
-                "args": [
-                 {
-                  "align": "start",
-                  "border": "status-warning",
-                  "fill": "status-warning-bg",
-                  "gap": 10,
-                  "key": "gu-banner",
-                  "pad": 10,
-                  "radius": 8
-                 },
-                 [
-                  {
-                   "type": "icon",
-                   "args": [
-                    "warning",
-                    {
-                     "color": "status-warning",
-                     "size": 16
-                    }
-                   ]
-                  },
-                  {
-                   "type": "col",
-                   "args": [
-                    {
-                     "gap": 2,
-                     "grow": 1,
-                     "minW": 0,
-                     "shrink": true
-                    },
-                    [
-                     {
-                      "type": "text",
-                      "args": [
-                       "banner.close{\"window\":\"window.weekly.adj\"}",
-                       {
-                        "color": "text-strong",
-                        "size": 12,
-                        "weight": "semibold",
-                        "wrap": true
-                       }
-                      ]
-                     },
-                     {
-                      "type": "text",
-                      "args": [
-                       "banner.close.body{\"percent\":55,\"duration\":\"2d 10h\"}",
-                       {
-                        "color": "text-weak",
-                        "size": 11.5,
-                        "wrap": true
-                       }
-                      ]
-                     }
-                    ]
-                   ]
-                  }
-                 ]
-                ]
-               },
-               {
                 "type": "col",
                 "args": [
                  {
