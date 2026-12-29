@@ -84,8 +84,11 @@ test("the session scan runs in Node without anything installed, or else in OpenC
     { timestamp: at, type: "turn_context", payload: { model: "gpt" } },
     { timestamp: at, type: "event_msg", payload: { type: "token_count", info: { total_token_usage: usage, last_token_usage: usage } } },
   ].map((line) => JSON.stringify(line)).join("\n"));
+  // The machine may have its own Node in the folders the script adds.
+  const script = scripts.usage.replace("/opt/homebrew/bin:/usr/local/bin:", "");
+  assert.notEqual(script, scripts.usage);
   const scan = (env) => {
-    const result = spawnSync("/bin/sh", ["-c", scripts.usage], { env: { HOME: home, ...env }, input: require("../usage/localscan"), encoding: "utf8", timeout: 20_000 });
+    const result = spawnSync("/bin/sh", ["-c", script], { env: { HOME: home, ...env }, input: require("../usage/localscan"), encoding: "utf8", timeout: 20_000 });
     assert.equal(result.status, 0, result.stderr);
     return result.stdout.trim();
   };
