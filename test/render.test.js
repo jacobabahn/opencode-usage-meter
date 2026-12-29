@@ -23,11 +23,9 @@ async function surface(t, name, options, pick, extra) {
   return { host, spec, tree };
 }
 
-const compactStore = { sidebarQuota: { showQuota: true, compact: true } };
 const usedStore = { displayPreferences: { chip: "used", sidebar: "used", number: "short", titlebarMeters: true } };
 for (const [name, options, pick, extra] of [
   ["sidebar", {}, (h) => h.slots.sidebar],
-  ["sidebar-compact", { stores: compactStore }, (h) => h.slots.sidebar],
   ["sidebar-used", { stores: usedStore }, (h) => h.slots.sidebar],
   ["stats-chip", {}, (h) => h.slots.stats],
   ["quota-chip-gpt", {}, (h) => h.slots.quota],
@@ -110,8 +108,8 @@ test("switching to a session in another folder reads nothing until that folder's
   const surfaces = [host.slots.sidebar, host.slots.quota];
   const draw = (directory) => plain(surfaces.map((spec) => host.render(spec, { ...props, directory })));
   const first = await host.settle(() => draw("/w"));
-  assert.match(first, /gpt-rolling/);
-  assert.match(first, /go-rolling/);
+  assert.match(first, /meter-gpt/);
+  assert.match(first, /meter-go/);
   const sent = host.requests.length;
   // The popover anchors to its own folder in a handler, so the trees are otherwise the same.
   assert.equal(draw("/other"), first, "first redraw");
@@ -140,8 +138,8 @@ test("a folder without a plan stops showing the previous folder's limits once it
   host.advance(125_000);
   host.tick();
   const tree = await host.settle(draw);
-  assert.doesNotMatch(plain(tree), /(gpt|claude|go)-rolling/);
-  assert.match(plain(await host.settle(() => host.render(host.slots.sidebar, props))), /gpt-rolling/, "the first folder keeps its own");
+  assert.doesNotMatch(plain(tree), /meter-(gpt|claude|go)/);
+  assert.match(plain(await host.settle(() => host.render(host.slots.sidebar, props))), /meter-gpt/, "the first folder keeps its own");
 });
 
 test("going back to a folder on the same account keeps the newest Go figures", async (t) => {
@@ -178,19 +176,19 @@ for (const [name, answer] of [["an error", { ok: false, status: 500 }], ["no ans
     t.after(() => host.dispose());
     const draw = (directory) => () => plain([host.render(host.slots.sidebar, { ...props, directory }), host.render(host.popovers.quota, { ...props, data: { directory } })]);
     await host.settle(draw("/w"));
-    assert.match(await host.settle(draw("/other")), /go-rolling/, "until it answers, the last folder's reading stands in");
+    assert.match(await host.settle(draw("/other")), /meter-go/, "until it answers, the last folder's reading stands in");
     host.advance(125_000);
     host.tick();
     const failed = await host.settle(draw("/other"));
-    assert.doesNotMatch(failed, /(gpt|claude|go)-rolling/);
+    assert.doesNotMatch(failed, /meter-(gpt|claude|go)/);
     assert.match(failed, /error\.title/);
-    assert.match(await host.settle(draw("/w")), /go-rolling/, "the first folder keeps its own");
+    assert.match(await host.settle(draw("/w")), /meter-go/, "the first folder keeps its own");
     broken = false;
     draw("/other")();
     host.advance(125_000);
     draw("/other")();
     host.tick();
-    assert.match(await host.settle(draw("/other")), /gpt-rolling/, "it is asked again at its usual time");
+    assert.match(await host.settle(draw("/other")), /meter-gpt/, "it is asked again at its usual time");
     assert.deepEqual(host.errors, []);
   });
 }
@@ -202,11 +200,11 @@ test("a folder not asked yet stops showing limits the folder they came from no l
   t.after(() => host.dispose());
   const draw = (directory) => () => plain(host.render(host.slots.sidebar, { ...props, directory }));
   await host.settle(draw("/w"));
-  assert.match(draw("/other")(), /go-rolling/);
+  assert.match(draw("/other")(), /meter-go/);
   connected = false;
   host.advance(60_000);
   await host.commands.refresh.run();
-  assert.doesNotMatch(await host.settle(draw("/other")), /(gpt|claude|go)-rolling/);
+  assert.doesNotMatch(await host.settle(draw("/other")), /meter-(gpt|claude|go)/);
 });
 
 const monthly = { ok: true, status: 200, json: { data: { go: { monthly: { percent: 30, resetsAt: NOW + 20 * 86_400_000 } } } } };
@@ -252,7 +250,7 @@ test("a passing read failure adds nothing to the sidebar's tooltip while the fig
   const run = host.services.Process.RunAsync;
   host.services.Process.RunAsync = async (spec) => (down ? { ok: false } : run(spec));
   const draw = () => host.render(host.slots.sidebar, props);
-  const help = async () => byKey(await host.settle(draw), "meter-details").args[0].help;
+  const help = async () => byKey(await host.settle(draw), "gu-sidebar-quota").args[0].help;
   await help();
   down = true;
   host.advance(60_000);

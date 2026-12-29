@@ -30,16 +30,6 @@ function createQuotaRows(ui, f) {
   const meter = (window, value) =>
     ui.progressBar({ w: "full", value, max: 100, tone: Windows.levelTone(window.level), height: 4 });
 
-  // The cells of a single-line row: short name, bar, percentage.
-  function barCells(window, mode) {
-    const stub = window.level >= 1 ? 3 : 0; // keeps the colour in sight with nothing left
-    return [
-      ui.text(f.t("window." + window.key + ".short"), { ...LABEL, noWrap: true, w: 46 }),
-      ui.col({ grow: 1, shrink: true, minW: 0 }, [meter(window, Math.max(Windows.shown(window, mode), stub))]),
-      ui.text(`${percentOf(window, mode)}%`, { ...FIGURE, weight: "semibold", w: 34, noWrap: true, color: strong(window) }),
-    ];
-  }
-
   // A window in two lines, and a third while it is being spent faster than it lasts.
   function windowRow(window, now, mode) {
     const fades = { truncate: true, shrink: true, minW: 0 };
@@ -71,7 +61,7 @@ function createQuotaRows(ui, f) {
     ]);
   }
 
-  return { resetText, shownText, windowLine, barCells, windowRow, planRow };
+  return { resetText, shownText, windowLine, windowRow, planRow };
 }
 
 module.exports = { LABEL, percentOf, createQuotaRows };

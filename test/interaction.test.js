@@ -61,26 +61,13 @@ test("the quota popover details the plan of the model in use and gives the other
   }
 });
 
-test("the sidebar collapses and expands through its store and keeps its other fields", async (t) => {
-  const host = createHost({ stores: { sidebarQuota: { showQuota: true, compact: false, extra: "keep" } } });
-  t.after(() => host.dispose());
-  let tree = await host.settle(() => host.render(host.slots.sidebar, props));
-  assert.deepEqual(host.errors, []);
-  press(tree, "meter-size");
-  assert.deepEqual(host.stores.sidebarQuota.Get(), { showQuota: true, compact: true, extra: "keep" });
-
-  tree = await host.settle(() => host.render(host.slots.sidebar, props));
-  press(tree, "meter-size");
-  assert.deepEqual(host.stores.sidebarQuota.Get(), { showQuota: true, compact: false, extra: "keep" });
-});
-
-test("the sidebar opens the quotas in either size, with a session and without one", async (t) => {
-  for (const options of [{}, { routed: false }, { stores: { sidebarQuota: { showQuota: true, compact: true } } }]) {
+test("the sidebar opens the quotas with a session and without one", async (t) => {
+  for (const options of [{}, { routed: false }]) {
     const host = createHost(options);
     t.after(() => host.dispose());
     const report = () => host.render(host.pages.report);
     await host.settle(report);
-    press(await host.settle(() => host.render(host.slots.sidebar, props)), "meter-details");
+    press(await host.settle(() => host.render(host.slots.sidebar, props)), "gu-sidebar-quota");
     assert.deepEqual(callsOf(host, "Layout.OpenSettings"), [["report"]]);
     assert.equal(byKey(report(), "gu-view:limits").args[0].variant, "neutral");
     assert.deepEqual(host.errors, []);

@@ -1,4 +1,4 @@
-// Antigravity quota integration across sidebar (expanded & compact), header chip, titlebar, popover & report.
+// Antigravity quota integration across sidebar, header chip, titlebar, popover & report.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { createHost, byKey, plain, NOW } = require("../testing/host");
@@ -48,27 +48,15 @@ function agyHost(options = {}) {
   });
 }
 
-test("expanded sidebar shows both Antigravity groups; compact sidebar collapses them to the tighter one", async (t) => {
+test("the sidebar has one line for both Antigravity groups, with the tighter one's limit", async (t) => {
   const host = agyHost();
   t.after(() => host.dispose());
-  const expanded = await host.settle(() => host.render(host.slots.sidebar, props));
+  const tree = await host.settle(() => host.render(host.slots.sidebar, props));
   assert.deepEqual(host.errors, []);
-  assert.ok(byKey(expanded, "agy-gemini-head"));
-  assert.ok(byKey(expanded, "agy-gemini-rolling"));
-  assert.ok(byKey(expanded, "agy-gemini-weekly"));
-  assert.ok(byKey(expanded, "agy-3p-head"));
-  assert.ok(byKey(expanded, "agy-3p-rolling"));
-  assert.ok(byKey(expanded, "agy-3p-weekly"));
-
-  const compactHost = agyHost({ stores: { sidebarQuota: { showQuota: true, compact: true } } });
-  t.after(() => compactHost.dispose());
-  const compact = await compactHost.settle(() => compactHost.render(compactHost.slots.sidebar, props));
-  assert.deepEqual(compactHost.errors, []);
-  const cell = byKey(compact, "meter-agy");
-  assert.ok(cell, "single Antigravity cell in compact sidebar");
-  assert.match(plain(cell), /20%/, "compact cell shows tighter 3P 5h remaining (20%)");
-  assert.match(plain(compact), /agy\.gemini\.name/, "tooltip still includes Gemini group");
-  assert.match(plain(compact), /agy\.3p\.name/, "tooltip still includes 3P group");
+  assert.match(plain(byKey(tree, "meter-agy")), /"20%"/);
+  const { help } = byKey(tree, "gu-sidebar-quota").args[0];
+  assert.match(help, /agy\.gemini\.name/);
+  assert.match(help, /agy\.3p\.name/);
 });
 
 test("session header chip matches the selected Antigravity model's quota group", async (t) => {

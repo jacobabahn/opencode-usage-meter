@@ -1,45 +1,39 @@
+// How the quota block at the foot of the sidebar is drawn: a line per plan, all of it one button.
+
 const Windows = require("./windows");
 
-// The meters open the details in either size; a button beside them changes the size.
-module.exports = function sidebarCard(ui, props) {
-  const { providers, compact, mode } = props;
-  const frame = {
-    key: "gu-sidebar-quota", w: "full", gap: 4, px: 8, py: compact ? 6 : 8,
-    fill: "bg-base", border: "border-weak", radius: 8,
-  };
-  const details = {
-    key: "meter-details", role: "button", focusable: true, hover: "surface-hover",
-    label: props.label + " · " + props.heading, help: props.help, onPress: props.open,
-  };
-  if (!providers.length) return ui.col({ ...frame, ...details }, props.rows);
-  const toggle = ui.iconButton({
-    key: "meter-size", icon: compact ? "plus" : "minus", variant: "ghost",
-    label: props.toggleLabel, help: props.toggleLabel, onPress: props.toggle,
-  });
-  if (!compact) {
-    return ui.col(frame, [
-      ui.row({ justify: "between", align: "center" }, [
-        ui.text(props.heading, { size: 11, color: "text-weak" }), toggle,
-      ]),
-      ui.col({ ...details, gap: 4, w: "full" }, props.rows),
+const NAME = { size: 12, color: "text-base", noWrap: true, truncate: true, w: 70 };
+const NOTE = { size: 11, color: "text-weak" };
+const REST = { grow: 1, shrink: true, minW: 0 };
+const HEIGHT = 18;
+const STUB = 3; // percent of the bar that keeps its colour in sight with nothing left
+
+// `window` is the one of the plan's limits to show. A plan that has used it up says when it is `back` instead.
+function meterCells(ui, { window, label, back }, mode) {
+  const { level, limited } = window;
+  const share = Windows.shown(window, mode);
+  const bar = ui.progressBar({ w: "full", value: level >= 1 ? Math.max(share, STUB) : share, max: 100, tone: Windows.levelTone(level), height: 4 });
+  const color = Windows.levelColor(level, "text-strong");
+  const figures = limited
+    ? [ui.text(back, { size: 11, color, noWrap: true, textAlign: "end" })]
+    : [
+        ui.text(label, { ...NOTE, noWrap: true, w: 46 }),
+        ui.text(Math.round(share) + "%", { size: 12, weight: "semibold", tabular: true, noWrap: true, textAlign: "end", w: 34, color }),
+      ];
+  return [ui.col(REST, [bar]), ...figures];
+}
+
+/**
+ * `plans`: `{ id, name, window, label, back }`, or `{ id, name, note }` for one without figures. `message` stands in
+ * for them while there are none.
+ */
+module.exports = function sidebarCard(ui, { plans, message, mode, label, help, open }) {
+  const line = (plan) =>
+    ui.row({ key: (plan.window ? "meter-" : "meter-note-") + plan.id, w: "full", h: HEIGHT, gap: 8, align: "center" }, [
+      ui.text(plan.name, NAME),
+      ...(plan.window ? meterCells(ui, plan, mode) : [ui.text(plan.note, { ...NOTE, ...REST, truncate: true, textAlign: "end" })]),
     ]);
-  }
-  const cells = providers.map(([id, title, windows]) => {
-    const w = windows.find(({ key }) => key === "rolling")
-      ?? windows.find(({ key }) => key === "weekly")
-      ?? windows[0];
-    const share = Windows.shown(w, mode);
-    return ui.col({ key: "meter-" + id, w: 0, grow: 1, shrink: true, minW: 0, gap: 2 }, [
-      ui.text(id === "go" ? props.goName : title, { size: 11, color: "text-weak", truncate: true }),
-      ui.text(Math.round(share) + "%", {
-        size: 12, weight: "semibold", tabular: true, noWrap: true,
-        color: Windows.levelColor(w.level, "text-strong"),
-      }),
-      ui.progressBar({ w: "full", value: share, max: 100, tone: Windows.levelTone(w.level), height: 3 }),
-    ]);
-  });
-  return ui.row({ ...frame, align: "center" }, [
-    ui.row({ ...details, align: "center", gap: 10, grow: 1, w: 0, minW: 0, press: "surface-press" }, cells),
-    toggle,
-  ]);
+  const frame = { w: "full", gap: 2, px: 8, py: 6, fill: "bg-base", border: "border-weak", radius: 8 };
+  const press = { role: "button", focusable: true, hover: "surface-hover", press: "surface-press", label, help, onPress: open };
+  return ui.col({ key: "gu-sidebar-quota", ...frame, ...press }, plans.length > 0 ? plans.map(line) : [ui.text(message, { ...NOTE, wrap: true })]);
 };

@@ -4,11 +4,18 @@
   {
    "border": "border-weak",
    "fill": "bg-base",
-   "gap": 4,
+   "focusable": true,
+   "gap": 2,
+   "help": "sidebar.used\nclaude.name · window.rolling: used{\"percent\":24} · resets.in{\"duration\":\"1h\"}\nclaude.name · window.weekly: used{\"percent\":80} · resets.in{\"duration\":\"3d\"}\ngpt.name · window.rolling: used{\"percent\":95} · resets.in{\"duration\":\"1h\"}\ngpt.name · window.weekly: used{\"percent\":11} · resets.in{\"duration\":\"2d\"}\nsidebar.title · window.rolling: used{\"percent\":10} · resets.in{\"duration\":\"1h\"}\nsidebar.title · window.weekly: used{\"percent\":55} · resets.in{\"duration\":\"4d\"}\nsidebar.title · window.monthly: used{\"percent\":30} · resets.in{\"duration\":\"20d\"}",
+   "hover": "surface-hover",
    "key": "gu-sidebar-quota",
+   "label": "plugin.title · sidebar.used",
+   "onPress": "[fn]",
+   "press": "surface-press",
    "px": 8,
-   "py": 8,
+   "py": 6,
    "radius": 8,
+   "role": "button",
    "w": "full"
   },
   [
@@ -17,29 +24,73 @@
     "args": [
      {
       "align": "center",
-      "justify": "between"
+      "gap": 8,
+      "h": 18,
+      "key": "meter-claude",
+      "w": "full"
      },
      [
       {
        "type": "text",
        "args": [
-        "sidebar.used",
+        "claude.name",
         {
-         "color": "text-weak",
-         "size": 11
+         "color": "text-base",
+         "noWrap": true,
+         "size": 12,
+         "truncate": true,
+         "w": 70
         }
        ]
       },
       {
-       "type": "iconButton",
+       "type": "col",
        "args": [
         {
-         "help": "sidebar.collapse",
-         "icon": "minus",
-         "key": "meter-size",
-         "label": "sidebar.collapse",
-         "onPress": "[fn]",
-         "variant": "ghost"
+         "grow": 1,
+         "minW": 0,
+         "shrink": true
+        },
+        [
+         {
+          "type": "progressBar",
+          "args": [
+           {
+            "height": 4,
+            "max": 100,
+            "tone": "warning",
+            "value": 80,
+            "w": "full"
+           }
+          ]
+         }
+        ]
+       ]
+      },
+      {
+       "type": "text",
+       "args": [
+        "window.weekly.short",
+        {
+         "color": "text-weak",
+         "noWrap": true,
+         "size": 11,
+         "w": 46
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "args": [
+        "80%",
+        {
+         "color": "status-warning",
+         "noWrap": true,
+         "size": 12,
+         "tabular": true,
+         "textAlign": "end",
+         "w": 34,
+         "weight": "semibold"
         }
        ]
       }
@@ -47,54 +98,47 @@
     ]
    },
    {
-    "type": "col",
+    "type": "row",
     "args": [
      {
-      "focusable": true,
-      "gap": 4,
-      "help": "sidebar.used\nclaude.name · window.rolling: used{\"percent\":24} · resets.in{\"duration\":\"1h\"}\nclaude.name · window.weekly: used{\"percent\":80} · resets.in{\"duration\":\"3d\"}\ngpt.name · window.rolling: used{\"percent\":95} · resets.in{\"duration\":\"1h\"}\ngpt.name · window.weekly: used{\"percent\":11} · resets.in{\"duration\":\"2d\"}\nsidebar.title · window.rolling: used{\"percent\":10} · resets.in{\"duration\":\"1h\"}\nsidebar.title · window.weekly: used{\"percent\":55} · resets.in{\"duration\":\"4d\"}\nsidebar.title · window.monthly: used{\"percent\":30} · resets.in{\"duration\":\"20d\"}",
-      "hover": "surface-hover",
-      "key": "meter-details",
-      "label": "plugin.title · sidebar.used",
-      "onPress": "[fn]",
-      "role": "button",
+      "align": "center",
+      "gap": 8,
+      "h": 18,
+      "key": "meter-gpt",
       "w": "full"
      },
      [
       {
-       "type": "row",
+       "type": "text",
+       "args": [
+        "gpt.name",
+        {
+         "color": "text-base",
+         "noWrap": true,
+         "size": 12,
+         "truncate": true,
+         "w": 70
+        }
+       ]
+      },
+      {
+       "type": "col",
        "args": [
         {
-         "align": "center",
-         "gap": 8,
-         "justify": "between",
-         "key": "claude-head",
-         "mt": 0
+         "grow": 1,
+         "minW": 0,
+         "shrink": true
         },
         [
          {
-          "type": "text",
+          "type": "progressBar",
           "args": [
-           "claude.name",
            {
-            "color": "text-base",
-            "noWrap": true,
-            "size": 12,
-            "weight": "semibold"
-           }
-          ]
-         },
-         {
-          "type": "text",
-          "args": [
-           "sidebar.windowResets{\"window\":\"window.weekly.short\",\"duration\":\"3d\"}",
-           {
-            "color": "text-weaker",
-            "minW": 0,
-            "shrink": true,
-            "size": 11,
-            "textAlign": "end",
-            "truncate": true
+            "height": 4,
+            "max": 100,
+            "tone": "danger",
+            "value": 95,
+            "w": "full"
            }
           ]
          }
@@ -102,62 +146,77 @@
        ]
       },
       {
-       "type": "row",
+       "type": "text",
+       "args": [
+        "window.rolling.short",
+        {
+         "color": "text-weak",
+         "noWrap": true,
+         "size": 11,
+         "w": 46
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "args": [
+        "95%",
+        {
+         "color": "status-danger",
+         "noWrap": true,
+         "size": 12,
+         "tabular": true,
+         "textAlign": "end",
+         "w": 34,
+         "weight": "semibold"
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "row",
+    "args": [
+     {
+      "align": "center",
+      "gap": 8,
+      "h": 18,
+      "key": "meter-go",
+      "w": "full"
+     },
+     [
+      {
+       "type": "text",
+       "args": [
+        "sidebar.goShort",
+        {
+         "color": "text-base",
+         "noWrap": true,
+         "size": 12,
+         "truncate": true,
+         "w": 70
+        }
+       ]
+      },
+      {
+       "type": "col",
        "args": [
         {
-         "align": "center",
-         "gap": 8,
-         "key": "claude-rolling"
+         "grow": 1,
+         "minW": 0,
+         "shrink": true
         },
         [
          {
-          "type": "text",
-          "args": [
-           "window.rolling.short",
-           {
-            "color": "text-weak",
-            "noWrap": true,
-            "size": 12,
-            "w": 46
-           }
-          ]
-         },
-         {
-          "type": "col",
+          "type": "progressBar",
           "args": [
            {
-            "grow": 1,
-            "minW": 0,
-            "shrink": true
-           },
-           [
-            {
-             "type": "progressBar",
-             "args": [
-              {
-               "height": 4,
-               "max": 100,
-               "tone": "neutral",
-               "value": 24,
-               "w": "full"
-              }
-             ]
-            }
-           ]
-          ]
-         },
-         {
-          "type": "text",
-          "args": [
-           "24%",
-           {
-            "color": "text-strong",
-            "noWrap": true,
-            "size": 12,
-            "tabular": true,
-            "textAlign": "end",
-            "w": 34,
-            "weight": "semibold"
+            "height": 4,
+            "max": 100,
+            "tone": "warning",
+            "value": 55,
+            "w": "full"
            }
           ]
          }
@@ -165,461 +224,30 @@
        ]
       },
       {
-       "type": "row",
+       "type": "text",
        "args": [
+        "window.weekly.short",
         {
-         "align": "center",
-         "gap": 8,
-         "key": "claude-weekly"
-        },
-        [
-         {
-          "type": "text",
-          "args": [
-           "window.weekly.short",
-           {
-            "color": "text-weak",
-            "noWrap": true,
-            "size": 12,
-            "w": 46
-           }
-          ]
-         },
-         {
-          "type": "col",
-          "args": [
-           {
-            "grow": 1,
-            "minW": 0,
-            "shrink": true
-           },
-           [
-            {
-             "type": "progressBar",
-             "args": [
-              {
-               "height": 4,
-               "max": 100,
-               "tone": "warning",
-               "value": 80,
-               "w": "full"
-              }
-             ]
-            }
-           ]
-          ]
-         },
-         {
-          "type": "text",
-          "args": [
-           "80%",
-           {
-            "color": "status-warning",
-            "noWrap": true,
-            "size": 12,
-            "tabular": true,
-            "textAlign": "end",
-            "w": 34,
-            "weight": "semibold"
-           }
-          ]
-         }
-        ]
+         "color": "text-weak",
+         "noWrap": true,
+         "size": 11,
+         "w": 46
+        }
        ]
       },
       {
-       "type": "row",
+       "type": "text",
        "args": [
+        "55%",
         {
-         "align": "center",
-         "gap": 8,
-         "justify": "between",
-         "key": "gpt-head",
-         "mt": 8
-        },
-        [
-         {
-          "type": "text",
-          "args": [
-           "gpt.name",
-           {
-            "color": "text-base",
-            "noWrap": true,
-            "size": 12,
-            "weight": "semibold"
-           }
-          ]
-         },
-         {
-          "type": "text",
-          "args": [
-           "sidebar.windowResets{\"window\":\"window.rolling.short\",\"duration\":\"1h\"}",
-           {
-            "color": "text-weaker",
-            "minW": 0,
-            "shrink": true,
-            "size": 11,
-            "textAlign": "end",
-            "truncate": true
-           }
-          ]
-         }
-        ]
-       ]
-      },
-      {
-       "type": "row",
-       "args": [
-        {
-         "align": "center",
-         "gap": 8,
-         "key": "gpt-rolling"
-        },
-        [
-         {
-          "type": "text",
-          "args": [
-           "window.rolling.short",
-           {
-            "color": "text-weak",
-            "noWrap": true,
-            "size": 12,
-            "w": 46
-           }
-          ]
-         },
-         {
-          "type": "col",
-          "args": [
-           {
-            "grow": 1,
-            "minW": 0,
-            "shrink": true
-           },
-           [
-            {
-             "type": "progressBar",
-             "args": [
-              {
-               "height": 4,
-               "max": 100,
-               "tone": "danger",
-               "value": 95,
-               "w": "full"
-              }
-             ]
-            }
-           ]
-          ]
-         },
-         {
-          "type": "text",
-          "args": [
-           "95%",
-           {
-            "color": "status-danger",
-            "noWrap": true,
-            "size": 12,
-            "tabular": true,
-            "textAlign": "end",
-            "w": 34,
-            "weight": "semibold"
-           }
-          ]
-         }
-        ]
-       ]
-      },
-      {
-       "type": "row",
-       "args": [
-        {
-         "align": "center",
-         "gap": 8,
-         "key": "gpt-weekly"
-        },
-        [
-         {
-          "type": "text",
-          "args": [
-           "window.weekly.short",
-           {
-            "color": "text-weak",
-            "noWrap": true,
-            "size": 12,
-            "w": 46
-           }
-          ]
-         },
-         {
-          "type": "col",
-          "args": [
-           {
-            "grow": 1,
-            "minW": 0,
-            "shrink": true
-           },
-           [
-            {
-             "type": "progressBar",
-             "args": [
-              {
-               "height": 4,
-               "max": 100,
-               "tone": "neutral",
-               "value": 11,
-               "w": "full"
-              }
-             ]
-            }
-           ]
-          ]
-         },
-         {
-          "type": "text",
-          "args": [
-           "11%",
-           {
-            "color": "text-strong",
-            "noWrap": true,
-            "size": 12,
-            "tabular": true,
-            "textAlign": "end",
-            "w": 34,
-            "weight": "semibold"
-           }
-          ]
-         }
-        ]
-       ]
-      },
-      {
-       "type": "row",
-       "args": [
-        {
-         "align": "center",
-         "gap": 8,
-         "justify": "between",
-         "key": "go-head",
-         "mt": 8
-        },
-        [
-         {
-          "type": "text",
-          "args": [
-           "sidebar.title",
-           {
-            "color": "text-base",
-            "noWrap": true,
-            "size": 12,
-            "weight": "semibold"
-           }
-          ]
-         },
-         {
-          "type": "text",
-          "args": [
-           "sidebar.windowResets{\"window\":\"window.weekly.short\",\"duration\":\"4d\"}",
-           {
-            "color": "text-weaker",
-            "minW": 0,
-            "shrink": true,
-            "size": 11,
-            "textAlign": "end",
-            "truncate": true
-           }
-          ]
-         }
-        ]
-       ]
-      },
-      {
-       "type": "row",
-       "args": [
-        {
-         "align": "center",
-         "gap": 8,
-         "key": "go-rolling"
-        },
-        [
-         {
-          "type": "text",
-          "args": [
-           "window.rolling.short",
-           {
-            "color": "text-weak",
-            "noWrap": true,
-            "size": 12,
-            "w": 46
-           }
-          ]
-         },
-         {
-          "type": "col",
-          "args": [
-           {
-            "grow": 1,
-            "minW": 0,
-            "shrink": true
-           },
-           [
-            {
-             "type": "progressBar",
-             "args": [
-              {
-               "height": 4,
-               "max": 100,
-               "tone": "neutral",
-               "value": 10,
-               "w": "full"
-              }
-             ]
-            }
-           ]
-          ]
-         },
-         {
-          "type": "text",
-          "args": [
-           "10%",
-           {
-            "color": "text-strong",
-            "noWrap": true,
-            "size": 12,
-            "tabular": true,
-            "textAlign": "end",
-            "w": 34,
-            "weight": "semibold"
-           }
-          ]
-         }
-        ]
-       ]
-      },
-      {
-       "type": "row",
-       "args": [
-        {
-         "align": "center",
-         "gap": 8,
-         "key": "go-weekly"
-        },
-        [
-         {
-          "type": "text",
-          "args": [
-           "window.weekly.short",
-           {
-            "color": "text-weak",
-            "noWrap": true,
-            "size": 12,
-            "w": 46
-           }
-          ]
-         },
-         {
-          "type": "col",
-          "args": [
-           {
-            "grow": 1,
-            "minW": 0,
-            "shrink": true
-           },
-           [
-            {
-             "type": "progressBar",
-             "args": [
-              {
-               "height": 4,
-               "max": 100,
-               "tone": "warning",
-               "value": 55,
-               "w": "full"
-              }
-             ]
-            }
-           ]
-          ]
-         },
-         {
-          "type": "text",
-          "args": [
-           "55%",
-           {
-            "color": "status-warning",
-            "noWrap": true,
-            "size": 12,
-            "tabular": true,
-            "textAlign": "end",
-            "w": 34,
-            "weight": "semibold"
-           }
-          ]
-         }
-        ]
-       ]
-      },
-      {
-       "type": "row",
-       "args": [
-        {
-         "align": "center",
-         "gap": 8,
-         "key": "go-monthly"
-        },
-        [
-         {
-          "type": "text",
-          "args": [
-           "window.monthly.short",
-           {
-            "color": "text-weak",
-            "noWrap": true,
-            "size": 12,
-            "w": 46
-           }
-          ]
-         },
-         {
-          "type": "col",
-          "args": [
-           {
-            "grow": 1,
-            "minW": 0,
-            "shrink": true
-           },
-           [
-            {
-             "type": "progressBar",
-             "args": [
-              {
-               "height": 4,
-               "max": 100,
-               "tone": "neutral",
-               "value": 30,
-               "w": "full"
-              }
-             ]
-            }
-           ]
-          ]
-         },
-         {
-          "type": "text",
-          "args": [
-           "30%",
-           {
-            "color": "text-strong",
-            "noWrap": true,
-            "size": 12,
-            "tabular": true,
-            "textAlign": "end",
-            "w": 34,
-            "weight": "semibold"
-           }
-          ]
-         }
-        ]
+         "color": "status-warning",
+         "noWrap": true,
+         "size": 12,
+         "tabular": true,
+         "textAlign": "end",
+         "w": 34,
+         "weight": "semibold"
+        }
        ]
       }
      ]

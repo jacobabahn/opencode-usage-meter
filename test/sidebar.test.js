@@ -1,53 +1,63 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const card = require("../sidebar");
-const ui = Object.fromEntries(["row", "col", "iconButton", "progressBar"].map(type =>
-  [type, (props, children) => ({ type, props, children })]));
-ui.text = (text, props) => ({ text, props });
-const meter = (key, used, level = 0) => ({ key, used, left: 100 - used, level, limited: used === 100 });
-const providers = [
-  ["claude", "Claude", [meter("weekly", 100, 2), meter("rolling", 60)]],
-  ["gpt", "GPT", [meter("monthly", 80, 1), meter("weekly", 10)]],
-  ["go", "OpenCode Go", [meter("rolling", 0), meter("weekly", 4), meter("monthly", 6)]],
-];
+const { createHost, byKey, find, plain, NOW } = require("../testing/host");
 
-test("mini meters prefer shorter windows regardless of order or severity in either mode", () => {
-  for (const [mode, expected] of [["remaining", [40, 90, 100]], ["used", [60, 10, 0]]]) {
-    const view = card(ui, { providers, mode, compact: true, goName: "Go" });
-    const cells = view.children[0].children;
-    assert.deepEqual(cells.map(c => c.children[0].text), ["Claude", "GPT", "Go"]);
-    assert.deepEqual(cells.map(c => c.children[1].text), expected.map(n => n + "%"));
-    assert.deepEqual(cells.map(c => c.children[2].props.value), expected);
+const ui = Object.fromEntries(["row", "col", "progressBar"].map((type) => [type, (props, children) => ({ type, props, children })]));
+ui.text = (text, props) => ({ text, props });
+const HOUR = 3_600_000;
+const props = { directory: "/w" };
+const meter = (used, level = 0) => ({ key: "rolling", used, left: 100 - used, level, limited: used === 100 });
+
+test("a line has the plan's name, a bar, the limit's name and the percentage in either mode", () => {
+  const plans = [{ id: "go", name: "Go", window: meter(60), label: "5-hour", back: "later" }];
+  for (const [mode, share] of [["remaining", 40], ["used", 60]]) {
+    const [name, bar, label, figure] = card(ui, { plans, mode }).children[0].children;
+    assert.deepEqual([name.text, label.text, figure.text], ["Go", "5-hour", share + "%"]);
+    assert.equal(bar.children[0].props.value, share);
   }
 });
 
-test("the Go label is the short name passed in, not a hard-coded one", () => {
-  const view = card(ui, { providers, compact: true, mode: "remaining", goName: "G" });
-  assert.deepEqual(view.children[0].children.map(c => c.children[0].text), ["Claude", "GPT", "G"]);
+test("a used-up plan says when it is back and keeps some colour in its bar", () => {
+  const plans = [{ id: "go", name: "Go", window: meter(100, 2), label: "5-hour", back: "later" }];
+  const cells = card(ui, { plans, mode: "remaining" }).children[0].children;
+  assert.equal(cells.length, 3);
+  assert.equal(cells[2].text, "later");
+  assert.equal(cells[1].children[0].props.value, 3);
+  assert.equal(cells[1].children[0].props.tone, "danger");
 });
 
-test("mini meter falls back to monthly when it is the only window", () => {
-  const view = card(ui, { providers: [["go", "Go", [meter("monthly", 6)]]], compact: true, mode: "remaining", goName: "Go" });
-  assert.equal(view.children[0].children[0].children[1].text, "94%");
+test("each plan's line is its tightest limit, in a fixed order", async (t) => {
+  const host = createHost();
+  t.after(() => host.dispose());
+  const tree = await host.settle(() => host.render(host.slots.sidebar, props));
+  const lines = byKey(tree, "gu-sidebar-quota").args[1].map((row) => [row.args[0].key, row.args[1][2].args[0], row.args[1][3].args[0]]);
+  assert.deepEqual(lines, [
+    ["meter-claude", "window.weekly.short", "20%"],
+    ["meter-gpt", "window.rolling.short", "5%"],
+    ["meter-go", "window.weekly.short", "45%"],
+  ]);
+  assert.deepEqual(host.errors, []);
 });
 
-test("collapse and expand stay separate from the usage action", () => {
-  const calls = [];
-  const props = { providers, rows: ["full"], toggle: () => calls.push("size"), open: () => calls.push("open") };
-  const full = card(ui, props);
-  const minus = full.children[0].children[1];
-  assert.equal(minus.props.icon, "minus");
-  minus.props.onPress();
-  const mini = card(ui, { ...props, compact: true });
-  const [meters, plus] = mini.children;
-  assert.equal(meters.children.length, providers.length);
-  assert.ok(meters.children.every(cell => cell.type === "col" && cell.props.grow === 1));
-  assert.equal(meters.props.role, "button");
-  assert.equal(meters.props.focusable, true);
-  assert.equal(plus.props.icon, "plus");
-  plus.props.onPress();
-  meters.props.onPress();
-  full.children[1].props.onPress();
-  assert.deepEqual(calls, ["size", "size", "open", "open"]);
-  assert.deepEqual(card(ui, { ...props, providers: [], compact: true }).children, ["full"]);
+test("a used-up window counts down to its reset", async (t) => {
+  const go = { rolling: { percent: 100, limited: true, resetsAt: NOW + 2 * HOUR } };
+  const host = createHost({ request: (url) => (url.includes("/usage/limits") ? { ok: true, status: 200, json: { data: { go } } } : undefined) });
+  t.after(() => host.dispose());
+  const tree = await host.settle(() => host.render(host.slots.sidebar, props));
+  assert.match(plain(byKey(tree, "meter-go")), /sidebar\.back\{\\"duration\\":\\"2h\\"\}/);
+});
+
+test("a plan that needs a sign-in says so on its own line, and one that is not installed only in the tooltip", async (t) => {
+  const signedOut = '{"id":2,"result":{"account":null}}\n';
+  const host = createHost({
+    request: (url) => (url.includes("/usage/limits") ? { ok: false, status: 0, error: "signin" } : undefined),
+    process: async (spec) => ({ ok: true, stdout: spec.args.join(" ").includes("app-server") ? signedOut : "none" }),
+  });
+  t.after(() => host.dispose());
+  const tree = await host.settle(() => host.render(host.slots.sidebar, props));
+  assert.match(plain(byKey(tree, "meter-note-go")), /sidebar\.signin/);
+  assert.match(byKey(tree, "gu-sidebar-quota").args[0].help, /go\.error\.signin/);
+  assert.equal(find(tree, (node) => node.args[0]?.key === "meter-note-claude"), undefined);
+  assert.match(byKey(tree, "gu-sidebar-quota").args[0].help, /claude\.error\.missing/);
 });
