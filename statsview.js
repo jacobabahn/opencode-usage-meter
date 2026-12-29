@@ -1,4 +1,4 @@
-// A session's speed and times: the chip in its header, the popover under it, and the same content for the side panel.
+// A session's speed and times: the chip in its header and the popover under it.
 
 const { isTable, switchedOn } = require("./lib");
 const { sessionTps, formatDuration } = require("./sessionstats");
@@ -131,12 +131,12 @@ module.exports = function createStatsView({ ui, f, display, statsStore, sessions
     ].filter(([, , ms]) => ms !== undefined).map(([key, title, ms]) => [key, title, formatDuration(ms)]);
   }
 
-  // Without a frame. `withTitle` names the content where nothing around it does; a measured turn brings its own title.
-  function statsContent(stats, turn, withTitle) {
-    const title = withTitle ? [heading(f.t("stats.title"), stats, { shrink: true, minW: 0 })] : [];
-    const speeds = [...(turn ? [hero(stats, turn)] : title), ...figures(speedCells(stats, turn))];
+  // Without a frame. A measured turn brings its own title.
+  function statsContent(stats, turn) {
+    const top = turn ? hero(stats, turn) : heading(f.t("stats.title"), stats, { shrink: true, minW: 0 });
+    const speeds = [top, ...figures(speedCells(stats, turn))];
     const times = figures(timeCells(stats));
-    const divider = speeds.length > 0 && times.length > 0 ? [ui.divider()] : [];
+    const divider = times.length > 0 ? [ui.divider()] : [];
     return ui.col({ gap: 12 }, [...speeds, ...divider, ...times]);
   }
 
@@ -145,9 +145,9 @@ module.exports = function createStatsView({ ui, f, display, statsStore, sessions
     const sessionId = isTable(data) ? data.sessionId : undefined;
     if (typeof sessionId !== "string") return undefined;
     const [stats, turn] = statsFor(sessionId);
-    if (stats) return popoverCard(ui.col({ pad: 14 }, [statsContent(stats, turn, true)]));
+    if (stats) return popoverCard(ui.col({ pad: 14 }, [statsContent(stats, turn)]));
     return popoverCard(ui.col({ pad: 12 }, [ui.shimmer(f.t("stats.title"), { size: 12, color: "text-weak" })]));
   }
 
-  return { renderStatsChip, renderStatsPopover, statsFor, statsContent };
+  return { renderStatsChip, renderStatsPopover };
 };

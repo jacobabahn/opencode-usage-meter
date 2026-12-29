@@ -1,10 +1,8 @@
 // What the plugin's handlers do: the host calls they make and, where they write stores, the value they store.
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { createHost, byKey, find, NOW } = require("../testing/host");
+const { createHost, byKey, find } = require("../testing/host");
 
-const DAY = 86_400_000;
-const HOUR = 3_600_000;
 const props = { sessionId: "s1", directory: "/w", width: 420 };
 
 const callsOf = (host, name) => host.calls.filter((call) => call.name === name).map((call) => call.args);
@@ -76,82 +74,45 @@ test("the sidebar collapses and expands through its store and keeps its other fi
   assert.deepEqual(host.stores.sidebarQuota.Get(), { showQuota: true, compact: true, extra: "keep" });
 
   tree = await host.settle(() => host.render(host.slots.sidebar, props));
-  press(tree, "gu-sidebar-quota");
+  press(tree, "meter-size");
   assert.deepEqual(host.stores.sidebarQuota.Get(), { showQuota: true, compact: false, extra: "keep" });
 });
 
-test("the sidebar opens the panel with a session and the report without one", async (t) => {
-  const host = createHost();
-  t.after(() => host.dispose());
-  const tree = await host.settle(() => host.render(host.slots.sidebar, props));
-  assert.deepEqual(host.errors, []);
-  press(tree, "meter-details");
-  assert.deepEqual(callsOf(host, "Layout.TogglePanel"), [["usage"]]);
-  assert.deepEqual(callsOf(host, "Layout.OpenSettings"), []);
-
-  const standalone = createHost({ routed: false });
-  t.after(() => standalone.dispose());
-  const standaloneTree = await standalone.settle(() => standalone.render(standalone.slots.sidebar, props));
-  assert.deepEqual(standalone.errors, []);
-  press(standaloneTree, "meter-details");
-  assert.deepEqual(callsOf(standalone, "Layout.OpenSettings"), [["report"]]);
-  assert.deepEqual(callsOf(standalone, "Layout.TogglePanel"), []);
+test("the sidebar opens the quotas in either size, with a session and without one", async (t) => {
+  for (const options of [{}, { routed: false }, { stores: { sidebarQuota: { showQuota: true, compact: true } } }]) {
+    const host = createHost(options);
+    t.after(() => host.dispose());
+    const report = () => host.render(host.pages.report);
+    await host.settle(report);
+    press(await host.settle(() => host.render(host.slots.sidebar, props)), "meter-details");
+    assert.deepEqual(callsOf(host, "Layout.OpenSettings"), [["report"]]);
+    assert.equal(byKey(report(), "gu-view:limits").args[0].variant, "neutral");
+    assert.deepEqual(host.errors, []);
+  }
 });
 
-test("the panel's range tabs pick today, week and month and read their bounds", async (t) => {
+test("the report command leaves the quotas for the usage, and keeps the usage view that was open", async (t) => {
   const host = createHost();
   t.after(() => host.dispose());
-  const draw = () => host.render(host.panels.usage, props);
-  let tree = await host.settle(draw);
-  assert.deepEqual(host.errors, []);
-  const usageRequests = () => host.requests.filter((url) => url.includes("/session/stats") && !url.includes("timezone=UTC"));
-  const lastBounds = () => {
-    const url = usageRequests().at(-1);
-    return {
-      from: Number(/[?&]from=(\d+)/.exec(url)[1]),
-      to: Number(/[?&]to=(\d+)/.exec(url)[1]),
-    };
-  };
-  assert.equal(lastBounds().to - lastBounds().from, 7 * DAY);
-
-  press(tree, "gu-usage-today");
-  tree = await host.settle(draw);
-  assert.equal(byKey(tree, "gu-usage-today").args[0].pressed, true);
-  const today = lastBounds();
-  assert.equal(today.from % DAY, 0);
-  assert.equal(today.to - today.from, host.services.System.Now() % DAY);
-
-  press(tree, "gu-usage-month");
-  tree = await host.settle(draw);
-  assert.equal(byKey(tree, "gu-usage-month").args[0].pressed, true);
-  assert.equal(lastBounds().to - lastBounds().from, 30 * DAY);
-
-  press(tree, "gu-usage-week");
-  tree = await host.settle(draw);
-  assert.equal(byKey(tree, "gu-usage-week").args[0].pressed, true);
-  assert.equal(lastBounds().to - lastBounds().from, 7 * DAY);
-  assert.deepEqual(host.errors, []);
+  const report = () => host.render(host.pages.report);
+  const open = (view) => byKey(report(), "gu-view:" + view).args[0].variant === "neutral";
+  await host.settle(report);
+  press(report(), "gu-view:limits");
+  host.commands.report.run();
+  assert.ok(open("tokens"));
+  press(report(), "gu-view:cost");
+  host.commands.report.run();
+  assert.ok(open("cost"));
 });
 
-test("the panel's refresh button re-reads Go, Claude and GPT limits", async (t) => {
+test("a settings search result opens the display settings once, not on every redraw", async (t) => {
   const host = createHost();
   t.after(() => host.dispose());
-  const runs = spyProcess(host);
-  const draw = () => host.render(host.panels.usage, props);
-  let tree = await host.settle(draw);
-  assert.deepEqual(host.errors, []);
-  const goReads = () => host.requests.filter((url) => url.includes("/usage/limits")).length;
-  const integrationReads = () => host.requests.filter((url) => url.includes("/api/integration")).length;
-  const beforeGo = goReads();
-  const beforeIntegration = integrationReads();
-  const beforeRuns = runs.length;
-  host.advance(60_000);
-  await press(tree, "gu-panel-refresh");
-  tree = await host.settle(draw);
-  assert.equal(goReads(), beforeGo + 1);
-  assert.ok(integrationReads() > beforeIntegration);
-  assert.equal(runs.length, beforeRuns + 2);
-  assert.deepEqual(host.errors, []);
+  const draw = () => host.render(host.pages.report, { target: "quota" });
+  const tree = await host.settle(draw);
+  assert.ok(byKey(tree, "gu-show-quota"));
+  press(tree, "gu-view:tokens");
+  assert.equal(byKey(await host.settle(draw), "gu-show-quota"), undefined);
 });
 
 test("settings Refresh reads all three limits without starting statistics in Limits", async (t) => {
@@ -179,45 +140,21 @@ test("settings Refresh reads all three limits without starting statistics in Lim
   assert.deepEqual(host.errors, []);
 });
 
-test("the panel's console button opens its workspace URL and its connect prompt opens the report", async (t) => {
-  const url = "https://console.example/usage";
-  const limits = {
-    ok: true,
-    status: 200,
-    json: {
-      data: {
-        workspace: { id: "w1", name: "Work", usageURL: url },
-        go: {
-          rolling: { percent: 10, resetsAt: NOW + HOUR },
-          weekly: { percent: 55, resetsAt: NOW + 4 * DAY },
-          monthly: { percent: 30, resetsAt: NOW + 20 * DAY },
-        },
-      },
-    },
-  };
-  const host = createHost({ request: (requestUrl) => (requestUrl.includes("/usage/limits") ? limits : undefined) });
+test("the activity graph's connect button shows where to connect the Console", async (t) => {
+  const host = createHost();
   t.after(() => host.dispose());
-  const tree = await host.settle(() => host.render(host.panels.usage, props));
-  assert.deepEqual(host.errors, []);
-  press(tree, "gu-panel-console");
-  assert.deepEqual(callsOf(host, "System.OpenExternal"), [[url]]);
-
-  const offline = createHost();
-  t.after(() => offline.dispose());
-  const offlineTree = await offline.settle(() => offline.render(offline.panels.usage, props));
-  assert.deepEqual(offline.errors, []);
-  press(offlineTree, "gu-heat-connect");
-  assert.deepEqual(callsOf(offline, "Layout.OpenSettings"), [["report"]]);
+  const draw = () => host.render(host.pages.report);
+  press(await host.settle(draw), "gu-heat-connect");
+  assert.ok(byKey(await host.settle(draw), "gu-console-key"));
 });
 
-test("the report, open and refresh commands do their actions", async (t) => {
+test("the report and refresh commands do their actions", async (t) => {
   const host = createHost();
   t.after(() => host.dispose());
   const runs = spyProcess(host);
   host.commands.report.run();
   assert.deepEqual(callsOf(host, "Layout.OpenSettings"), [["report"]]);
-  host.commands.open.run();
-  assert.deepEqual(callsOf(host, "Layout.TogglePanel"), [["usage"]]);
+  assert.equal(host.commands.report.bind, "mod+alt+u");
   const beforeGo = host.requests.filter((url) => url.includes("/usage/limits")).length;
   host.advance(60_000);
   host.commands.refresh.run();
@@ -227,14 +164,10 @@ test("the report, open and refresh commands do their actions", async (t) => {
   assert.deepEqual(host.errors, []);
 });
 
-test("the session-row and composer menus act on the panel, report and limits", async (t) => {
+test("the composer menu opens the report and reads the limits", async (t) => {
   const host = createHost();
   t.after(() => host.dispose());
   const runs = spyProcess(host);
-  host.menus["session-usage"].run("s9");
-  assert.deepEqual(callsOf(host, "Layout.OpenPanel"), [["usage", { sessionId: "s9" }]]);
-  host.menus["open"].run();
-  assert.deepEqual(callsOf(host, "Layout.OpenPanel"), [["usage", { sessionId: "s9" }], ["usage"]]);
   host.menus["composer-report"].run();
   assert.deepEqual(callsOf(host, "Layout.OpenSettings"), [["report"]]);
   host.menus["composer-refresh-quota"].run();

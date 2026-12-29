@@ -10,7 +10,7 @@ const Windows = require("./windows");
 
 module.exports = function createQuotaSidebar(deps) {
   const {
-    ui, f, display, bottomPrefs, gpt, agy, limits, sessions, system, layout, clock, routedDir, openReport,
+    ui, f, display, bottomPrefs, gpt, agy, limits, system, clock, routedDir, openQuotas,
     claudeFor, gptFor, agyFor, providerNote, shownText, resetText, barCells,
   } = deps;
 
@@ -100,8 +100,7 @@ module.exports = function createQuotaSidebar(deps) {
       help: tooltip({ vendors, plans, goError, heading, now, mode }),
       toggleLabel: f.t(compact ? "sidebar.expand" : "sidebar.collapse"),
       toggle: () => bottomPrefs.Set({ ...bottomPrefs.Get(), compact: !compact }),
-      // The panel belongs to a session, and is of no use without limits.
-      open: () => (empty || !sessions.Routed() ? openReport() : layout.TogglePanel("usage")),
+      open: openQuotas,
     });
   }
 

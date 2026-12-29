@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const { createHost, byKey, find, plain, pickSource } = require("../testing/host");
 
 const props = { sessionId: "s1", directory: "/w", width: 420 };
-const statsURL = (url) => url.includes("/session/stats");
+const statsURL = (url) => url.includes("/session/stats") && !url.includes("timezone=UTC"); // without the year graph's
 const limitsURL = (url) => url.includes("/usage/limits");
 const CSV =
   "day,user_id,provider,model,requests,input_tokens,output_tokens,cache_read_tokens,cache_write_5m_tokens,cache_write_1h_tokens,cost_usd\n" +

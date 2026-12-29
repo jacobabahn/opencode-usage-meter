@@ -26,7 +26,6 @@ async function surface(t, name, options, pick, extra) {
 const compactStore = { sidebarQuota: { showQuota: true, compact: true } };
 const usedStore = { displayPreferences: { chip: "used", sidebar: "used", number: "short", titlebarMeters: true } };
 for (const [name, options, pick, extra] of [
-  ["panel", {}, (h) => h.panels.usage],
   ["sidebar", {}, (h) => h.slots.sidebar],
   ["sidebar-compact", { stores: compactStore }, (h) => h.slots.sidebar],
   ["sidebar-used", { stores: usedStore }, (h) => h.slots.sidebar],
@@ -70,17 +69,17 @@ const year = (url) => url.includes("timezone=UTC");
 test("a failed year read waits before it is tried again", async (t) => {
   const host = createHost({ request: (url) => (year(url) ? { ok: false, status: 500 } : undefined) });
   t.after(() => host.dispose());
-  await host.settle(() => host.render(host.panels.usage, props));
+  await host.settle(() => host.render(host.pages.report));
   assert.equal(host.requests.filter(year).length, 1);
 });
 
 for (const [name, fail] of [["error answers", () => ({ ok: false, status: 500 })], ["thrown reads", () => { throw new Error("socket"); }]]) {
-  test("the panel and the report recover from " + name, async (t) => {
+  test("the report and its year graph recover from " + name, async (t) => {
     let broken = true;
     const host = createHost({ request: (url) => (broken && stats(url) ? fail() : undefined) });
     t.after(() => host.dispose());
     const page = host.pages.report;
-    const draw = () => [host.render(page), host.render(host.panels.usage, props)];
+    const draw = () => host.render(page);
     let tree = await host.settle(draw);
     assert.ok(byKey(tree, "gu-refresh").args[0].disabled !== true, "Refresh is usable after a failure");
     assert.deepEqual(host.errors, []);
@@ -97,7 +96,7 @@ test("the year graph shows new activity after it is read again", async (t) => {
   let steps = 1;
   const host = createHost({ request: (url) => (year(url) ? { ok: true, status: 200, json: { data: { activity: [{ date: "2026-12-20", steps }] } } } : undefined) });
   t.after(() => host.dispose());
-  const draw = () => host.render(host.panels.usage, props);
+  const draw = () => host.render(host.pages.report);
   assert.match(plain(await host.settle(draw)), /activity\.total\{\\"count\\":1\}/);
   steps = 7;
   host.advance(600_000);
@@ -170,23 +169,22 @@ for (const [name, answer] of [["an error", { ok: false, status: 500 }], ["no ans
     let broken = true;
     const host = createHost({ request: (url) => {
       if (url.includes("/usage/limits") && !url.includes("%2Fother")) {
-        return { ok: true, status: 200, json: { data: { workspace: { id: "wk", name: "Alpha" }, go: { rolling: { percent: 10, resetsAt: NOW + 3_600_000 } } } } };
+        return { ok: true, status: 200, json: { data: { workspace: { id: "wk" }, go: { rolling: { percent: 10, resetsAt: NOW + 3_600_000 } } } } };
       }
       if (!broken || !url.includes("%2Fother")) return undefined;
       if (!answer) throw new Error("socket");
       return answer;
     } });
     t.after(() => host.dispose());
-    const draw = (directory) => () => plain([host.slots.sidebar, host.panels.usage].map((spec) => host.render(spec, { ...props, directory })));
+    const draw = (directory) => () => plain([host.render(host.slots.sidebar, { ...props, directory }), host.render(host.popovers.quota, { ...props, data: { directory } })]);
     await host.settle(draw("/w"));
-    assert.match(await host.settle(draw("/other")), /Alpha/, "until it answers, the last folder's reading stands in");
+    assert.match(await host.settle(draw("/other")), /go-rolling/, "until it answers, the last folder's reading stands in");
     host.advance(125_000);
     host.tick();
     const failed = await host.settle(draw("/other"));
-    assert.doesNotMatch(failed, /Alpha/);
     assert.doesNotMatch(failed, /(gpt|claude|go)-rolling/);
     assert.match(failed, /error\.title/);
-    assert.match(await host.settle(draw("/w")), /Alpha/, "the first folder keeps its own");
+    assert.match(await host.settle(draw("/w")), /go-rolling/, "the first folder keeps its own");
     broken = false;
     draw("/other")();
     host.advance(125_000);
@@ -271,7 +269,7 @@ test("a passing read failure adds nothing to the sidebar's tooltip while the fig
 test("without the Console the activity graph says it is this computer's, beside the button that connects it", async (t) => {
   const host = createHost();
   t.after(() => host.dispose());
-  const tree = await host.settle(() => host.render(host.panels.usage, props));
+  const tree = await host.settle(() => host.render(host.pages.report));
   assert.match(plain(tree), /activity\.sourceLocal/);
   assert.ok(byKey(tree, "gu-heat-connect"));
 });

@@ -14,7 +14,7 @@ test("the Console report is read again when the UTC day changes, even just after
   let answer = { ok: true, status: 200, text: CSV };
   const tries = [];
   host.services.Http.FetchAsync = async (spec) => {
-    tries.push(spec.url);
+    if (!spec.url.includes("range=90d")) tries.push(spec.url); // the year graph's
     return answer;
   };
   const writes = [];

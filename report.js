@@ -37,7 +37,7 @@ function usageURL(entry) {
 
 /**
  * `deps`: `fmt`, the Go `limits` and `refreshLimits(dir)`, the `display` and `bottom` settings and whether to
- * `showBottom`, `providers(dir, now)` for the other plans and `gptLinked(dir)`.
+ * `showBottom`, `providers(dir, now)` for the other plans, `gptLinked(dir)` and `yearGraph(view, connect)`.
  */
 function createReport(ctx, deps) {
   const { fmt: f, limits, display, bottom: bottomPrefs } = deps;
@@ -54,7 +54,8 @@ function createReport(ctx, deps) {
   const csv = createCsvExport({ data, app, system });
   const chartUi = ReportChart.new({ ctx, data, changed, f });
   const limitsUi = createLimitsUi({ ctx, f });
-  const page = { view: "tokens", breakdown: "model" };
+  const page = { view: "tokens", breakdown: "model", target: undefined };
+  const isUsage = () => page.view === "tokens" || page.view === "cost";
 
   // The report's compact numbers have a capital letter: 1.51B, 82.1M.
   const compactUpper = (value) => f.compact(value).replace(/[kmbt]$/, (letter) => letter.toUpperCase());
@@ -179,8 +180,13 @@ function createReport(ctx, deps) {
     return [heading(src, loading ? ui.shimmer(words, WEAK) : ui.box({}))];
   }
 
+  const connectConsole = () => {
+    state.source = "console";
+    changed.Fire();
+  };
+
   function usageView(scene) {
-    const { src, entry, now } = scene;
+    const { view, src, entry, now } = scene;
     const report = data.currentReport();
     const strip = limitsUi.strip(entry, now, () => {
       page.view = "limits";
@@ -191,6 +197,7 @@ function createReport(ctx, deps) {
       top, // first, so that the filters stay where they are when a notice comes or goes
       ...notices(scene, report),
       ...rest,
+      ...(page.view === "tokens" ? [deps.yearGraph(view, connectConsole)] : []),
       ...(src === "console" && account.connected() ? [disconnectButton({ f, account })] : []),
       ...(strip ? [strip] : []),
     ];
@@ -210,13 +217,19 @@ function createReport(ctx, deps) {
     return usageView(scene);
   }
 
-  function render(view, _props) {
+  // Settings search opens the page at one of its entries, which are all display settings.
+  function follow(target) {
+    if (target !== page.target && target) page.view = "display";
+    page.target = target;
+  }
+
+  function render(view, { target } = {}) {
+    follow(target);
     const now = system.Now();
     const src = data.source();
-    const isUsage = page.view === "tokens" || page.view === "cost";
     // The Console counts whole days, so only this computer has the last 24 hours.
     if (src !== "local" && state.range === "day") state.range = "week";
-    if (isUsage) data.ensure();
+    if (isUsage()) data.ensure();
 
     const dir = data.directory();
     const entry = limits.want(dir, FAST);
@@ -240,7 +253,15 @@ function createReport(ctx, deps) {
     return actions.length > 1 ? ui.row({ key: "gu-report-actions", gap: 6, align: "center" }, actions) : actions[0];
   }
 
-  return { render, renderActions, limitsView: limitsUi.limitsView };
+  // What the page shows when it is opened from elsewhere in the app.
+  const show = (view) => {
+    page.view = view;
+    changed.Fire();
+  };
+  const showLimits = () => show("limits");
+  const showUsage = () => show(isUsage() ? page.view : "tokens");
+
+  return { render, renderActions, showLimits, showUsage };
 }
 
 module.exports = { new: createReport };

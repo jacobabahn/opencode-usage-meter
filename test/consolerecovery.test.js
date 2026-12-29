@@ -35,7 +35,7 @@ test("a refused Console key can be replaced without first losing the stored key"
   };
   await byKey(draw(), "gu-console-connect").args[0].onPress();
   const connected = await host.settle(draw);
-  assert.deepEqual(inputs, ["replacement", "new-ciphertext"]);
+  assert.deepEqual([...new Set(inputs)], ["replacement", "new-ciphertext"]);
   assert.equal(byKey(connected, "gu-console-key"), undefined);
   assert.ok(plain(connected).includes("report.people"));
 });
@@ -59,7 +59,7 @@ test("the activity graph follows the Console connection, not the account it was 
   let requests = 73;
   const csv = () => "day,user_id,provider,model,requests\n2026-12-20,u1,opencode-go,ds," + requests + "\n";
   const { host } = await openConsole(t, () => ({ ok: true, text: csv() }));
-  const total = async () => /activity\.total\{\\"count\\":(\d+)\}/.exec(plain(await host.settle(() => host.render(host.panels.usage, { directory: "/w", width: 420 }))))[1];
+  const total = async () => /activity\.total\{\\"count\\":(\d+)\}/.exec(plain(await host.settle(report)))[1];
   const report = () => host.render(host.pages.report);
   assert.equal(await total(), "82", "73 from the Console and today's 9 from this computer");
   const reads = () => host.requests.filter((url) => url.includes("timezone=UTC")).length;

@@ -19,10 +19,9 @@ const Report = require("./report");
 const { newStore } = require("./sessionstats");
 const createStatsView = require("./statsview");
 const titlebarMeters = require("./titlebar");
-const createUsageData = require("./usagedata");
-const createUsageHeatmap = require("./usageheatmap");
-const createUsagePanel = require("./usagepanel");
 const trackWindow = require("./windowsize");
+const createYearData = require("./yeardata");
+const createYearGraph = require("./yeargraph");
 
 const REDRAW = 30; // seconds between redraws of the countdowns
 
@@ -94,6 +93,11 @@ module.exports = plugin.defineWindow((ctx) => {
   const routedDir = () => sessions.Routed()?.directory ?? undefined;
   const refreshLimits = (dir) => Promise.all([limits, claude, gpt, agy].map((plan) => plan.refresh(dir)));
   const openReport = () => {
+    report.showUsage();
+    layout.OpenSettings("report");
+  };
+  const openQuotas = () => {
+    report.showLimits();
     layout.OpenSettings("report");
   };
   const refreshQuota = () => {
@@ -111,7 +115,7 @@ module.exports = plugin.defineWindow((ctx) => {
     i18n: ctx.GetService("I18n"),
     popoverCard: cardMaker(fork),
     glyphs: createGlyphs({ ui, theme: ctx.GetService("Theme"), images: ctx.GetService("Images") }),
-    isDisposed, routedDir, openReport, refreshLimits,
+    isDisposed, routedDir, openReport, openQuotas,
   };
 
   const statsView = createStatsView(shared);
@@ -123,10 +127,14 @@ module.exports = plugin.defineWindow((ctx) => {
     ctx.AddSlot({ id: "sidebar", at: "sidebar.footer", render: renderSidebarQuota });
     return true;
   }) === true;
+  // With a Console client of its own, for the days other devices were used; the report has another, for its export.
+  const yearChanged = ctx.CreateSignal();
+  const yearData = createYearData({ ...shared, con: Console.new(ctx), changed: yearChanged });
   const report = Report.new(ctx, {
     fmt: f, limits, refreshLimits, display, bottom: bottomPrefs, showBottom: hasSidebar,
     providers: quotaView.reportProviders,
     gptLinked: (dir) => gpt.want(dir) !== undefined,
+    yearGraph: createYearGraph({ ...shared, ...yearData, changed: yearChanged }),
   });
 
   ctx.AddSlot({ id: "stats", at: "session.header", order: -20, render: statsView.renderStatsChip });
@@ -137,18 +145,9 @@ module.exports = plugin.defineWindow((ctx) => {
   ctx.AddPopover({ id: "stats", title: f.t("stats.title"), width: 320, render: statsView.renderStatsPopover, ...framed });
   ctx.AddPopover({ id: "quota", title: f.t("section.limits"), width: CARD, render: quotaView.renderQuotaPopover, ...framed });
 
-  const actions = { layout, openReport, refreshQuota };
+  const actions = { openReport, refreshQuota };
   Entries.addReportPage(ctx, f, report, hasSidebar);
   Entries.addReportCommands(ctx, f, actions);
   if (fork) Entries.addReportButton(ctx, f, openReport);
   Entries.addMenus(ctx, f, actions);
-
-  // The panel's own Console client, for the days other devices were used; the report has another, for its export.
-  const usageChanged = ctx.CreateSignal();
-  const usageData = createUsageData({ ...shared, con: Console.new(ctx), changed: usageChanged });
-  const { usageHeatmap } = createUsageHeatmap({ ...shared, ...usageData });
-  const { renderPanel } = createUsagePanel({
-    ...shared, ...statsView, ...quotaView, ...usageData, report, usageChanged, usageHeatmap,
-  });
-  Entries.addPanel(ctx, f, layout, renderPanel);
 });

@@ -6,15 +6,16 @@ Optional title-bar meters are off by default. Enable them in Settings → Usage
 for a Go ring, Claude vertical bars and ChatGPT horizontal bars. Hover for
 percentages and reset times. On a Mac with the sidebar layout, turning them on
 adds a bar at the top of the window; turning them off removes it.
-Choose **Open Usage Meter** in the command palette or **Settings → Usage** for the report.
+Choose **Show the usage report** in the command palette, press Mod+Alt+U or open **Settings → Usage** for the report.
+It ends with a graph of the last year's activity.
 
 The left sidebar shows Claude, GPT and OpenCode Go quotas. Go includes the
 5-hour, weekly and monthly windows. Hover for reset times. Switch between
 remaining and used percentages in Settings → Usage. Token counts are in the report.
-Click **−** to show one compact meter per provider. Click anywhere on the compact
-card to expand it. Usage Meter remembers the choice. Compact meters show each plan’s shortest
+Click **−** to show one compact meter per provider and **+** for every window.
+Usage Meter remembers the choice. Compact meters show each plan’s shortest
 available window: 5 hours first, then weekly, then monthly.
-Hover for individual percentages and reset times. Click the expanded meters for details.
+Hover for individual percentages and reset times. Click the meters to open **Settings → Usage → Quotas**.
 
 ## Install
 

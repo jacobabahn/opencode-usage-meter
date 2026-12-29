@@ -1,5 +1,5 @@
 // Plan limits in the usage report: a row per window with its pace, the Console's budgets, and a strip that sums the
-// windows up under the other views. The side panel shows the rows too.
+// windows up under the other views.
 
 const ui = require("@opencode/ui");
 const { duration } = require("./format");
@@ -91,16 +91,15 @@ function createLimitsUi({ ctx, f }) {
     ]);
   }
 
-  // The Go plan. `plain` leaves out the cards, for the side panel.
-  function limitsView(entry, now, plain) {
-    const group = (rows, cardGap, plainGap) => (plain ? ui.col({ w: "full", gap: plainGap }, rows) : ui.col(CARD, { gap: cardGap }, rows));
+  // The Go plan.
+  function limitsView(entry, now) {
     const { error, updatedAt, info } = entry;
     const windows = goWindows(entry, now);
     const nodes = [];
     if (windows.length === 0) {
       nodes.push(ui.text(f.t(emptyReason(entry)), WEAK, WRAP));
     } else {
-      nodes.push(group(windows.map((window) => windowRow(window, now)), 16, 18));
+      nodes.push(ui.col(CARD, { gap: 16 }, windows.map((window) => windowRow(window, now))));
       if (error !== undefined && updatedAt !== undefined) {
         nodes.push(ui.text(f.t("limits.stale", { ago: duration(now - updatedAt) }), WEAK, WRAP));
       }
@@ -108,7 +107,7 @@ function createLimitsUi({ ctx, f }) {
     const budgets = vals(info?.budgets);
     if (budgets.length > 0) {
       nodes.push(ui.text(f.t("section.budgets"), H2));
-      nodes.push(group(budgets.map((budget, index) => budgetRow(budget, index, now)), 14, 16));
+      nodes.push(ui.col(CARD, budgets.map((budget, index) => budgetRow(budget, index, now))));
     }
     return ui.col({ gap: 12 }, nodes);
   }

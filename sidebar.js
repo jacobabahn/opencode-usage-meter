@@ -1,6 +1,6 @@
 const Windows = require("./windows");
 
-// The compact card expands as a single button. Expanded meters open details.
+// The meters open the details in either size; a button beside them changes the size.
 module.exports = function sidebarCard(ui, props) {
   const { providers, compact, mode } = props;
   const frame = {
@@ -12,11 +12,11 @@ module.exports = function sidebarCard(ui, props) {
     label: props.label + " · " + props.heading, help: props.help, onPress: props.open,
   };
   if (!providers.length) return ui.col({ ...frame, ...details }, props.rows);
+  const toggle = ui.iconButton({
+    key: "meter-size", icon: compact ? "plus" : "minus", variant: "ghost",
+    label: props.toggleLabel, help: props.toggleLabel, onPress: props.toggle,
+  });
   if (!compact) {
-    const toggle = ui.iconButton({
-      key: "meter-size", icon: "minus", variant: "ghost",
-      label: props.toggleLabel, help: props.toggleLabel, onPress: props.toggle,
-    });
     return ui.col(frame, [
       ui.row({ justify: "between", align: "center" }, [
         ui.text(props.heading, { size: 11, color: "text-weak" }), toggle,
@@ -38,10 +38,8 @@ module.exports = function sidebarCard(ui, props) {
       ui.progressBar({ w: "full", value: share, max: 100, tone: Windows.levelTone(w.level), height: 3 }),
     ]);
   });
-  return ui.row({
-    ...frame, align: "center", gap: 10, role: "button", focusable: true,
-    hover: "surface-hover", press: "surface-press",
-    label: props.toggleLabel, help: [props.toggleLabel, props.help].join("\n\n"),
-    onPress: props.toggle,
-  }, cells);
+  return ui.row({ ...frame, align: "center" }, [
+    ui.row({ ...details, align: "center", gap: 10, grow: 1, w: 0, minW: 0, press: "surface-press" }, cells),
+    toggle,
+  ]);
 };

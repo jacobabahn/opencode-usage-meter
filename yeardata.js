@@ -1,15 +1,12 @@
-// What the usage panel shows: the server's statistics for the range picked, and a year of activity for the graph.
+// A year of activity for the usage report's graph: steps per day, from the server and the Console.
 
-const { localMidnight } = require("./calendar");
 const consoleLib = require("./console");
 const { HOUR, DAY, isTable, vals, clamp, utcDate } = require("./lib");
 const Loader = require("./loader");
 
 const STATS = "/api/experimental/session/stats";
 const RETRY = 10_000;
-const RANGE_AGE = 60_000;
 const YEAR_AGE = 300_000;
-const RANGE_DAYS = { week: 7, month: 30 };
 
 const WEEKS = 52;
 const LEVELS = 4;
@@ -33,30 +30,9 @@ function requestsByDate(csv) {
   return counts;
 }
 
-module.exports = function createUsageData({ server, system, i18n, con, changed, isDisposed, routedDir }) {
-  const resource = (ttl) =>
-    Loader.resource({ ttl, retry: RETRY, isDisposed, now: () => system.Now(), onChange: () => changed.Fire() });
-  const usage = Object.assign(resource(RANGE_AGE), { range: "week" });
-  const year = resource(YEAR_AGE);
+module.exports = function createYearData({ server, system, i18n, con, changed, isDisposed }) {
+  const year = Loader.resource({ ttl: YEAR_AGE, retry: RETRY, isDisposed, now: () => system.Now(), onChange: () => changed.Fire() });
   let yearConnection = con.version(); // the Console connection the year was read with
-
-  async function readStats(from, to, more = "") {
-    const query = `?from=${Math.floor(from)}&to=${Math.floor(to)}&tools=none${more}`;
-    const { ok, json } = await Loader.request(server, "GET", STATS + query);
-    return ok && isTable(json?.data) ? json.data : undefined;
-  }
-
-  function readRange() {
-    const now = system.Now();
-    return readStats(usage.range === "today" ? localMidnight(now) : now - RANGE_DAYS[usage.range] * DAY, now);
-  }
-
-  function usagePick(range) {
-    if (range === usage.range) return;
-    usage.range = range;
-    usage.reset();
-    changed.Fire();
-  }
 
   const today = () => Math.floor(system.Now() / DAY);
 
@@ -69,9 +45,10 @@ module.exports = function createUsageData({ server, system, i18n, con, changed, 
   // `{ activity, merged }`. The Console knows every device but only 90 days, this computer's server the whole year but
   // only itself. What both saw is in both counts, so a day takes the larger one, not their sum.
   async function readYear() {
-    const data = await readStats(firstDay() * DAY, system.Now(), "&timezone=UTC");
-    if (data === undefined) return undefined;
-    const activity = vals(data.activity);
+    const query = `?from=${firstDay() * DAY}&to=${Math.floor(system.Now())}&tools=none&timezone=UTC`;
+    const { ok, json } = await Loader.request(server, "GET", STATS + query);
+    if (!ok || !isTable(json?.data)) return undefined;
+    const activity = vals(json.data.activity);
     if (!con.connected()) return { activity, merged: false };
 
     const exported = await con.export("90d");
@@ -133,23 +110,5 @@ module.exports = function createUsageData({ server, system, i18n, con, changed, 
     return weeks;
   }
 
-  // For renders: the server's model list is cached by the host.
-  function usageModelName(providerID, id) {
-    const dir = routedDir();
-    const { json } = server.Resource("/api/model" + (dir ? "?location%5Bdirectory%5D=" + server.EncodeUri(dir) : ""), 1);
-    const model = vals(json?.data).find((one) => one.id === id && (providerID === "" || one.providerID === providerID));
-    return model?.name ?? id;
-  }
-
-  return {
-    usage,
-    year,
-    usageWant: () => usage.want(readRange),
-    usagePick,
-    yearWant,
-    heatWeeks,
-    dayMs,
-    usageModelName,
-    connected: () => con.connected(),
-  };
+  return { year, yearWant, firstDay, heatWeeks, dayMs, connected: () => con.connected() };
 };

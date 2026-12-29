@@ -89,9 +89,7 @@ function createHost(options = {}) {
       Close: (...args) => record("Popover.Close", args),
     },
     Layout: {
-      Narrow: () => false, PanelState: () => "closed",
-      TogglePanel: (...args) => record("Layout.TogglePanel", args),
-      OpenPanel: (...args) => record("Layout.OpenPanel", args),
+      Narrow: () => false,
       OpenSettings: (...args) => record("Layout.OpenSettings", args),
     },
     Commands: {
@@ -113,7 +111,7 @@ function createHost(options = {}) {
     Server: { EncodeUri: encodeURIComponent, Resource: (url) => (url.startsWith("/api/model") ? MODELS : { json: { data: [] } }),
       RequestAsync: async (_method, url) => { if (rendering) errors.push(new Error("read started inside a render: " + url)); requests.push(url); return options.request?.(url) ?? respond(url); } },
   };
-  const found = { slots: {}, popovers: {}, panels: {}, pages: {}, commands: {}, titlebar: {}, menus: {} };
+  const found = { slots: {}, popovers: {}, pages: {}, commands: {}, titlebar: {}, menus: {} };
   const disposers = [];
   // Every contribution now registered, as "kind.id". Unlike the host, a second one with the same id stays visible.
   const registered = [];
@@ -134,7 +132,7 @@ function createHost(options = {}) {
   const ctx = {
     id: "opencode-usage-meter", GetService: (name) => services[name], CreateSignal: signal,
     CreateEditor: () => ({ Text: () => "", SetText() {} }), Disposing: { Connect: (fn) => disposers.push(fn) },
-    AddSlot: add("slots"), AddPopover: add("popovers"), AddPanel: add("panels"), AddSettingsPage: add("pages"),
+    AddSlot: add("slots"), AddPopover: add("popovers"), AddSettingsPage: add("pages"),
     AddCommand: add("commands"), AddTitlebarItem: add("titlebar"), AddMenuItem: add("menus"),
   };
   require(path.join(__dirname, "../init.js"))(ctx);

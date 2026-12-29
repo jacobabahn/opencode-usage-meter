@@ -208,7 +208,7 @@ module.exports = function createQuotaView(deps) {
   const { claudeFor, gptFor, agyFor, providerNote, reportProviders } = plans;
   const { resetText, shownText, barCells } = rows;
   return {
-    renderQuotaChip, renderTitlebarPill, titlebarInputs, renderQuotaPopover, providerBody,
+    renderQuotaChip, renderTitlebarPill, titlebarInputs, renderQuotaPopover,
     claudeFor, gptFor, agyFor, providerNote, reportProviders, resetText, shownText, barCells,
   };
 };

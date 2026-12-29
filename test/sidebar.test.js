@@ -14,7 +14,7 @@ const providers = [
 test("mini meters prefer shorter windows regardless of order or severity in either mode", () => {
   for (const [mode, expected] of [["remaining", [40, 90, 100]], ["used", [60, 10, 0]]]) {
     const view = card(ui, { providers, mode, compact: true, goName: "Go" });
-    const cells = view.children;
+    const cells = view.children[0].children;
     assert.deepEqual(cells.map(c => c.children[0].text), ["Claude", "GPT", "Go"]);
     assert.deepEqual(cells.map(c => c.children[1].text), expected.map(n => n + "%"));
     assert.deepEqual(cells.map(c => c.children[2].props.value), expected);
@@ -23,12 +23,12 @@ test("mini meters prefer shorter windows regardless of order or severity in eith
 
 test("the Go label is the short name passed in, not a hard-coded one", () => {
   const view = card(ui, { providers, compact: true, mode: "remaining", goName: "G" });
-  assert.deepEqual(view.children.map(c => c.children[0].text), ["Claude", "GPT", "G"]);
+  assert.deepEqual(view.children[0].children.map(c => c.children[0].text), ["Claude", "GPT", "G"]);
 });
 
 test("mini meter falls back to monthly when it is the only window", () => {
   const view = card(ui, { providers: [["go", "Go", [meter("monthly", 6)]]], compact: true, mode: "remaining", goName: "Go" });
-  assert.equal(view.children[0].children[1].text, "94%");
+  assert.equal(view.children[0].children[0].children[1].text, "94%");
 });
 
 test("collapse and expand stay separate from the usage action", () => {
@@ -39,12 +39,15 @@ test("collapse and expand stay separate from the usage action", () => {
   assert.equal(minus.props.icon, "minus");
   minus.props.onPress();
   const mini = card(ui, { ...props, compact: true });
-  assert.equal(mini.children.length, providers.length);
-  assert.ok(mini.children.every(cell => cell.type === "col" && cell.props.grow === 1));
-  assert.equal(mini.props.role, "button");
-  assert.equal(mini.props.focusable, true);
-  mini.props.onPress();
+  const [meters, plus] = mini.children;
+  assert.equal(meters.children.length, providers.length);
+  assert.ok(meters.children.every(cell => cell.type === "col" && cell.props.grow === 1));
+  assert.equal(meters.props.role, "button");
+  assert.equal(meters.props.focusable, true);
+  assert.equal(plus.props.icon, "plus");
+  plus.props.onPress();
+  meters.props.onPress();
   full.children[1].props.onPress();
-  assert.deepEqual(calls, ["size", "size", "open"]);
+  assert.deepEqual(calls, ["size", "size", "open", "open"]);
   assert.deepEqual(card(ui, { ...props, providers: [], compact: true }).children, ["full"]);
 });
