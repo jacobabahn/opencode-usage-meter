@@ -1,85 +1,70 @@
-# Usage Meter for OpenCode (Rune)
+# Usage Meter
 
-Usage Meter shows session speed, token and cost charts, CSV exports, and plan limits.
-The session header shows speed and, for the selected model's plan, the limit closest to running out.
-Choose **Show the usage report** in the command palette, press Mod+Alt+U or open **Settings → Usage** for the report.
-It ends with a graph of the last year's activity.
+A plugin for the OpenCode desktop app that shows what is left of your plans and what your tokens would cost at API prices.
 
-The left sidebar has a meter for each connected plan: Claude, GPT, Antigravity and OpenCode Go. It shows the limit
-closest to running out, or how long until a used-up plan is back. The plan of the model in use has the brighter name. Hover for the
-limits that are running low and the next reset, and click for a card with every limit and a button to
-**Settings → Usage → Quotas**. **Quotas read** under **Display** switches every number and bar between left and spent.
+- **Sidebar:** a meter for each connected plan (Claude, GPT, Antigravity and OpenCode Go), showing the limit closest to
+  running out. Click it for every limit and when it resets.
+- **Session header:** the current session's speed, and what is left of the plan you are using.
+- **Settings → Usage:** tokens and cost by day and by model, every quota, and a graph of the last year. Mod+Alt+U opens it.
+
+Costs are estimates from list prices, not what you were billed.
 
 ## Install
 
-Extract the `opencode-usage-meter` folder into the plugin directory on the computer running
-Rune (contract 1.22). Check that `opencode-usage-meter/plugin.toml` is directly inside it.
+Clone this repository into the app's plugin folder, then restart OpenCode and enable Usage Meter.
 
-- macOS: `~/Library/Application Support/rune-opencode/plugins/`
-- Linux: `~/.local/share/rune-opencode/plugins/`
-- Windows: `%APPDATA%\rune-opencode\plugins\`
+| System | Plugin folder |
+| --- | --- |
+| macOS | `~/Library/Application Support/rune-opencode/plugins/` |
+| Linux | `~/.local/share/rune-opencode/plugins/` |
+| Windows | `%APPDATA%\rune-opencode\plugins\` |
 
-If an older copy of this plugin is installed, remove it first: it draws the same things and uses the same shortcut.
-On a Mac, copy your `remote.js` from the old folder.
-Reopen Rune and enable Usage Meter. The built-in Usage dialog can stay enabled.
-Remove the folder to uninstall.
+```bash
+git clone https://github.com/jacobabahn/opencode-usage-meter
+```
 
-## Data and permissions
+It needs a version of the app with plugin contract 1.22. To uninstall, delete the folder.
 
-Session history and Go limits come from the connected OpenCode server.
-On a managed OpenCode service with Usage Meter installed, the server uses its own
-`opencode api` command to read message pages. Only IDs, message types, timings,
-token counts and pagination details reach the session speed chip. Look for
-“Session statistics: server filtering active” in the Usage Meter log. Servers without
-the Usage Meter RPC use the desktop reader, which loads full messages in small pages.
-The process permission lets Usage Meter query signed-in CLIs on the Rune computer
-for plans connected in OpenCode. Use matching accounts on client and server;
-Usage Meter cannot always verify that they match. A remote server's CLI sign-in
-alone won't supply desktop quotas.
+## Showing your quotas
 
-On macOS and Linux, use the default Claude Code profile and install Python 3
-for Codex app-server. Usage Meter searches `~/.local/bin`, Homebrew, `/usr/local/bin`
-and PATH. Console API key storage (DPAPI), optional Console billing export
-and the additional Codex CLI history import are Windows-only. The network
-permission supports that opt-in Console integration with `opencode.ai`.
+A plan appears once it is connected in OpenCode. OpenCode Go needs nothing else. The others are read from the vendor's own
+command-line program, which must be installed and signed in to the same account:
 
-## Optional Mac-to-server quota lookup
+| Plan | Program |
+| --- | --- |
+| Claude | Claude Code, with its default profile |
+| GPT | Codex CLI, and Python 3 on macOS and Linux |
+| Antigravity | `agy` |
 
-For server quota lookup, run `node scripts/deploy.mjs --server` in a checkout on the trusted server. It installs
-the three `scripts/*-quota.cjs` helpers and the modules they need in `~/.local/lib/opencode-usage-meter/`.
-It needs `~/.local/bin/node`,
-Python 3 for Codex, and a signed-in CLI for each plan. Claude limits come
-from the server's default Claude Code profile.
-Set `destination` in the Mac's `remote.js` to the verified SSH `user@host`.
-An empty destination uses the local CLI. SSH requires a known host and
-noninteractive authentication. When OpenCode provides a ChatGPT identity,
-Usage Meter sends it over stdin to check the server account. When it doesn't,
-the displayed limits belong to the server's default Codex account.
+If those programs are on a server and not on your computer, see [Using a server](docs/server.md).
 
-If the connected server returns null for Console limits, the SSH helper uses
-`~/.opencode/bin/opencode auth export opencode-go` in memory on the SSH host.
-It sends the active Go key only to `https://opencode.ai/inference/go/v1/usage`
-and returns meter values to the Mac. Configure the SSH host for your own account.
+## Counting use outside OpenCode
+
+Tokens and cost cover what you do in OpenCode. To add Claude Code, Codex and Antigravity sessions on macOS or Linux, run
+this once in the cloned folder. It needs Node.js:
+
+```bash
+node scripts/deploy.mjs --server
+```
+
+On Windows, Codex sessions are counted without it, and the others are not.
+
+## Permissions
+
+- **Process** runs the programs above to ask for your limits, and counts tokens in the session files described
+  above. Only daily totals per model are kept, never what was said. It does not read those programs' login files.
+- **Network** is for the optional Console connection to `opencode.ai`, which adds usage from your other devices. It is
+  available on Windows only.
 
 ## Development
 
 ```bash
 npm install
-npm run check # lint + node --test + node scripts/check.mjs
+npm run check
 ```
 
-Tests need Linux or macOS with Python 3. Update goldens only for intended visual changes:
-`UPDATE_GOLDEN=1 node --test`.
+The tests need Linux or macOS with Python 3. [AGENTS.md](AGENTS.md) has the project's rules and deploy commands.
 
-On the machine that runs the OpenCode server, `node scripts/deploy.mjs --opencode` installs the plugin in
-`~/.config/opencode/plugins/opencode-usage-meter`, and the server (2.6.6 or later) delivers it to the desktop apps connected to
-it. The app asks for approval again after each update. A copy installed on the Mac itself takes priority, so remove
-that one first, and keep its `remote.js` in the server's folder.
+## License
 
-Deploy the plugin to a Mac over SSH with `node scripts/deploy.mjs <ssh-host>`. Use `--server` for the quota
-helpers in `~/.local/lib/opencode-usage-meter` on this machine, `--zip <file>` for an install zip with a top-level
-`opencode-usage-meter/` folder, and `--dry-run` to print the plan without changing anything. Deploy refuses a dirty
-tree or a failed `npm run check` unless `--force` is given. `deploy.mjs` never overwrites an existing
-`remote.js` on the target, but extracting the zip over an existing Mac install replaces `remote.js`.
-
-Rune loads the JavaScript directly. Usage Meter is original work released under the MIT License; see LICENSE.
+[MIT](LICENSE)
