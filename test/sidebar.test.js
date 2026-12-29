@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { compact } = require("../sidebar");
+const card = require("../sidebar");
 const { createHost, byKey, find, plain, NOW } = require("../testing/host");
 
 const ui = Object.fromEntries(["row", "col", "progressBar"].map((type) => [type, (props, children) => ({ type, props, children })]));
@@ -12,14 +12,14 @@ const meter = (used, level = 0) => ({ key: "rolling", used, left: 100 - used, le
 test("a column has the plan's name, the percentage in either mode and a bar", () => {
   const plans = [{ id: "go", name: "Go", window: meter(60), wait: "2h" }];
   for (const [mode, share] of [["remaining", 40], ["used", 60]]) {
-    const [name, figure, bar] = compact(ui, { plans, mode }).children[0].children;
+    const [name, figure, bar] = card(ui, { plans, mode }).children[0].children;
     assert.deepEqual([name.text, figure.text, bar.props.value], ["Go", share + "%", share]);
   }
 });
 
 test("a used-up plan shows the wait and keeps some colour in its bar", () => {
   const plans = [{ id: "go", name: "Go", window: meter(100, 2), wait: "2h" }];
-  const [, figure, bar] = compact(ui, { plans, mode: "remaining" }).children[0].children;
+  const [, figure, bar] = card(ui, { plans, mode: "remaining" }).children[0].children;
   assert.deepEqual([figure.text, bar.props.value, bar.props.tone], ["2h", 3, "danger"]);
 });
 
@@ -56,8 +56,7 @@ test("a plan that needs a sign-in says so in its own column, and one that is not
   assert.match(byKey(tree, "gu-sidebar-quota").args[0].help, /go\.error\.signin/);
   assert.equal(find(tree, (node) => node.args[0]?.key === "meter-note-claude"), undefined);
   assert.match(byKey(tree, "gu-sidebar-quota").args[0].help, /claude\.error\.missing/);
-  host.stores.sidebarQuota.Set({ showQuota: true, expanded: true });
-  const opened = plain(host.render(host.slots.sidebar, props));
+  const opened = plain(await host.settle(() => host.render(host.popovers["sidebar-quota"], { data: { directory: "/w" } })));
   for (const reason of [/go\.error\.signin/, /claude\.error\.missing/, /gpt\.error\.signin/]) assert.match(opened, reason);
 });
 

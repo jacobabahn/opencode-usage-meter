@@ -10,9 +10,8 @@ Choose **Show the usage report** in the command palette, press Mod+Alt+U or open
 It ends with a graph of the last year's activity.
 
 The left sidebar has a meter for each connected plan: Claude, GPT, Antigravity and OpenCode Go. It shows the limit
-closest to running out, or how long until a used-up plan is back. The plan of the model in use has the brighter name. Hover for every limit and its reset time. Click to
-expand the block to all of them, and again to shrink it; Usage Meter remembers the choice. The expanded block has a button to
-**Settings → Usage → Quotas**. Switch between remaining and used percentages under **Display**.
+closest to running out, or how long until a used-up plan is back. The plan of the model in use has the brighter name. Hover for every limit and its reset time, and click for a
+card with all of them and a button to **Settings → Usage → Quotas**. Switch between remaining and used percentages under **Display**.
 
 ## Install
 

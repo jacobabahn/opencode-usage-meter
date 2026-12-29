@@ -1,6 +1,7 @@
-// The quota block at the foot of the sidebar: what it says. sidebar.js draws it.
+// The quota block at the foot of the sidebar, which sidebar.js draws, and the card a press opens above it.
 
 const { duration } = require("./format");
+const { isTable } = require("./lib");
 const { SLOW } = require("./golimits");
 const { kindOf, vendorSections, goSection } = require("./quotaplans");
 const sidebarCard = require("./sidebar");
@@ -14,12 +15,13 @@ const PLANS = [
   ["go", "sidebar.goShort"],
 ];
 
-const NAME = Object.freeze({ size: 12, weight: "semibold", truncate: true });
+const KEY = "gu-sidebar-quota";
+const NAME = Object.freeze({ size: 12, weight: "semibold", color: "text-strong", truncate: true });
 const NOTE = Object.freeze({ size: 11, color: "text-weak", wrap: true });
 
 module.exports = function createQuotaSidebar(deps) {
-  const { ui, f, display, bottomPrefs, gpt, agy, limits, sessions, system, clock, routedDir, openQuotas } = deps;
-  const { claudeFor, gptFor, agyFor, providerNote, shownText, resetText, lineRow, modelInUse } = deps;
+  const { ui, f, display, bottomPrefs, gpt, agy, limits, sessions, system, clock, routedDir, openQuotas, popover } = deps;
+  const { claudeFor, gptFor, agyFor, providerNote, shownText, resetText, lineRow, modelInUse, quotaCard } = deps;
 
   // Why a connected plan has no figures. A program that is not installed here is left to the tooltip: it may be so for good.
   function missing(error, loading) {
@@ -54,56 +56,60 @@ module.exports = function createQuotaSidebar(deps) {
     return [...failures, ...(goError ? [goError] : []), ...(plans.length > 0 ? [heading] : []), ...figures].join("\n");
   }
 
-  // Every window of every plan, a line each, and in full why a plan has none.
-  function allLimits({ sections, now, mode, goError, current }) {
-    return sections.flatMap(({ kind, id, name, reading, windows }) => {
-      const loading = reading && windows.length === 0 ? f.t(kind + ".loading") : undefined;
-      const note = kind === "go" ? goError : (reading && providerNote(kind, reading, now)) ?? loading;
-      if (windows.length === 0 && note === undefined) return [];
-      const title = ui.text(f.t(name), { ...NAME, color: kind === current ? "text-strong" : "text-weak" });
-      const lines = windows.map((window) => lineRow(window, now, mode));
-      return [ui.col({ key: "all-" + id, w: "full", gap: 3 }, [title, ...lines, ...(note === undefined ? [] : [ui.text(note, NOTE)])])];
-    });
-  }
-
-  function renderSidebarQuota(view, props) {
+  // For renders: what both the block and its card are drawn from.
+  function survey(dir) {
     for (const source of [limits.changed, clock, display, bottomPrefs, gpt.changed, agy.changed]) source.Version();
-    const prefs = bottomPrefs.Get();
-    if (prefs.showQuota === false) return undefined; // Older stores lack the key, and show it.
-
-    const dir = props.directory ?? routedDir();
     const { info, error, loading } = limits.want(dir, SLOW);
     const now = system.Now();
     const vendors = { claude: claudeFor(dir, now), gpt: gptFor(dir, now), agy: agyFor(dir, now) };
     const sections = [...vendorSections(vendors), goSection(Windows.readAll(info?.go, now))];
-    const plans = sections.filter(({ windows }) => windows.length > 0);
     const mode = display.Get().sidebar ?? "remaining";
-    const heading = f.t(mode === "used" ? "sidebar.used" : "sidebar.remaining");
     const goError = error ? f.t(error === "signin" ? "go.error.signin" : "error.title") : undefined;
-    const current = kindOf(modelInUse(sessions.Routed()?.id)?.providerId);
+    return { error, loading, now, vendors, sections, mode, goError };
+  }
+
+  // Every window of every plan, a line each, and in full why a plan has none.
+  function renderSidebarCard(_view, { data }) {
+    const { now, sections, mode, goError } = survey((isTable(data) ? data.directory : undefined) ?? routedDir());
+    const groups = sections.flatMap(({ kind, id, name, reading, windows }) => {
+      const loading = reading && windows.length === 0 ? f.t(kind + ".loading") : undefined;
+      const note = kind === "go" ? goError : (reading && providerNote(kind, reading, now)) ?? loading;
+      if (windows.length === 0 && note === undefined) return [];
+      const lines = windows.map((window) => lineRow(window, now, mode));
+      return [ui.col({ key: "card-" + id, w: "full", gap: 5 }, [ui.text(f.t(name), NAME), ...lines, ...(note === undefined ? [] : [ui.text(note, NOTE)])])];
+    });
+    return quotaCard(groups);
+  }
+
+  function renderSidebarQuota(view, props) {
+    bottomPrefs.Version();
+    if (bottomPrefs.Get().showQuota === false) return undefined; // Older stores lack the key, and show it.
+
+    const directory = props.directory ?? routedDir();
+    const { error, loading, now, vendors, sections, mode, goError } = survey(directory);
+    const plans = sections.filter(({ windows }) => windows.length > 0);
+    const heading = f.t(mode === "used" ? "sidebar.used" : "sidebar.remaining");
 
     const notes = { go: missing(error, false) };
     for (const [kind, [reading]] of Object.entries(vendors)) notes[kind] = reading && missing(reading.error, true);
-    const columns = planColumns(plans, notes, now);
 
-    const some = columns.length > 0;
-    const expanded = some && prefs.expanded === true;
-    const resize = () => bottomPrefs.Set({ ...bottomPrefs.Get(), expanded: !expanded });
-    const label = [f.t("plugin.title"), heading, ...(some ? [f.t(expanded ? "sidebar.collapse" : "sidebar.expand")] : [])].join(" · ");
-    if (expanded) {
-      const all = ui.button({ key: "gu-sidebar-all", text: f.t("chip.allQuotas"), variant: "ghost-muted", size: "small", onPress: openQuotas });
-      return sidebarCard.expanded(ui, { groups: allLimits({ sections, now, mode, goError, current }), label, press: resize, footer: all });
-    }
-    return sidebarCard.compact(ui, {
+    const columns = planColumns(plans, notes, now);
+    const openCard = () => {
+      popover.Toggle({ id: "sidebar-quota", anchorKey: KEY, triggerKey: KEY, side: "top", align: "start", data: { directory } });
+    };
+    const block = sidebarCard(ui, {
+      key: KEY,
       plans: columns,
-      current,
+      current: kindOf(modelInUse(sessions.Routed()?.id)?.providerId),
       message: f.t(loading ? "loading" : "sidebar.unavailable"),
       mode,
-      label,
+      label: f.t("plugin.title") + " · " + heading,
       help: tooltip({ vendors, plans, goError, heading, now, mode }),
-      press: some ? resize : openQuotas,
+      open: columns.length > 0 ? openCard : openQuotas,
     });
+    // The host gives a slot's outermost element its own key, so the one the card hangs from is inside another.
+    return ui.col({ w: "full" }, [block]);
   }
 
-  return { renderSidebarQuota };
+  return { renderSidebarQuota, renderSidebarCard };
 };

@@ -1,176 +1,186 @@
 {
- "type": "row",
+ "type": "col",
  "args": [
   {
-   "border": "border-weak",
-   "fill": "bg-base",
-   "focusable": true,
-   "gap": 10,
-   "help": "sidebar.remaining\nclaude.name · window.rolling: left{\"percent\":76} · resets.in{\"duration\":\"1h\"}\nclaude.name · window.weekly: left{\"percent\":20} · resets.in{\"duration\":\"3d\"}\ngpt.name · window.rolling: left{\"percent\":5} · resets.in{\"duration\":\"1h\"}\ngpt.name · window.weekly: left{\"percent\":89} · resets.in{\"duration\":\"2d\"}\nsidebar.title · window.rolling: left{\"percent\":90} · resets.in{\"duration\":\"1h\"}\nsidebar.title · window.weekly: left{\"percent\":45} · resets.in{\"duration\":\"4d\"}\nsidebar.title · window.monthly: left{\"percent\":70} · resets.in{\"duration\":\"20d\"}",
-   "hover": "surface-hover",
-   "key": "gu-sidebar-quota",
-   "label": "plugin.title · sidebar.remaining · sidebar.expand",
-   "onPress": "[fn]",
-   "press": "surface-press",
-   "px": 8,
-   "py": 6,
-   "radius": 8,
-   "role": "button",
    "w": "full"
   },
   [
    {
-    "type": "col",
+    "type": "row",
     "args": [
      {
-      "gap": 2,
-      "grow": 1,
-      "key": "meter-claude",
-      "minW": 0,
-      "shrink": true,
-      "w": 0
+      "border": "border-weak",
+      "fill": "bg-base",
+      "focusable": true,
+      "gap": 10,
+      "help": "sidebar.remaining\nclaude.name · window.rolling: left{\"percent\":76} · resets.in{\"duration\":\"1h\"}\nclaude.name · window.weekly: left{\"percent\":20} · resets.in{\"duration\":\"3d\"}\ngpt.name · window.rolling: left{\"percent\":5} · resets.in{\"duration\":\"1h\"}\ngpt.name · window.weekly: left{\"percent\":89} · resets.in{\"duration\":\"2d\"}\nsidebar.title · window.rolling: left{\"percent\":90} · resets.in{\"duration\":\"1h\"}\nsidebar.title · window.weekly: left{\"percent\":45} · resets.in{\"duration\":\"4d\"}\nsidebar.title · window.monthly: left{\"percent\":70} · resets.in{\"duration\":\"20d\"}",
+      "hover": "surface-hover",
+      "key": "gu-sidebar-quota",
+      "label": "plugin.title · sidebar.remaining",
+      "onPress": "[fn]",
+      "press": "surface-press",
+      "px": 8,
+      "py": 6,
+      "radius": 8,
+      "role": "button",
+      "w": "full"
      },
      [
       {
-       "type": "text",
+       "type": "col",
        "args": [
-        "claude.name",
         {
-         "color": "text-weak",
-         "size": 11,
-         "truncate": true
-        }
+         "gap": 2,
+         "grow": 1,
+         "key": "meter-claude",
+         "minW": 0,
+         "shrink": true,
+         "w": 0
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "claude.name",
+           {
+            "color": "text-weak",
+            "size": 11,
+            "truncate": true
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "20%",
+           {
+            "color": "status-warning",
+            "noWrap": true,
+            "size": 12,
+            "tabular": true,
+            "truncate": true,
+            "weight": "semibold"
+           }
+          ]
+         },
+         {
+          "type": "progressBar",
+          "args": [
+           {
+            "height": 3,
+            "max": 100,
+            "tone": "warning",
+            "value": 20,
+            "w": "full"
+           }
+          ]
+         }
+        ]
        ]
       },
       {
-       "type": "text",
+       "type": "col",
        "args": [
-        "20%",
         {
-         "color": "status-warning",
-         "noWrap": true,
-         "size": 12,
-         "tabular": true,
-         "truncate": true,
-         "weight": "semibold"
-        }
+         "gap": 2,
+         "grow": 1,
+         "key": "meter-gpt",
+         "minW": 0,
+         "shrink": true,
+         "w": 0
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "gpt.name",
+           {
+            "color": "text-strong",
+            "size": 11,
+            "truncate": true,
+            "weight": "medium"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "5%",
+           {
+            "color": "status-danger",
+            "noWrap": true,
+            "size": 12,
+            "tabular": true,
+            "truncate": true,
+            "weight": "semibold"
+           }
+          ]
+         },
+         {
+          "type": "progressBar",
+          "args": [
+           {
+            "height": 3,
+            "max": 100,
+            "tone": "danger",
+            "value": 5,
+            "w": "full"
+           }
+          ]
+         }
+        ]
        ]
       },
       {
-       "type": "progressBar",
+       "type": "col",
        "args": [
         {
-         "height": 3,
-         "max": 100,
-         "tone": "warning",
-         "value": 20,
-         "w": "full"
-        }
-       ]
-      }
-     ]
-    ]
-   },
-   {
-    "type": "col",
-    "args": [
-     {
-      "gap": 2,
-      "grow": 1,
-      "key": "meter-gpt",
-      "minW": 0,
-      "shrink": true,
-      "w": 0
-     },
-     [
-      {
-       "type": "text",
-       "args": [
-        "gpt.name",
-        {
-         "color": "text-strong",
-         "size": 11,
-         "truncate": true,
-         "weight": "medium"
-        }
-       ]
-      },
-      {
-       "type": "text",
-       "args": [
-        "5%",
-        {
-         "color": "status-danger",
-         "noWrap": true,
-         "size": 12,
-         "tabular": true,
-         "truncate": true,
-         "weight": "semibold"
-        }
-       ]
-      },
-      {
-       "type": "progressBar",
-       "args": [
-        {
-         "height": 3,
-         "max": 100,
-         "tone": "danger",
-         "value": 5,
-         "w": "full"
-        }
-       ]
-      }
-     ]
-    ]
-   },
-   {
-    "type": "col",
-    "args": [
-     {
-      "gap": 2,
-      "grow": 1,
-      "key": "meter-go",
-      "minW": 0,
-      "shrink": true,
-      "w": 0
-     },
-     [
-      {
-       "type": "text",
-       "args": [
-        "sidebar.goShort",
-        {
-         "color": "text-weak",
-         "size": 11,
-         "truncate": true
-        }
-       ]
-      },
-      {
-       "type": "text",
-       "args": [
-        "45%",
-        {
-         "color": "status-warning",
-         "noWrap": true,
-         "size": 12,
-         "tabular": true,
-         "truncate": true,
-         "weight": "semibold"
-        }
-       ]
-      },
-      {
-       "type": "progressBar",
-       "args": [
-        {
-         "height": 3,
-         "max": 100,
-         "tone": "warning",
-         "value": 45,
-         "w": "full"
-        }
+         "gap": 2,
+         "grow": 1,
+         "key": "meter-go",
+         "minW": 0,
+         "shrink": true,
+         "w": 0
+        },
+        [
+         {
+          "type": "text",
+          "args": [
+           "sidebar.goShort",
+           {
+            "color": "text-weak",
+            "size": 11,
+            "truncate": true
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "args": [
+           "45%",
+           {
+            "color": "status-warning",
+            "noWrap": true,
+            "size": 12,
+            "tabular": true,
+            "truncate": true,
+            "weight": "semibold"
+           }
+          ]
+         },
+         {
+          "type": "progressBar",
+          "args": [
+           {
+            "height": 3,
+            "max": 100,
+            "tone": "warning",
+            "value": 45,
+            "w": "full"
+           }
+          ]
+         }
+        ]
        ]
       }
      ]

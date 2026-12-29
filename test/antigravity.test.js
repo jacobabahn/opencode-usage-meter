@@ -57,10 +57,9 @@ test("the sidebar has one meter for both Antigravity groups, with the tighter on
   const { help } = byKey(tree, "gu-sidebar-quota").args[0];
   assert.match(help, /agy\.gemini\.name/);
   assert.match(help, /agy\.3p\.name/);
-  host.stores.sidebarQuota.Set({ showQuota: true, expanded: true });
-  const expanded = host.render(host.slots.sidebar, props);
-  assert.ok(byKey(expanded, "all-agy-gemini"));
-  assert.ok(byKey(expanded, "all-agy-3p"), "expanded it has both");
+  const card = await host.settle(() => host.render(host.popovers["sidebar-quota"], { data: { directory: "/w" } }));
+  assert.ok(byKey(card, "card-agy-gemini"));
+  assert.ok(byKey(card, "card-agy-3p"), "the card has both");
 });
 
 test("session header chip matches the selected Antigravity model's quota group", async (t) => {

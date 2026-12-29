@@ -61,18 +61,19 @@ test("the quota popover details the plan of the model in use and gives the other
   }
 });
 
-test("a press expands the sidebar's quotas and another shrinks them, keeping the store's other fields", async (t) => {
-  const host = createHost({ stores: { sidebarQuota: { showQuota: true, extra: "keep" } } });
+test("the sidebar opens a card above it, and the card's button the quotas", async (t) => {
+  const host = createHost();
   t.after(() => host.dispose());
-  const draw = () => host.render(host.slots.sidebar, props);
-  assert.equal(byKey(await host.settle(draw), "gu-sidebar-expanded"), undefined, "small at first");
-  press(draw(), "gu-sidebar-quota");
-  assert.deepEqual(host.stores.sidebarQuota.Get(), { showQuota: true, extra: "keep", expanded: true });
-  press(draw(), "gu-sidebar-all");
+  press(await host.settle(() => host.render(host.slots.sidebar, props)), "gu-sidebar-quota");
+  const key = "gu-sidebar-quota";
+  assert.deepEqual(callsOf(host, "Popover.Toggle"), [
+    [{ id: "sidebar-quota", anchorKey: key, triggerKey: key, side: "top", align: "start", data: { directory: "/w" } }],
+  ]);
+  assert.deepEqual(callsOf(host, "Layout.OpenSettings"), []);
+
+  press(await host.settle(() => host.render(host.popovers["sidebar-quota"], { data: { directory: "/w" } })), "gu-quota-all");
+  assert.deepEqual(callsOf(host, "Popover.Close"), [[]]);
   assert.deepEqual(callsOf(host, "Layout.OpenSettings"), [["report"]]);
-  press(draw(), "gu-sidebar-quota");
-  assert.deepEqual(host.stores.sidebarQuota.Get(), { showQuota: true, extra: "keep", expanded: false });
-  assert.ok(byKey(draw(), "meter-go"));
   assert.deepEqual(host.errors, []);
 });
 
@@ -81,7 +82,7 @@ test("without any plan to show the sidebar goes straight to the quotas", async (
   const host = createHost({ request: () => none });
   t.after(() => host.dispose());
   press(await host.settle(() => host.render(host.slots.sidebar, props)), "gu-sidebar-quota");
-  assert.equal(host.stores.sidebarQuota.Get().expanded, undefined);
+  assert.deepEqual(callsOf(host, "Popover.Toggle"), []);
   assert.deepEqual(callsOf(host, "Layout.OpenSettings"), [["report"]]);
 });
 
