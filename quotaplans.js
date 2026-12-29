@@ -13,7 +13,7 @@ const Windows = require("./windows");
 
 const STALE = 900_000; // a reading older than this says its age
 
-// In the order the title bar draws them.
+// In the order the header tries them while no model is known.
 const KINDS = ["go", "claude", "gpt", "agy"];
 
 const SERVES = {

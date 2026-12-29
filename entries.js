@@ -8,14 +8,14 @@ function addReportPage(ctx, f, { render, renderActions }, hasSidebar) {
   const display = {
     id: "display",
     title: f.t("display.title"),
-    keywords: "chip header used remaining monthly weekly bottom bar",
+    keywords: "chip badge header sidebar speed quota left used spent remaining",
   };
   ctx.AddSettingsPage({
     id: "report",
     icon: "usage",
     title: f.t("report.nav"),
     description: f.t("report.description"),
-    entries: hasSidebar ? [display, { id: "quota", title: f.t("sidebar.showQuota") }] : [display],
+    entries: hasSidebar ? [display, { id: "quota", title: f.t("display.quota") }] : [display],
     render,
     renderActions,
   });

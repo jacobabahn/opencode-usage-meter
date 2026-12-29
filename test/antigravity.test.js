@@ -1,4 +1,4 @@
-// Antigravity quota integration across sidebar, header chip, titlebar, popover & report.
+// Antigravity quota integration across sidebar, header chip, popover & report.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { createHost, byKey, plain, NOW } = require("../testing/host");
@@ -74,13 +74,9 @@ test("session header chip matches the selected Antigravity model's quota group",
   assert.match(plain(tpChip), /agy\.chip\.labelLeft\{\\"percent\\":20\}/);
 });
 
-test("titlebar, popover and report show Antigravity groups and collapse errors cleanly", async (t) => {
-  const host = agyHost({ provider: "oc-agy", model: "gemini-neon", stores: { displayPreferences: { titlebarMeters: true } } });
+test("popover and report show Antigravity groups and collapse errors cleanly", async (t) => {
+  const host = agyHost({ provider: "oc-agy", model: "gemini-neon" });
   t.after(() => host.dispose());
-
-  const titlebar = await host.settle(() => host.render(host.slots["quota-titlebar"], props));
-  assert.match(plain(titlebar), /agy\.gemini\.title/);
-  assert.match(plain(titlebar), /agy\.3p\.title/);
 
   const popover = await host.settle(() => host.render(host.popovers.quota, { ...props, data: { directory: "/w" } }));
   assert.match(plain(popover), /agy\.gemini\.title/);

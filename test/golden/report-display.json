@@ -93,17 +93,16 @@
     "type": "settingsList",
     "args": [
      {
-      "key": "gu-display-quotas",
-      "title": "section.limits"
+      "key": "gu-display"
      },
      [
       {
        "type": "settingsRow",
        "args": [
         {
-         "description": "display.shows.description",
+         "description": "display.display.about",
          "id": "display",
-         "title": "display.shows"
+         "title": "display.display"
         },
         {
          "type": "select",
@@ -113,12 +112,12 @@
            "onChange": "[fn]",
            "options": [
             {
-             "label": "display.used",
-             "value": "used"
-            },
-            {
              "label": "display.remaining",
              "value": "remaining"
+            },
+            {
+             "label": "display.used",
+             "value": "used"
             }
            ],
            "value": "remaining"
@@ -131,41 +130,9 @@
        "type": "settingsRow",
        "args": [
         {
-         "description": "display.details.description",
-         "id": "details",
-         "title": "display.details"
-        },
-        {
-         "type": "button",
-         "args": [
-          {
-           "key": "gu-open-builtin",
-           "onPress": "[fn]",
-           "size": "small",
-           "text": "chip.details"
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    ]
-   },
-   {
-    "type": "settingsList",
-    "args": [
-     {
-      "key": "gu-display-chip",
-      "title": "display.chip"
-     },
-     [
-      {
-       "type": "settingsRow",
-       "args": [
-        {
-         "description": "display.showStatsChip.description",
-         "id": "show-stats-chip",
-         "title": "display.showStatsChip"
+         "description": "display.speed.about",
+         "id": "speed",
+         "title": "display.speed"
         },
         {
          "type": "switch",
@@ -173,7 +140,7 @@
           {
            "checked": true,
            "key": "gu-show-stats-chip",
-           "label": "display.showStatsChip",
+           "label": "display.speed",
            "onChange": "[fn]"
           }
          ]
@@ -184,9 +151,9 @@
        "type": "settingsRow",
        "args": [
         {
-         "description": "display.showQuotaChip.description",
-         "id": "show-quota-chip",
-         "title": "display.showQuotaChip"
+         "description": "display.badge.about",
+         "id": "badge",
+         "title": "display.badge"
         },
         {
          "type": "switch",
@@ -194,7 +161,7 @@
           {
            "checked": true,
            "key": "gu-show-quota-chip",
-           "label": "display.showQuotaChip",
+           "label": "display.badge",
            "onChange": "[fn]"
           }
          ]
@@ -205,82 +172,9 @@
        "type": "settingsRow",
        "args": [
         {
-         "description": "display.number.description",
-         "id": "number",
-         "title": "display.number"
-        },
-        {
-         "type": "select",
-         "args": [
-          {
-           "key": "gu-chip-number",
-           "onChange": "[fn]",
-           "options": [
-            {
-             "label": "display.number.monthly",
-             "value": "monthly"
-            },
-            {
-             "label": "display.number.short",
-             "value": "short"
-            }
-           ],
-           "value": "monthly"
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    ]
-   },
-   {
-    "type": "settingsList",
-    "args": [
-     {
-      "key": "gu-display-titlebar",
-      "title": "display.titlebar"
-     },
-     [
-      {
-       "type": "settingsRow",
-       "args": [
-        {
-         "description": "display.titlebarMeters.description",
-         "id": "show-quota-titlebar",
-         "title": "display.titlebarMeters"
-        },
-        {
-         "type": "switch",
-         "args": [
-          {
-           "checked": false,
-           "key": "gu-show-quota-titlebar",
-           "label": "display.titlebarMeters",
-           "onChange": "[fn]"
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    ]
-   },
-   {
-    "type": "settingsList",
-    "args": [
-     {
-      "key": "gu-display-bottom",
-      "title": "display.sidebar"
-     },
-     [
-      {
-       "type": "settingsRow",
-       "args": [
-        {
-         "description": "display.showQuota.description",
+         "description": "display.quota.about",
          "id": "quota",
-         "title": "sidebar.showQuota"
+         "title": "display.quota"
         },
         {
          "type": "switch",
@@ -288,7 +182,7 @@
           {
            "checked": true,
            "key": "gu-show-quota",
-           "label": "sidebar.showQuota",
+           "label": "display.quota",
            "onChange": "[fn]"
           }
          ]

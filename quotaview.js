@@ -1,4 +1,4 @@
-// The quota in the session header, in the title bar, and in the popover both of them open.
+// The quota in the session header, and the popover it opens.
 
 const Antigravity = require("./antigravity");
 const { isTable, switchedOn } = require("./lib");
@@ -8,7 +8,6 @@ const Windows = require("./windows");
 
 const CHIP_TEXT = Object.freeze({ size: 12, color: "text-muted", tabular: true, noWrap: true });
 const CHIP_SHAPE = Object.freeze({ h: 28, radius: 6, align: "center" });
-const PILL_PADDING = 8;
 
 // Whose `.limited`, `.label` and `.labelLeft` messages the header chip uses.
 const CHIP_KEYS = { go: "chip", claude: "claude.chip", gpt: "gpt.chip", agy: "agy.chip" };
@@ -16,12 +15,10 @@ const CHIP_KEYS = { go: "chip", claude: "claude.chip", gpt: "gpt.chip", agy: "ag
 module.exports = function createQuotaView(deps) {
   const {
     ui, f, display, sessions, composer, popover,
-    headerHold, routedDir, openQuotas, popoverCard, popoverWidth, glyphs,
+    headerHold, routedDir, openQuotas, popoverCard, popoverWidth,
   } = deps;
   const plans = createQuotaPlans(deps);
   const rows = createQuotaRows(ui, f);
-
-  const chipKey = ({ sessionId }) => "gu-quota-" + (sessionId ?? "");
 
   // The composer's model, so that picking another shows at once. A session the composer is not on has the model it
   // last ran with.
@@ -44,36 +41,23 @@ module.exports = function createQuotaView(deps) {
     return note ? [`${f.t(kind + ".name")}: ${note}`] : [];
   }
 
-  // The header chip's text. A limit reached in either window counts, whichever one is chosen to be shown.
-  function figure(kind, windows, prefs, compact) {
-    const mode = Windows.modeOf(prefs);
-    const [short, month] = Windows.headerPair(windows);
-    const pair = month ? [short, month] : [short];
-    const chosen = prefs.number === "short" ? short : month ?? short;
-    const limited = pair.some((window) => window.limited);
-    const color = Windows.levelColor(Math.max(...pair.map((window) => window.level)), "text-muted");
-    const percent = percentOf(chosen, mode);
-    const usedUp = mode === "used" ? 100 : 0;
+  // The header chip's text: the limit closest to running out.
+  function figure(kind, windows, mode, compact) {
+    const window = Windows.tightest(windows);
+    const percent = percentOf(window, mode);
     const sentence = () =>
-      limited ? f.t(CHIP_KEYS[kind] + ".limited") : f.t(CHIP_KEYS[kind] + (mode === "used" ? ".label" : ".labelLeft"), { percent });
-    return ui.text(compact ? `${limited ? usedUp : percent}%` : sentence(), CHIP_TEXT, { color });
+      window.limited ? f.t(CHIP_KEYS[kind] + ".limited") : f.t(CHIP_KEYS[kind] + (mode === "used" ? ".label" : ".labelLeft"), { percent });
+    return ui.text(compact ? percent + "%" : sentence(), CHIP_TEXT, { color: Windows.levelColor(window.level, "text-muted") });
   }
 
-  function opener(props, { px, label, help }, children) {
-    const key = chipKey(props);
-    const { directory, sessionId } = props;
+  function chip({ directory, sessionId }, { label, help }, text) {
+    const key = "gu-quota-" + (sessionId ?? "");
     const onPress = () => {
       popover.Toggle({ id: "quota", anchorKey: key, triggerKey: key, side: "bottom", align: "end", data: { directory, sessionId } });
     };
-    return ui.row({ align: "center" }, [
-      ui.row(
-        { key, gap: 6, px, ...CHIP_SHAPE, hover: "surface-hover", press: "surface-press", role: "button", focusable: true, label, help, onPress },
-        children,
-      ),
-    ]);
+    const press = { hover: "surface-hover", press: "surface-press", role: "button", focusable: true, label, help, onPress };
+    return ui.row({ align: "center" }, [ui.row({ key, gap: 6, px: 6, ...CHIP_SHAPE, ...press }, [text])]);
   }
-
-  const titleOf = (kind) => f.t(kind === "go" ? "chip.title" : kind + ".title");
 
   // Only for the plan whose model is in use, and nothing for a provider without limits here.
   function renderQuotaChip(view, props) {
@@ -95,46 +79,9 @@ module.exports = function createQuotaView(deps) {
     const windows = kind ? windowsOf(kind) : [];
     if (windows.length === 0) return undefined;
 
-    const help = [...describe(kind, found, Windows.modeOf(prefs)), ...noteLines(kind, found)].join("\n");
-    return opener(props, { px: 6, label: titleOf(kind), help }, [figure(kind, windows, prefs, compact)]);
-  }
-
-  function emptyPill(props, error) {
-    const label = f.t("chip.title");
-    const help = error === undefined ? label : f.t("error.title");
-    return ui.row({ align: "center" }, [
-      ui.row({ key: chipKey(props), px: PILL_PADDING, ...CHIP_SHAPE, role: "button", label, help }, [glyphs.emptyGlyph()]),
-    ]);
-  }
-
-  // A glyph for every plan with limits, also outside a session. It has a switch of its own.
-  function renderTitlebarPill(view, props) {
-    display.Version();
-    const prefs = display.Get();
-    if (prefs.titlebarMeters !== true) return undefined;
-
-    const found = plans.survey(props.directory ?? routedDir());
-    const kinds = KINDS.filter((kind) => found.sections.some((section) => section.kind === kind && section.windows.length > 0));
-    if (kinds.length === 0) return emptyPill(props, found.error);
-
     const mode = Windows.modeOf(prefs);
-    const windowsOf = (kind) =>
-      kind === "agy" ? Antigravity.tightestGroup(found.agyGroups) : found.sections.find((section) => section.kind === kind).windows;
-    const [first, ...others] = kinds;
-    const help = [
-      ...describe(first, found, mode),
-      ...noteLines(first, found),
-      ...others.flatMap((kind) => describe(kind, found, mode)),
-    ].join("\n");
-    const drawn = kinds.map((kind) => glyphs.quotaGlyph(kind, windowsOf(kind), mode));
-    return opener(props, { px: PILL_PADDING, label: titleOf(first), help }, drawn);
-  }
-
-  // Reads what the pill reads and shows nothing: this is what makes the host redraw its title bar (see init.js).
-  function titlebarInputs() {
-    display.Version();
-    if (display.Get().titlebarMeters === true) plans.survey(routedDir());
-    return undefined;
+    const help = [...describe(kind, found, mode), ...noteLines(kind, found)].join("\n");
+    return chip(props, { label: f.t(kind === "go" ? "chip.title" : kind + ".title"), help }, figure(kind, windows, mode, compact));
   }
 
   // The plan the popover is about: the one behind the model in use, or else the first that has something to say.
@@ -203,7 +150,7 @@ module.exports = function createQuotaView(deps) {
   const { claudeFor, gptFor, agyFor, providerNote, reportProviders } = plans;
   const { resetText, shownText, lineRow } = rows;
   return {
-    renderQuotaChip, renderTitlebarPill, titlebarInputs, renderQuotaPopover,
+    renderQuotaChip, renderQuotaPopover,
     claudeFor, gptFor, agyFor, providerNote, reportProviders, resetText, shownText, lineRow, modelInUse, quotaContent,
   };
 };

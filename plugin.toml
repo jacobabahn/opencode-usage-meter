@@ -1,14 +1,14 @@
 id = "opencode-usage-meter"
 name = "Usage Meter"
 version = "0.6.0"
-# 1.22: sidebar.footer, titlebar.end, the contextual menus, ui.progressBar/ui.chart and the plugin data file API.
+# 1.22: sidebar.footer, the contextual menus, ui.progressBar/ui.chart and the plugin data file API.
 contract = "1.22"
 # Rune 1.1.1 default-denies privileged host capabilities. Http (Console usage export) needs
 # network; Process (PowerShell DPAPI for the stored Console key) needs process. The Claude and GPT limits use
 # process too: they ask the installed Claude Code and Codex CLI, which hold their own sign-ins. Server reads,
 # stores and UI services need none.
 capabilities = ["network", "process"]
-description = "Session speed card and quota chips (OpenCode Go, Claude, GPT, Antigravity) in the session header, a sidebar quota block and titlebar pill, and a usage report with charts, CSV export, the Console export and display options."
+description = "Session speed card and quota chips (OpenCode Go, Claude, GPT, Antigravity) in the session header, a sidebar quota block, and a usage report with charts, CSV export, the Console export and display options."
 
 [[stores]]
 name = "displayPreferences"

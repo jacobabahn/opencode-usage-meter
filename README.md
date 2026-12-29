@@ -1,11 +1,7 @@
 # Usage Meter for OpenCode (Rune)
 
 Usage Meter shows session speed, token and cost charts, CSV exports, and plan limits.
-The session header shows speed and the selected model’s quota as a percentage.
-Optional title-bar meters are off by default. Enable them in Settings → Usage
-for a Go ring, Claude vertical bars and ChatGPT horizontal bars. Hover for
-percentages and reset times. On a Mac with the sidebar layout, turning them on
-adds a bar at the top of the window; turning them off removes it.
+The session header shows speed and, for the selected model's plan, the limit closest to running out.
 Choose **Show the usage report** in the command palette, press Mod+Alt+U or open **Settings → Usage** for the report.
 It ends with a graph of the last year's activity.
 

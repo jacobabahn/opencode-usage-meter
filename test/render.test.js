@@ -23,7 +23,7 @@ async function surface(t, name, options, pick, extra) {
   return { host, spec, tree };
 }
 
-const usedStore = { displayPreferences: { chip: "used", number: "short", titlebarMeters: true } };
+const usedStore = { displayPreferences: { chip: "used" } };
 for (const [name, options, pick, extra] of [
   ["sidebar", {}, (h) => h.slots.sidebar],
   ["sidebar-used", { stores: usedStore }, (h) => h.slots.sidebar],
@@ -31,7 +31,6 @@ for (const [name, options, pick, extra] of [
   ["quota-chip-gpt", {}, (h) => h.slots.quota],
   ["quota-chip-claude", { provider: "claude-agent" }, (h) => h.slots.quota],
   ["quota-chip-go-compact", { provider: "opencode-go" }, (h) => h.slots.quota, { compact: true }],
-  ["titlebar", { stores: usedStore }, (h) => h.slots["quota-titlebar"]],
   ["stats-popover", {}, (h) => h.popovers.stats, { data: { sessionId: "s1" } }],
   ["sidebar-card", {}, (h) => h.popovers["sidebar-quota"], { data: { directory: "/w" } }],
   ["quota-popover", {}, (h) => h.popovers.quota, { data: { directory: "/w" } }],
@@ -214,34 +213,24 @@ const onlyMonthly = (url) => (url.includes("/usage/limits") ? monthly : undefine
 test("a plan with only a monthly window shows in the session header", async (t) => {
   const host = createHost({ provider: "opencode-go", request: onlyMonthly });
   t.after(() => host.dispose());
-  for (const number of ["monthly", "short"]) {
-    host.stores.displayPreferences.Set({ chip: "remaining", number });
-    const tree = await host.settle(() => host.render(host.slots.quota, props));
-    assert.match(plain(tree), /chip\.labelLeft\{\\"percent\\":70\}/);
-  }
+  const tree = await host.settle(() => host.render(host.slots.quota, props));
+  assert.match(plain(tree), /chip\.labelLeft\{\\"percent\\":70\}/);
   assert.deepEqual(host.errors, []);
 });
 
-test("a monthly-only plan takes its place in the title bar beside the others, also without images", async (t) => {
-  for (const [provider, codex] of [["go", undefined], ["gpt", { primary: { usedPercent: 40, windowDurationMins: 43_200 } }]]) {
-    for (const images of [true, false]) {
-      const host = createHost({ stores: usedStore, request: provider === "go" ? onlyMonthly : undefined });
-      t.after(() => host.dispose());
-      if (codex) {
-        const run = host.services.Process.RunAsync;
-        host.services.Process.RunAsync = async (spec) => (spec.args.join(" ").includes("app-server")
-          ? { ok: true, stdout: '{"id":2,"result":{"account":{"type":"chatgpt"}}}\n' + JSON.stringify({ id: 3, result: { rateLimits: codex } }) }
-          : run(spec));
-      }
-      if (!images) host.services.Images.FromSvg = () => undefined;
-      const tree = await host.settle(() => host.render(host.slots["quota-titlebar"], props));
-      const pill = byKey(tree, "gu-quota-s1");
-      assert.equal(pill.args[1].length, 3, "Go, Claude and GPT each have a meter");
-      assert.ok(pill.args[1].every((node) => node.type === (images ? "image" : "progressCircle")));
-      assert.match(pill.args[0].help, /window\.monthly/);
-      assert.deepEqual(host.errors, []);
-    }
-  }
+test("the header shows the limit closest to running out, also when an older setting asks for the month", async (t) => {
+  const at = (percent) => ({ percent, resetsAt: NOW + 3_600_000 });
+  const host = createHost({
+    provider: "opencode-go",
+    stores: { displayPreferences: { number: "monthly", titlebarMeters: true } },
+    request: (url) => (url.includes("/usage/limits") ? { ok: true, status: 200, json: { data: { go: { rolling: at(92), monthly: at(30) } } } } : undefined),
+  });
+  t.after(() => host.dispose());
+  const tree = await host.settle(() => host.render(host.slots.quota, props));
+  assert.match(plain(tree), /chip\.labelLeft\{\\"percent\\":8\}/);
+  assert.match(plain(tree), /status-danger/);
+  assert.equal(Object.values(host.slots).some((slot) => slot.at === "titlebar.end"), false);
+  assert.deepEqual(host.errors, []);
 });
 
 test("a passing read failure adds nothing to the sidebar's tooltip while the figures are recent", async (t) => {

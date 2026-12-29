@@ -44,7 +44,6 @@ test("the tightest window is the one that stops the user first", () => {
   const list = Windows.readAll({ monthly: meter(80, now + 20 * DAY), rolling: meter(30, now + HOUR), weekly: meter(5, now + DAY, true), odd: meter(99, now) }, now);
   assert.deepEqual(list.map((view) => view.key), ["rolling", "weekly", "monthly"]);
   assert.equal(Windows.tightest(list).key, "weekly");
-  assert.deepEqual(Windows.headerPair(list).map((view) => view.key), ["weekly", "monthly"]);
   assert.equal(Windows.tightest([]), undefined);
   assert.deepEqual(Windows.readAll(null, now), []);
 });

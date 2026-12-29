@@ -56,10 +56,8 @@ async function openConsole(t, response) {
 test("each display switch and select stores its exact value and keeps the other fields", async (t) => {
   const initialDisplay = {
     chip: "remaining",
-    number: "monthly",
     showStatsChip: true,
     showQuotaChip: true,
-    titlebarMeters: false,
     extra: "kept",
   };
   const initialBottom = { showQuota: true, keep: "yes" };
@@ -89,25 +87,9 @@ test("each display switch and select stores its exact value and keeps the other 
   expected = { ...expected, chip: "used" };
   assert.deepEqual(host.stores.displayPreferences.Get(), expected);
 
-  await change("gu-chip-number", { value: "short" });
-  expected = { ...expected, number: "short" };
-  assert.deepEqual(host.stores.displayPreferences.Get(), expected);
-
-  await change("gu-show-quota-titlebar", { checked: true });
-  expected = { ...expected, titlebarMeters: true };
-  assert.deepEqual(host.stores.displayPreferences.Get(), expected);
-
   await change("gu-show-quota", { checked: false });
   assert.deepEqual(host.stores.sidebarQuota.Get(), { showQuota: false, keep: "yes" });
   assert.deepEqual(host.stores.displayPreferences.Get(), expected);
-
-  const commands = [];
-  host.services.Commands.Run = (id) => {
-    commands.push(id);
-    return true;
-  };
-  byKey(host.render(spec, props), "gu-open-builtin").args[0].onPress();
-  assert.deepEqual(commands, ["usage.view"]);
 });
 
 test("refresh re-reads limits and stats and drops the bucket cache", async (t) => {

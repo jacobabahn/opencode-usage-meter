@@ -7,7 +7,6 @@ const Claude = require("./claude");
 const Console = require("./console");
 const Entries = require("./entries");
 const { createFormat } = require("./format");
-const createGlyphs = require("./glyphs");
 const { createGoLimits } = require("./golimits");
 const GPT = require("./gpt");
 const { createHeaderHold } = require("./headerhold");
@@ -18,7 +17,6 @@ const createQuotaView = require("./quotaview");
 const Report = require("./report");
 const { newStore } = require("./sessionstats");
 const createStatsView = require("./statsview");
-const titlebarMeters = require("./titlebar");
 const trackWindow = require("./windowsize");
 const createYearData = require("./yeardata");
 const createYearGraph = require("./yeargraph");
@@ -28,10 +26,8 @@ const REDRAW = 30; // seconds between redraws of the countdowns
 // Settings and their first values. Code that reads a switch must cope with a store saved before the switch existed.
 const DISPLAY = {
   chip: "remaining",
-  number: "monthly",
   showStatsChip: true,
   showQuotaChip: true,
-  titlebarMeters: false,
 };
 // Not `sidebarPreferences`: that name held the switch of an older strip, and its "off" is not meant for this block.
 const SIDEBAR = { name: "sidebarQuota", initial: { showQuota: true } };
@@ -109,11 +105,9 @@ module.exports = plugin.defineWindow((ctx) => {
     ui, f, layout, sessions, system, display, bottomPrefs, clock, headerHold, statsStore, limits, claude, gpt, agy,
     composer: ctx.GetService("Composer"),
     popover: ctx.GetService("Popover"),
-    commands: ctx.GetService("Commands"),
     server: ctx.GetService("Server"),
     i18n: ctx.GetService("I18n"),
     popoverCard: cardMaker(fork),
-    glyphs: createGlyphs({ ui, theme: ctx.GetService("Theme"), images: ctx.GetService("Images") }),
     isDisposed, routedDir, openReport, openQuotas,
   };
 
@@ -138,7 +132,6 @@ module.exports = plugin.defineWindow((ctx) => {
 
   ctx.AddSlot({ id: "stats", at: "session.header", order: -20, render: statsView.renderStatsChip });
   ctx.AddSlot({ id: "quota", at: "session.header", order: -10, render: quotaView.renderQuotaChip });
-  titlebarMeters(ctx, display, { render: quotaView.renderTitlebarPill, inputs: quotaView.titlebarInputs, isDisposed });
 
   const framed = fork ? { surface: true } : {};
   ctx.AddPopover({ id: "stats", title: f.t("stats.title"), width: 320, render: statsView.renderStatsPopover, ...framed });

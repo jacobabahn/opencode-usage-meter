@@ -42,7 +42,6 @@ function usageURL(entry) {
 function createReport(ctx, deps) {
   const { fmt: f, limits, display, bottom: bottomPrefs } = deps;
   const app = ctx.GetService("App");
-  const commands = ctx.GetService("Commands");
   const i18n = ctx.GetService("I18n");
   const system = ctx.GetService("System");
   const goName = f.t("report.breadcrumb.provider");
@@ -212,7 +211,7 @@ function createReport(ctx, deps) {
   }
 
   function pageContent(scene) {
-    if (page.view === "display") return settingsNodes({ f, display, bottomPrefs, showBottom: deps.showBottom, commands });
+    if (page.view === "display") return settingsNodes({ f, display, bottomPrefs, showBottom: deps.showBottom });
     if (page.view === "limits") return limitsPage(scene);
     return usageView(scene);
   }

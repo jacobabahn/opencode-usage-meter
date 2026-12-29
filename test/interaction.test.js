@@ -189,7 +189,7 @@ test("two settings changed before the page is drawn again are both kept", async 
   change("gu-show-stats-chip", { checked: false });
   change("gu-quota-shows", { value: "used" });
   change("gu-show-quota", { checked: false });
-  const { showStatsChip, chip, number } = host.stores.displayPreferences.Get();
-  assert.deepEqual({ showStatsChip, chip, number }, { showStatsChip: false, chip: "used", number: "monthly" });
+  const { showStatsChip, chip } = host.stores.displayPreferences.Get();
+  assert.deepEqual({ showStatsChip, chip }, { showStatsChip: false, chip: "used" });
   assert.equal(host.stores.sidebarQuota.Get().showQuota, false);
 });

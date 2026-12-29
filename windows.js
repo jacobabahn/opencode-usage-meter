@@ -84,14 +84,6 @@ function byUrgency(a, b) {
 
 const tightest = (list) => [...list].sort(byUrgency)[0];
 
-// The session header has room for two: the tighter of the short windows, then the month. A plan with only a month
-// leads with it.
-function headerPair(list) {
-  const month = list.find((window) => window.key === "monthly");
-  const lead = tightest(list.filter((window) => window !== month));
-  return lead ? [lead, month] : [month, undefined];
-}
-
 // The user's choice of "used" or "remaining", for every number and bar. It is stored as `chip`, from when the header
 // chip and the sidebar each had their own.
 const modeOf = (prefs) => (prefs.chip === "used" ? "used" : "remaining");
@@ -106,4 +98,4 @@ function shown(window, mode) {
 const levelColor = (level, calm = "icon-base") => [calm, "status-warning", "status-danger"][level];
 const levelTone = (level) => ["neutral", "warning", "danger"][level];
 
-module.exports = { read, readAll, tightest, headerPair, modeOf, shown, levelColor, levelTone };
+module.exports = { read, readAll, tightest, modeOf, shown, levelColor, levelTone };
