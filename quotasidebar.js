@@ -6,11 +6,11 @@ const { vendorSections, goSection } = require("./quotaplans");
 const sidebarCard = require("./sidebar");
 const Windows = require("./windows");
 
-// The lines, always in this order: a plan keeps its place however little it has left.
+// The columns, always in this order: a plan keeps its place however little it has left.
 const PLANS = [
   ["claude", "claude.name"],
   ["gpt", "gpt.name"],
-  ["agy", "agy.name"],
+  ["agy", "sidebar.agyShort"],
   ["go", "sidebar.goShort"],
 ];
 
@@ -25,15 +25,13 @@ module.exports = function createQuotaSidebar(deps) {
     return loading ? f.t("sidebar.loading") : undefined;
   }
 
-  // A plan's line shows the limit closest to running out, of Antigravity's two quotas too.
-  function planLines(sections, notes, now) {
+  // A plan's column shows the limit closest to running out, of Antigravity's two quotas too.
+  function planColumns(sections, notes, now) {
     return PLANS.flatMap(([id, key]) => {
       const name = f.t(key);
       const window = Windows.tightest(sections.filter(({ kind }) => kind === id).flatMap(({ windows }) => windows));
       if (window === undefined) return notes[id] === undefined ? [] : [{ id, name, note: notes[id] }];
-      const wait = window.resetsAt - now;
-      const back = wait >= 60_000 ? f.t("sidebar.back", { duration: duration(wait) }) : f.t("resets.soon");
-      return [{ id, name, window, label: f.t("window." + window.key + ".short"), back }];
+      return [{ id, name, window, wait: duration(window.resetsAt - now) }];
     });
   }
 
@@ -70,7 +68,7 @@ module.exports = function createQuotaSidebar(deps) {
     for (const [kind, [reading]] of Object.entries(vendors)) notes[kind] = reading && missing(reading.error, true);
 
     return sidebarCard(ui, {
-      plans: planLines(plans, notes, now),
+      plans: planColumns(plans, notes, now),
       message: f.t(loading ? "loading" : "sidebar.unavailable"),
       mode,
       label: f.t("plugin.title") + " · " + heading,

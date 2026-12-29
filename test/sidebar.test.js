@@ -9,33 +9,29 @@ const HOUR = 3_600_000;
 const props = { directory: "/w" };
 const meter = (used, level = 0) => ({ key: "rolling", used, left: 100 - used, level, limited: used === 100 });
 
-test("a line has the plan's name, a bar, the limit's name and the percentage in either mode", () => {
-  const plans = [{ id: "go", name: "Go", window: meter(60), label: "5-hour", back: "later" }];
+test("a column has the plan's name, the percentage in either mode and a bar", () => {
+  const plans = [{ id: "go", name: "Go", window: meter(60), wait: "2h" }];
   for (const [mode, share] of [["remaining", 40], ["used", 60]]) {
-    const [name, bar, label, figure] = card(ui, { plans, mode }).children[0].children;
-    assert.deepEqual([name.text, label.text, figure.text], ["Go", "5-hour", share + "%"]);
-    assert.equal(bar.children[0].props.value, share);
+    const [name, figure, bar] = card(ui, { plans, mode }).children[0].children;
+    assert.deepEqual([name.text, figure.text, bar.props.value], ["Go", share + "%", share]);
   }
 });
 
-test("a used-up plan says when it is back and keeps some colour in its bar", () => {
-  const plans = [{ id: "go", name: "Go", window: meter(100, 2), label: "5-hour", back: "later" }];
-  const cells = card(ui, { plans, mode: "remaining" }).children[0].children;
-  assert.equal(cells.length, 3);
-  assert.equal(cells[2].text, "later");
-  assert.equal(cells[1].children[0].props.value, 3);
-  assert.equal(cells[1].children[0].props.tone, "danger");
+test("a used-up plan shows the wait and keeps some colour in its bar", () => {
+  const plans = [{ id: "go", name: "Go", window: meter(100, 2), wait: "2h" }];
+  const [, figure, bar] = card(ui, { plans, mode: "remaining" }).children[0].children;
+  assert.deepEqual([figure.text, bar.props.value, bar.props.tone], ["2h", 3, "danger"]);
 });
 
-test("each plan's line is its tightest limit, in a fixed order", async (t) => {
+test("each plan's column is its tightest limit, in a fixed order", async (t) => {
   const host = createHost();
   t.after(() => host.dispose());
   const tree = await host.settle(() => host.render(host.slots.sidebar, props));
-  const lines = byKey(tree, "gu-sidebar-quota").args[1].map((row) => [row.args[0].key, row.args[1][2].args[0], row.args[1][3].args[0]]);
+  const lines = byKey(tree, "gu-sidebar-quota").args[1].map((column) => [column.args[0].key, column.args[1][1].args[0]]);
   assert.deepEqual(lines, [
-    ["meter-claude", "window.weekly.short", "20%"],
-    ["meter-gpt", "window.rolling.short", "5%"],
-    ["meter-go", "window.weekly.short", "45%"],
+    ["meter-claude", "20%"],
+    ["meter-gpt", "5%"],
+    ["meter-go", "45%"],
   ]);
   assert.deepEqual(host.errors, []);
 });
@@ -45,10 +41,10 @@ test("a used-up window counts down to its reset", async (t) => {
   const host = createHost({ request: (url) => (url.includes("/usage/limits") ? { ok: true, status: 200, json: { data: { go } } } : undefined) });
   t.after(() => host.dispose());
   const tree = await host.settle(() => host.render(host.slots.sidebar, props));
-  assert.match(plain(byKey(tree, "meter-go")), /sidebar\.back\{\\"duration\\":\\"2h\\"\}/);
+  assert.match(plain(byKey(tree, "meter-go")), /"2h"/);
 });
 
-test("a plan that needs a sign-in says so on its own line, and one that is not installed only in the tooltip", async (t) => {
+test("a plan that needs a sign-in says so in its own column, and one that is not installed only in the tooltip", async (t) => {
   const signedOut = '{"id":2,"result":{"account":null}}\n';
   const host = createHost({
     request: (url) => (url.includes("/usage/limits") ? { ok: false, status: 0, error: "signin" } : undefined),

@@ -48,7 +48,7 @@ function agyHost(options = {}) {
   });
 }
 
-test("the sidebar has one line for both Antigravity groups, with the tighter one's limit", async (t) => {
+test("the sidebar has one meter for both Antigravity groups, with the tighter one's limit", async (t) => {
   const host = agyHost();
   t.after(() => host.dispose());
   const tree = await host.settle(() => host.render(host.slots.sidebar, props));
