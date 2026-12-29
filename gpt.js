@@ -7,7 +7,7 @@ const { isTable } = require("./lib");
 const { createPlanStore, connection } = require("./plans");
 const { findOnWindows, askVendor, jsonLines, meter, isMissing, hasAny } = require("./vendorcli");
 
-const VERSION = "0.5.5"; // the same as in plugin.toml
+const VERSION = "0.6.0"; // the same as in plugin.toml
 const PROVIDERS = ["openai", "openai-codex"];
 const ACCOUNT = 2;
 const LIMITS = 3;
