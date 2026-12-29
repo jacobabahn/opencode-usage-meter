@@ -21,7 +21,7 @@ function meter(ui, { window, wait }, mode) {
  * `plans`: `{ id, name, window, wait }`, or `{ id, name, note }` for one without figures. `message` stands in for them
  * while there are none. `current` is the id of the plan behind the model in use, whose name stands out.
  */
-module.exports = function sidebarCard(ui, { plans, current, message, mode, label, help, open }) {
+module.exports = function sidebarCard(ui, { key, plans, current, message, mode, label, help, open }) {
   const column = (plan) =>
     ui.col({ key: (plan.window ? "meter-" : "meter-note-") + plan.id, w: 0, grow: 1, shrink: true, minW: 0, gap: 2 }, [
       ui.text(plan.name, plan.id === current ? CURRENT : SMALL),
@@ -29,5 +29,5 @@ module.exports = function sidebarCard(ui, { plans, current, message, mode, label
     ]);
   const frame = { w: "full", gap: 10, px: 8, py: 6, fill: "bg-base", border: "border-weak", radius: 8 };
   const press = { role: "button", focusable: true, hover: "surface-hover", press: "surface-press", label, help, onPress: open };
-  return ui.row({ key: "gu-sidebar-quota", ...frame, ...press }, plans.length > 0 ? plans.map(column) : [ui.text(message, SMALL)]);
+  return ui.row({ key, ...frame, ...press }, plans.length > 0 ? plans.map(column) : [ui.text(message, SMALL)]);
 };

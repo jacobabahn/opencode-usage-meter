@@ -33,6 +33,7 @@ for (const [name, options, pick, extra] of [
   ["quota-chip-go-compact", { provider: "opencode-go" }, (h) => h.slots.quota, { compact: true }],
   ["titlebar", { stores: usedStore }, (h) => h.slots["quota-titlebar"]],
   ["stats-popover", {}, (h) => h.popovers.stats, { data: { sessionId: "s1" } }],
+  ["sidebar-card", {}, (h) => h.popovers["sidebar-quota"], { data: { directory: "/w" } }],
   ["quota-popover", {}, (h) => h.popovers.quota, { data: { directory: "/w" } }],
 ]) {
   test("draws " + name, (t) => surface(t, name, options, pick, extra));

@@ -61,17 +61,29 @@ test("the quota popover details the plan of the model in use and gives the other
   }
 });
 
-test("the sidebar opens the quotas with a session and without one", async (t) => {
-  for (const options of [{}, { routed: false }]) {
-    const host = createHost(options);
-    t.after(() => host.dispose());
-    const report = () => host.render(host.pages.report);
-    await host.settle(report);
-    press(await host.settle(() => host.render(host.slots.sidebar, props)), "gu-sidebar-quota");
-    assert.deepEqual(callsOf(host, "Layout.OpenSettings"), [["report"]]);
-    assert.equal(byKey(report(), "gu-view:limits").args[0].variant, "neutral");
-    assert.deepEqual(host.errors, []);
-  }
+test("the sidebar opens a card above it, and the card's button the quotas", async (t) => {
+  const host = createHost();
+  t.after(() => host.dispose());
+  press(await host.settle(() => host.render(host.slots.sidebar, props)), "gu-sidebar-quota");
+  const key = "gu-sidebar-quota";
+  assert.deepEqual(callsOf(host, "Popover.Toggle"), [
+    [{ id: "sidebar-quota", anchorKey: key, triggerKey: key, side: "top", align: "start", data: { directory: "/w" } }],
+  ]);
+  assert.deepEqual(callsOf(host, "Layout.OpenSettings"), []);
+
+  press(await host.settle(() => host.render(host.popovers["sidebar-quota"], { data: { directory: "/w" } })), "gu-quota-all");
+  assert.deepEqual(callsOf(host, "Popover.Close"), [[]]);
+  assert.deepEqual(callsOf(host, "Layout.OpenSettings"), [["report"]]);
+  assert.deepEqual(host.errors, []);
+});
+
+test("without any plan to show the sidebar goes straight to the quotas", async (t) => {
+  const none = { ok: true, status: 200, json: { data: null } };
+  const host = createHost({ request: () => none });
+  t.after(() => host.dispose());
+  press(await host.settle(() => host.render(host.slots.sidebar, props)), "gu-sidebar-quota");
+  assert.deepEqual(callsOf(host, "Popover.Toggle"), []);
+  assert.deepEqual(callsOf(host, "Layout.OpenSettings"), [["report"]]);
 });
 
 test("the report command leaves the quotas for the usage, and keeps the usage view that was open", async (t) => {

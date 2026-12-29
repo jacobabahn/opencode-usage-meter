@@ -48,6 +48,16 @@ function createQuotaRows(ui, f) {
     return ui.col({ key: window.key, w: "full", gap: 6 }, nodes);
   }
 
+  // A window in a single line: its short name, a bar, the percentage and the wait for its reset.
+  function lineRow(window, now, mode) {
+    return ui.row({ key: window.key, w: "full", gap: 8, align: "center", help: windowLine(window, now, mode) }, [
+      ui.text(f.t("window." + window.key + ".short"), { ...LABEL, noWrap: true, w: 48 }),
+      ui.col({ grow: 1, w: 0, shrink: true, minW: 0 }, [meter(window, Windows.shown(window, mode))]),
+      ui.text(percentOf(window, mode) + "%", { ...FIGURE, weight: "semibold", noWrap: true, w: 36, color: strong(window) }),
+      ui.text(duration(window.resetsAt - now), { ...FOOTNOTE, tabular: true, textAlign: "end", noWrap: true, w: 50 }),
+    ]);
+  }
+
   // A whole plan in one line: its name and what is left of the window that matters most.
   function planRow({ id, name, windows }, now, mode, note) {
     const worst = Windows.tightest(windows);
@@ -61,7 +71,7 @@ function createQuotaRows(ui, f) {
     ]);
   }
 
-  return { resetText, shownText, windowLine, windowRow, planRow };
+  return { resetText, shownText, windowLine, windowRow, lineRow, planRow };
 }
 
 module.exports = { LABEL, percentOf, createQuotaRows };

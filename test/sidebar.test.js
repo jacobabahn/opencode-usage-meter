@@ -56,6 +56,8 @@ test("a plan that needs a sign-in says so in its own column, and one that is not
   assert.match(byKey(tree, "gu-sidebar-quota").args[0].help, /go\.error\.signin/);
   assert.equal(find(tree, (node) => node.args[0]?.key === "meter-note-claude"), undefined);
   assert.match(byKey(tree, "gu-sidebar-quota").args[0].help, /claude\.error\.missing/);
+  const opened = plain(await host.settle(() => host.render(host.popovers["sidebar-quota"], { data: { directory: "/w" } })));
+  for (const reason of [/go\.error\.signin/, /claude\.error\.missing/, /gpt\.error\.signin/]) assert.match(opened, reason);
 });
 
 test("the name of the plan behind the model in use stands out, and none does for another provider", async (t) => {
