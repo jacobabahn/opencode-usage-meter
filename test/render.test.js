@@ -138,7 +138,7 @@ test("a folder without a plan stops showing the previous folder's limits once it
   host.advance(125_000);
   host.tick();
   const tree = await host.settle(draw);
-  assert.doesNotMatch(plain(tree), /meter-(gpt|claude|go)/);
+  assert.equal(tree, undefined);
   assert.match(plain(await host.settle(() => host.render(host.slots.sidebar, props))), /meter-gpt/, "the first folder keeps its own");
 });
 
@@ -198,13 +198,13 @@ test("a folder not asked yet stops showing limits the folder they came from no l
   const host = createHost({ request: (url) => (connected ? undefined
     : { ok: true, status: 200, json: { data: url.includes("/usage/limits") ? null : [] } }) });
   t.after(() => host.dispose());
-  const draw = (directory) => () => plain(host.render(host.slots.sidebar, { ...props, directory }));
+  const draw = (directory) => () => host.render(host.slots.sidebar, { ...props, directory });
   await host.settle(draw("/w"));
-  assert.match(draw("/other")(), /meter-go/);
+  assert.match(plain(draw("/other")()), /meter-go/);
   connected = false;
   host.advance(60_000);
   await host.commands.refresh.run();
-  assert.doesNotMatch(await host.settle(draw("/other")), /meter-(gpt|claude|go)/);
+  assert.equal(await host.settle(draw("/other")), undefined);
 });
 
 const monthly = { ok: true, status: 200, json: { data: { go: { monthly: { percent: 30, resetsAt: NOW + 20 * 86_400_000 } } } } };

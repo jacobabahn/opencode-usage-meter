@@ -44,6 +44,23 @@ test("a used-up window counts down to its reset", async (t) => {
   assert.match(plain(byKey(tree, "meter-go")), /"2h"/);
 });
 
+test("without any plan there is no block, and with one whose program is missing it stays", async (t) => {
+  const draw = async (integrations) => {
+    const request = (url) => {
+      if (url.includes("/usage/limits")) return { ok: true, status: 200, json: { data: null } };
+      if (url.includes("/api/provider")) return { ok: true, status: 200, json: { data: [] } };
+      return url.includes("/api/integration") && !integrations ? { ok: true, status: 200, json: { data: [] } } : undefined;
+    };
+    const host = createHost({ request, process: async () => ({ ok: true, stdout: "none" }) });
+    t.after(() => host.dispose());
+    const tree = await host.settle(() => host.render(host.slots.sidebar, props));
+    assert.deepEqual(host.errors, []);
+    return tree;
+  };
+  assert.equal(await draw(false), undefined);
+  assert.match(plain(await draw(true)), /sidebar\.unavailable/);
+});
+
 test("hovering names the limits that are low and the next reset, once", async (t) => {
   const none = async () => ({ ok: true, stdout: "none" });
   const hover = async (go) => {

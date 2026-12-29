@@ -115,6 +115,10 @@ module.exports = function createQuotaSidebar(deps) {
     for (const [kind, [reading]] of Object.entries(vendors)) notes[kind] = reading && missing(reading.error, true);
 
     const columns = planColumns(plans, notes, now);
+    // Without a plan there is nothing to say here. A connected one whose program is not installed still gets the block.
+    const connected = Object.values(vendors).some(([reading]) => reading !== undefined);
+    if (columns.length === 0 && !connected && !loading) return undefined;
+
     const openCard = () => {
       // As wide as the block and centred on it, so that it grows straight up out of it.
       const data = { directory, width: blockWidth };

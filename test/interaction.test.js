@@ -84,9 +84,10 @@ test("the sidebar opens a card above it, and the card's button the quotas", asyn
   assert.deepEqual(host.errors, []);
 });
 
-test("without any plan to show the sidebar goes straight to the quotas", async (t) => {
+test("without any limits to show the sidebar goes straight to the quotas", async (t) => {
   const none = { ok: true, status: 200, json: { data: null } };
-  const host = createHost({ request: () => none });
+  const request = (url) => (url.includes("/usage/limits") || url.includes("/api/provider") ? none : undefined);
+  const host = createHost({ request, process: async () => ({ ok: true, stdout: "none" }) });
   t.after(() => host.dispose());
   press(await host.settle(() => host.render(host.slots.sidebar, props)), "gu-sidebar-quota");
   assert.deepEqual(callsOf(host, "Popover.Toggle"), []);
