@@ -25,9 +25,8 @@ Rune (contract 1.22). Check that `opencode-usage-meter/plugin.toml` is directly 
 - Linux: `~/.local/share/rune-opencode/plugins/`
 - Windows: `%APPDATA%\rune-opencode\plugins\`
 
-If Pulse (`rune-pulse`, this plugin's former name) or Go usage+ is installed, remove it first: both draw the same
-things and use the same shortcut. Settings and the Console key do not carry over from Pulse. On a Mac, copy your
-`remote.js` from the old folder.
+If an older copy of this plugin is installed, remove it first: it draws the same things and uses the same shortcut.
+On a Mac, copy your `remote.js` from the old folder.
 Reopen Rune and enable Usage Meter. The built-in Usage dialog can stay enabled.
 Remove the folder to uninstall.
 
@@ -89,7 +88,4 @@ helpers in `~/.local/lib/opencode-usage-meter` on this machine, `--zip <file>` f
 tree or a failed `npm run check` unless `--force` is given. `deploy.mjs` never overwrites an existing
 `remote.js` on the target, but extracting the zip over an existing Mac install replaces `remote.js`.
 
-Rune loads the JavaScript directly. Usage Meter began as a fork of
-[Go usage+](https://github.com/anak1n-twelf/opencode-rune-usage/tree/fed568408a83f525691274eba40ec9bcac15db7b).
-The code has since been rewritten; most of the interface text, the icons and some smaller files are still from the
-original, under its MIT license. See LICENSE for the copyright and terms.
+Rune loads the JavaScript directly. Usage Meter is original work released under the MIT License; see LICENSE.

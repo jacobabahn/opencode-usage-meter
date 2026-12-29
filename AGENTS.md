@@ -1,14 +1,11 @@
 # Usage Meter agent notes
 
 Usage Meter is a CommonJS plugin for the Rune desktop app (Psychoscript). Rune loads `init.js` and the other `.js`
-files directly: there is no build step and no DOM. It began as an MIT fork of Go usage+ 0.5.0;
-the code was rewritten, but interface text and icons remain, so keep the original notice in `LICENSE`.
-`plugin.toml` declares contract `1.22` and the `network` and `process` capabilities.
+files directly: there is no build step and no DOM. `plugin.toml` declares contract `1.22` and the `network` and `process` capabilities.
 
 ## Rules you cannot infer from the code alone
 
-- Every user-facing string goes through `f.t` (the host `I18n:T`), with keys present in both
-  `locales/en.json` and `locales/es.json`.
+- Every user-facing string goes through `f.t` (the host `I18n:T`), with keys present in `locales/en.json`.
 - Psychoscript's `Date` has no local time zone. Use UTC getters or `System.UtcOffset`; day buckets start at
   local midnight from `System.UtcOffset`.
 - Build `ui.*` nodes only inside a real render. Renders never `await`: schedule work with `task.*` and

@@ -51,22 +51,15 @@ for (const file of readdirSync(root).filter((name) => name.endsWith(".js"))) {
   visit(espree.parse(readFileSync(join(root, file), "utf8"), { ecmaVersion: "latest", loc: true, ecmaFeatures: { globalReturn: true } }).body, file);
 }
 
-const catalogs = Object.fromEntries(["en", "es"].map((locale) => [locale, JSON.parse(readFileSync(join(root, "locales", `${locale}.json`), "utf8"))]));
-const placeholders = (text) => [...new Set(String(text).match(/\{\{[^{}]+\}\}/g))].sort().join(" ");
-for (const [one, other] of [["en", "es"], ["es", "en"]]) {
-  for (const key of Object.keys(catalogs[one])) {
-    if (!(key in catalogs[other])) fail.push(`${other}: missing ${key}`);
-    else if (one === "en" && placeholders(catalogs.en[key]) !== placeholders(catalogs.es[key])) fail.push(`${key}: en and es have different placeholders`);
-  }
-}
+const catalog = JSON.parse(readFileSync(join(root, "locales", "en.json"), "utf8"));
 
 // Plural forms are stored as <key>.one and <key>.other and asked for as <key>.
-const known = [...new Set(Object.keys(catalogs.en).flatMap((key) => [key, key.replace(/\.(zero|one|two|few|many|other)$/, "")]))];
+const known = [...new Set(Object.keys(catalog).flatMap((key) => [key, key.replace(/\.(zero|one|two|few|many|other)$/, "")]))];
 const patterns = [...requested].map(([pattern, where]) => [new RegExp(`^${pattern}$`), where]);
 for (const [pattern, where] of patterns) {
   if (!known.some((key) => pattern.test(key))) fail.push(`${where}: no catalog key matches ${pattern}`);
 }
-for (const key of Object.keys(catalogs.en)) {
+for (const key of Object.keys(catalog)) {
   const base = key.replace(/\.(zero|one|two|few|many|other)$/, "");
   if (![key, base].some((name) => literals.has(name) || patterns.some(([pattern]) => pattern.test(name)))) fail.push(`unused key ${key}`);
 }
@@ -75,4 +68,4 @@ if (fail.length) {
   console.error(fail.join("\n"));
   process.exit(1);
 }
-console.log(`OK: manifest, entry point and ${Object.keys(catalogs.en).length} catalog keys in en + es`);
+console.log(`OK: manifest, entry point and ${Object.keys(catalog).length} catalog keys in en`);
