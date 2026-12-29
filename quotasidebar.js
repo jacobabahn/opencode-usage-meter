@@ -2,7 +2,7 @@
 
 const { duration } = require("./format");
 const { SLOW } = require("./golimits");
-const { vendorSections, goSection } = require("./quotaplans");
+const { kindOf, vendorSections, goSection } = require("./quotaplans");
 const sidebarCard = require("./sidebar");
 const Windows = require("./windows");
 
@@ -15,8 +15,8 @@ const PLANS = [
 ];
 
 module.exports = function createQuotaSidebar(deps) {
-  const { ui, f, display, bottomPrefs, gpt, agy, limits, system, clock, routedDir, openQuotas } = deps;
-  const { claudeFor, gptFor, agyFor, providerNote, shownText, resetText } = deps;
+  const { ui, f, display, bottomPrefs, gpt, agy, limits, sessions, system, clock, routedDir, openQuotas } = deps;
+  const { claudeFor, gptFor, agyFor, providerNote, shownText, resetText, modelInUse } = deps;
 
   // Why a connected plan has no figures. A program that is not installed here is left to the tooltip: it may be so for good.
   function missing(error, loading) {
@@ -69,6 +69,7 @@ module.exports = function createQuotaSidebar(deps) {
 
     return sidebarCard(ui, {
       plans: planColumns(plans, notes, now),
+      current: kindOf(modelInUse(sessions.Routed()?.id)?.providerId),
       message: f.t(loading ? "loading" : "sidebar.unavailable"),
       mode,
       label: f.t("plugin.title") + " · " + heading,

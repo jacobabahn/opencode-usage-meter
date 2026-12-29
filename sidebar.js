@@ -3,6 +3,7 @@
 const Windows = require("./windows");
 
 const SMALL = { size: 11, color: "text-weak", truncate: true };
+const CURRENT = { ...SMALL, color: "text-strong", weight: "medium" };
 const STUB = 3; // percent of the bar that keeps its colour in sight with nothing left
 
 // `window` is the one of the plan's limits to show. A plan that has used it up shows the `wait` for its reset instead.
@@ -18,12 +19,12 @@ function meter(ui, { window, wait }, mode) {
 
 /**
  * `plans`: `{ id, name, window, wait }`, or `{ id, name, note }` for one without figures. `message` stands in for them
- * while there are none.
+ * while there are none. `current` is the id of the plan behind the model in use, whose name stands out.
  */
-module.exports = function sidebarCard(ui, { plans, message, mode, label, help, open }) {
+module.exports = function sidebarCard(ui, { plans, current, message, mode, label, help, open }) {
   const column = (plan) =>
     ui.col({ key: (plan.window ? "meter-" : "meter-note-") + plan.id, w: 0, grow: 1, shrink: true, minW: 0, gap: 2 }, [
-      ui.text(plan.name, SMALL),
+      ui.text(plan.name, plan.id === current ? CURRENT : SMALL),
       ...(plan.window ? meter(ui, plan, mode) : [ui.text(plan.note, SMALL)]),
     ]);
   const frame = { w: "full", gap: 10, px: 8, py: 6, fill: "bg-base", border: "border-weak", radius: 8 };

@@ -57,3 +57,14 @@ test("a plan that needs a sign-in says so in its own column, and one that is not
   assert.equal(find(tree, (node) => node.args[0]?.key === "meter-note-claude"), undefined);
   assert.match(byKey(tree, "gu-sidebar-quota").args[0].help, /claude\.error\.missing/);
 });
+
+test("the name of the plan behind the model in use stands out, and none does for another provider", async (t) => {
+  for (const [provider, bright] of [["openai", ["gpt"]], ["claude-agent", ["claude"]], ["opencode-go", ["go"]], ["elsewhere", []]]) {
+    const host = createHost({ provider });
+    t.after(() => host.dispose());
+    const tree = await host.settle(() => host.render(host.slots.sidebar, props));
+    const named = ["claude", "gpt", "go"].filter((id) => byKey(tree, "meter-" + id).args[1][0].args[1].color === "text-strong");
+    assert.deepEqual(named, bright, provider);
+    assert.deepEqual(host.errors, []);
+  }
+});

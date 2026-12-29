@@ -88,9 +88,10 @@
        "args": [
         "gpt.name",
         {
-         "color": "text-weak",
+         "color": "text-strong",
          "size": 11,
-         "truncate": true
+         "truncate": true,
+         "weight": "medium"
         }
        ]
       },
