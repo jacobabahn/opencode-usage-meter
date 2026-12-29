@@ -1,76 +1,104 @@
-// The report's chart as drawn on the page: the image from areachart.js between its axes, and over it a crosshair with
-// the figures of the slot under the pointer.
+// The report's chart as drawn on the page: the image from areachart.js between its axes, a legend that can single out
+// a provider, and over the slot under the pointer a highlight and a card with its figures.
 
 const ui = require("@opencode/ui");
-const { HEIGHT, height, areaChart } = require("./areachart");
+const { HEIGHT, PAD_TOP, PLOT, height, stackedChart } = require("./areachart");
 const { OPENCODE, CLAUDE, GPT, ANTIGRAVITY } = require("./families");
 const Ledger = require("./ledger");
-const { WEAKER, asciiUpper } = require("./reportui");
+const { WEAK, WEAKER, FIGURE, segmented } = require("./reportui");
 
 // The palette's bright blue. The avatar blue is darker, and the theme's accent cannot be resolved for an image.
 const ACCENT = "status-info";
+const KINDS = ["bar", "area"];
 
-// A provider keeps its colour whatever its rank.
+// A provider keeps its colour whatever its rank. Pairs are for dark and light: the theme's own orange and green are
+// avatar backgrounds, too dark to read as a line or a dot on a dark page.
 const COLORS = new Map([
   [OPENCODE, ACCENT],
-  [CLAUDE, "avatar-orange"],
-  [GPT, "avatar-green"],
+  [CLAUDE, ["#E28B66", "#D96F43"]],
+  [GPT, ["#58BE9C", "#249B78"]],
   [ANTIGRAVITY, "status-warning"],
-  ["other", "text-weaker"],
+  ["other", "surface-4"],
 ]);
-const colorFor = (key) => COLORS.get(key) ?? "status-warning";
+const UNKNOWN = ["#B49AE8", "#7E5FC4"];
 
 const COVER = Object.freeze({ left: 0, right: 0, top: 0, bottom: 0 });
-const DASH = 3;
-const SLIVER = 0.0001; // something to grow by, where a side has no width
+const AXIS = 44; // the room for the amounts, left of the plot
+const LINE = 14; // the height of an axis label
+const MOST_LABELS = 7;
 
 const dot = (size, color) => ui.box({ w: size, h: size, radius: size / 2, fill: color });
 
-function dashedLine() {
-  const pieces = Array.from({ length: Math.ceil(HEIGHT / DASH) }, (_, index) => {
-    const y = index * DASH;
-    const piece = { w: 1, h: Math.min(DASH, HEIGHT - y) };
-    return ui.box(index % 2 === 0 ? { key: "d" + y, ...piece, fill: "text-strong", opacity: 0.35 } : { key: "g" + y, ...piece });
-  });
-  return ui.col({ pin: { left: 0, top: 0 }, w: 1 }, pieces);
+// `node` over one slot of the plot.
+function overSlot(index, count, node) {
+  const side = (slots) => (slots > 0 ? [ui.box({ grow: slots })] : []);
+  return ui.row({ pin: COVER }, [...side(index), ui.box({ grow: 1, h: "full", align: "center" }, [node]), ...side(count - 1 - index)]);
 }
 
-// A line through the slot's points, which lie at index / (count - 1) of the width, with a dot on each series.
-function crosshair(index, count, marks) {
-  const side = (slots) => ui.box({ grow: count <= 1 ? 1 : Math.max(slots, SLIVER) });
+const highlight = () => ui.box({ w: "full", h: PLOT, mt: PAD_TOP, radius: 4, fill: "text-strong", opacity: 0.07 });
+
+// A hairline through the slot with a ringed dot on each band's edge.
+function crosshair(marks) {
+  const line = ui.box({ pin: { left: 0, top: PAD_TOP }, w: 1, h: PLOT, fill: "text-strong", opacity: 0.3 });
   const dots = marks.map(({ share, color }) =>
-    ui.box({ pin: { left: -5.5, top: height(share) - 6 }, w: 12, h: 12, radius: 6, fill: "bg-base", center: true }, [dot(8, color)]),
+    ui.box({ pin: { left: -4.5, top: height(share) - 5 }, w: 10, h: 10, radius: 5, fill: "bg-base", center: true }, [dot(6, color)]),
   );
-  return ui.row({ pin: COVER }, [side(index), ui.box({ w: 1, h: "full" }, [dashedLine(), ...dots]), side(count - 1 - index)]);
+  return ui.box({ w: 1, h: "full" }, [line, ...dots]);
 }
 
-function tooltip(title, lines) {
-  const card = { w: 176, pad: 8, gap: 3, radius: 8, fill: "surface-2", border: "border-weak", shadow: "floating" };
-  return ui.col({ pin: { left: 8, top: 8 }, ...card }, [ui.text(title, { size: 11, weight: "medium", color: "text-strong" }), ...lines]);
+// On the side away from the pointer, so the card never covers its slot.
+function tooltip(title, lines, right) {
+  const card = { w: 184, pad: 10, gap: 5, radius: 8, fill: "surface-1", border: "border-base", borderWidth: 0.5, shadow: "floating" };
+  const pin = { top: PAD_TOP, ...(right ? { right: 8 } : { left: 8 }) };
+  return ui.col({ pin, ...card }, [ui.text(title, { size: 12, weight: "medium", color: "text-strong" }), ...lines]);
 }
 
 const tooltipLine = (color, name, value) =>
-  ui.row({ gap: 6, align: "center" }, [
+  ui.row({ gap: 7, align: "center" }, [
     dot(6, color),
-    ui.text(name, { size: 11, color: "text-weak", grow: 1, shrink: true, truncate: true }),
-    ui.text(value, { size: 11, color: "text-strong", tabular: true }),
+    ui.text(name, { size: 12, color: "text-base", grow: 1, shrink: true, truncate: true }),
+    ui.text(value, { size: 12, color: "text-strong", tabular: true }),
   ]);
 
-// Invisible cells that say which slot's point is nearest to the pointer: the outer two have only half a gap to cover.
+const tooltipTotal = (label, value) => [
+  ui.divider(),
+  ui.row({ gap: 7, align: "center" }, [
+    ui.text(label, { size: 12, color: "text-base", grow: 1 }),
+    ui.text(value, { size: 12, weight: "semibold", color: "text-strong", tabular: true }),
+  ]),
+];
+
+// Invisible cells that say which slot is under the pointer.
 function hitCells(count, onHover) {
-  const outer = (index) => index === 0 || index === count - 1;
   const cells = Array.from({ length: count }, (_, index) =>
-    ui.box({
-      key: String(index + 1),
-      grow: count > 1 && outer(index) ? 0.5 : 1,
-      h: "full",
-      cursor: "crosshair",
-      onHover: (ev) => onHover(index, Boolean(ev.entered)),
-    }),
+    ui.box({ key: String(index + 1), grow: 1, h: "full", onHover: (ev) => onHover(index, Boolean(ev.entered)) }),
   );
   return ui.row({ pin: COVER }, cells);
 }
 
+// The amounts, each level with its gridline. Cents show only where a step has some.
+function amountAxis(ticks, top, format) {
+  const short = ticks.every(Number.isInteger) ? (tick) => format(tick).replace(/\D00(?=\D*$)/, "") : format;
+  const labels = ticks.map((tick) =>
+    ui.box({ key: "yt" + tick, pin: { left: 0, right: 0, top: height(tick / top) - LINE / 2 }, h: LINE, align: "end", justify: "center" }, [
+      ui.text(short(tick), WEAKER, { lineHeight: LINE, tabular: true, noWrap: true }),
+    ]),
+  );
+  return ui.box({ w: AXIS, h: HEIGHT }, labels);
+}
+
+// The slots in equal groups, each named under its middle one. What does not fill a group is left blank at the start.
+function timeAxis(count, labelOf) {
+  let size = 1;
+  while (count / size > MOST_LABELS) size += 2;
+  const groups = Math.floor(count / size);
+  const blank = count - groups * size;
+  const labels = Array.from({ length: groups }, (_, group) => {
+    const index = blank + group * size + (size - 1) / 2;
+    return ui.box({ key: "xt" + index, grow: size, w: 0, align: "center" }, [ui.text(labelOf(index), WEAKER, { noWrap: true })]);
+  });
+  return ui.row({ w: "full", pl: AXIS + 10 }, [...(blank > 0 ? [ui.box({ grow: blank, w: 0 })] : []), ...labels]);
+}
 function createChart({ ctx, data, changed, f }) {
   const images = ctx.GetService("Images");
   const theme = ctx.GetService("Theme");
@@ -78,8 +106,15 @@ function createChart({ ctx, data, changed, f }) {
   const instance = ctx.GetService("System").RandomId();
   let drawn = { image: undefined, ticks: [], top: 1 };
   let hovered; // index of the slot under the pointer
+  let kind = "bar";
+  let focused; // key of the provider singled out in the legend
   let lastReport;
   let reports = 0;
+
+  function colorFor(key) {
+    const color = COLORS.get(key) ?? UNKNOWN;
+    return Array.isArray(color) ? color[theme.IsDark() ? 0 : 1] : color;
+  }
 
   // A number that changes whenever another report object is shown.
   function reportNumber(report) {
@@ -90,18 +125,24 @@ function createChart({ ctx, data, changed, f }) {
     return reports;
   }
 
-  // Everything the image depends on. The values are part of it, as prices change them within one report.
-  function versionOf(report, count, series, metric) {
-    const look = [theme.IsDark(), theme.Current().id ?? ""];
-    const lines = series.map(({ key, values }) => `${colorFor(key)}=${values}`);
-    return [instance, data.state.localGen, data.source(), report.range, metric, ...look, count, lines.join(";"), reportNumber(report)].join(":");
+  function activeSeries(series) {
+    if (focused === undefined) return series;
+    const match = series.filter(({ key }) => key === focused);
+    return match.length > 0 ? match : series;
   }
 
-  function drawImage(series, count, missing) {
-    const lines = series.map(({ key, values }) => ({ color: theme.Resolve(colorFor(key)), values }));
-    const { svg, ticks, top } = areaChart({ series: lines, count, gridColor: theme.Resolve("border-base"), missing });
+  // Everything the image depends on. The values are part of it, as prices change them within one report.
+  function versionOf(report, count, shown, metric) {
+    const look = [theme.IsDark(), theme.Current().id ?? ""];
+    const lines = shown.map(({ key, values }) => `${colorFor(key)}=${values}`);
+    return [instance, kind, data.state.localGen, data.source(), report.range, metric, ...look, count, lines.join(";"), reportNumber(report)].join(":");
+  }
+
+  function drawImage(shown, count, missing) {
+    const lines = shown.map(({ key, values }) => ({ color: theme.Resolve(colorFor(key)), values }));
+    const { svg, ticks, top } = stackedChart({ kind, series: lines, count, gridColor: theme.Resolve("border-base"), missing });
     if (drawn.image !== undefined && drawn.image !== null) images.Release(drawn.image);
-    drawn = { image: images.FromSvg(svg), ticks, top: top > 0 ? top : 1 };
+    drawn = { image: images.FromSvg(svg), ticks, top };
     return ui.image({ image: drawn.image, w: "full", h: HEIGHT, fit: "fill", label: f.t("report.total") });
   }
 
@@ -112,38 +153,84 @@ function createChart({ ctx, data, changed, f }) {
     changed.Fire();
   }
 
-  function hoverNodes({ count, series, missing, format, labelOf, providerName }) {
+  function hoverNodes({ count, shown, missing, format, labelOf, providerName }) {
     if (hovered === undefined || hovered >= count) return [];
+    const right = hovered < count / 2;
     if (missing(hovered)) {
-      const unread = ui.text(f.t("report.missing"), { size: 11, color: "text-weak" });
-      return [crosshair(hovered, count, []), tooltip(labelOf(hovered), [unread])];
+      const unread = ui.text(f.t("report.missing"), WEAK);
+      return [overSlot(hovered, count, kind === "bar" ? highlight() : crosshair([])), tooltip(labelOf(hovered), [unread], right)];
     }
-    const points = series.map(({ key, values }) => ({ key, color: colorFor(key), value: values[hovered] ?? 0 }));
-    return [
-      crosshair(hovered, count, points.map(({ color, value }) => ({ color, share: value / drawn.top }))),
-      tooltip(labelOf(hovered), points.map(({ key, color, value }) => tooltipLine(color, providerName(key), format(value)))),
-    ];
+    let total = 0;
+    const points = shown.map(({ key, values }) => {
+      const value = values[hovered] ?? 0;
+      total += value;
+      return { key, color: colorFor(key), value, share: total / drawn.top };
+    });
+    const used = points.filter(({ value }) => value > 0);
+    // From the top down, as the pile is drawn.
+    const lines = (used.length > 0 ? used : points).reverse().map(({ key, color, value }) => tooltipLine(color, providerName(key), format(value)));
+    if (used.length > 1) lines.push(...tooltipTotal(f.t("report.total"), format(total)));
+    return [overSlot(hovered, count, kind === "bar" ? highlight() : crosshair(used)), tooltip(labelOf(hovered), lines, right)];
+  }
+
+  function kindPicker() {
+    return segmented({
+      key: "gu-chart-kind",
+      current: kind,
+      options: KINDS.map((value) => ({ value, label: f.t("report.chart.kind." + value) })),
+      pick(value) {
+        kind = value;
+      },
+      changed,
+    });
+  }
+
+  // A provider's name and total. With several of them, a press shows that one alone and another press all again.
+  function legendItem({ key, total }, { alone, dimmed, format, providerName }) {
+    const name = providerName(key);
+    const press = {
+      role: "button",
+      label: name,
+      help: f.t("report.chart.filterHint"),
+      hover: "surface-hover",
+      onPress() {
+        focused = focused === key ? undefined : key;
+        changed.Fire();
+      },
+    };
+    return ui.row({ key: "gu-legend:" + key, gap: 6, align: "center", px: 6, h: 24, radius: 6, opacity: dimmed ? 0.4 : 1, ...(alone ? {} : press) }, [
+      dot(8, colorFor(key)),
+      ui.text(name, WEAK, { color: "text-base" }),
+      ui.text(format(total), FIGURE),
+    ]);
+  }
+
+  function legend(series, { format, providerName }) {
+    const focus = series.some(({ key }) => key === focused);
+    const items = series.map((one) =>
+      legendItem(one, { alone: series.length < 2, dimmed: focus && one.key !== focused, format, providerName }),
+    );
+    // The items' own padding is for their hover fill; without it the first dot lines up with the title.
+    return ui.row({ gap: 4, wrap: true, align: "center", offset: { x: -6, y: 0 } }, items);
   }
 
   function chartBlock(view, report, series, metric, format, labelOf, providerName) {
     const count = report.count ?? report.starts.length;
+    const shown = activeSeries(series);
     const missing = (index) => Ledger.missing(report.perDay[index]);
-    const version = versionOf(report, count, series, metric);
     // The image comes first: drawing it settles the ticks and the scale the rest uses.
-    const image = view.Memo("gu-chart-image", version, () => drawImage(series, count, missing));
-    const cells = view.Memo("gu-chart-hover", version, () => hitCells(count, onHover));
-    const amounts = drawn.ticks.map((tick) => ui.text(format(tick), WEAKER, { textAlign: "end" })).reverse();
-    const times = [0, Math.floor((count - 1) / 2), count - 1].map((index) => ui.text(asciiUpper(labelOf(index)), WEAKER));
+    const image = view.Memo("gu-chart-image", versionOf(report, count, shown, metric), () => drawImage(shown, count, missing));
+    const cells = view.Memo("gu-chart-hover", `${instance}:${count}`, () => hitCells(count, onHover));
     return ui.col({ w: "full", gap: 6 }, [
-      ui.row({ w: "full", gap: 8, h: HEIGHT }, [
-        ui.col({ w: 52, h: HEIGHT, justify: "between", py: 1, align: "end" }, amounts),
-        ui.box({ grow: 1, h: HEIGHT }, [image, cells, ...hoverNodes({ count, series, missing, format, labelOf, providerName })]),
+      ui.row({ w: "full", gap: 10, h: HEIGHT }, [
+        amountAxis(drawn.ticks, drawn.top, format),
+        ui.box({ grow: 1, h: HEIGHT }, [image, ...hoverNodes({ count, shown, missing, format, labelOf, providerName }), cells]),
       ]),
-      ui.row({ w: "full", justify: "between", pl: 60 }, times),
+      timeAxis(count, labelOf),
     ]);
   }
 
-  return { chartBlock, colorFor };
+  return { chartBlock, kindPicker, legend, colorFor };
 }
 
 module.exports = { ACCENT, new: createChart };

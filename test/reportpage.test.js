@@ -64,9 +64,8 @@ test("each display switch and select stores its exact value and keeps the other 
     extra: "kept",
   };
   const initialBottom = { showQuota: true, keep: "yes" };
-  const { host, draw, spec } = await openReport(t, {
-    stores: { displayPreferences: initialDisplay, sidebarQuota: initialBottom },
-  });
+  const { host, draw, spec, tree } = await openReport(t, { stores: { displayPreferences: initialDisplay, sidebarQuota: initialBottom } });
+  byKey(tree, "gu-view:display").args[0].onPress();
   let expected = { ...initialDisplay };
   async function change(key, event) {
     const before = host.render(spec, props);
@@ -373,11 +372,12 @@ test("a day that could not be read is shown and exported as missing, not as zero
   assert.ok(csv.writes[0].rows.includes("2026-12-10T00:00:00.000Z,,,"));
   assert.ok(csv.writes[0].rows.includes("2026-12-11T00:00:00.000Z,0,0.0000,0"));
 
-  // The chart leaves a gap: each curve starts again after the missing day.
-  const svg = find(tree, (n) => n.type === "image" && String(n.args[0].image).startsWith("<svg")).args[0].image;
-  const curves = [...svg.matchAll(/<path d="([^"]+)" fill="none"/g)].map((m) => m[1]);
-  assert.ok(curves.length > 0);
-  for (const curve of curves) assert.equal(curve.match(/M/g).length, 2);
+  // The chart marks the missing day, and as an area leaves a gap: each curve starts again after it.
+  const image = (page) => find(page, (n) => n.type === "image" && String(n.args[0].image).startsWith("<svg")).args[0].image;
+  assert.equal(image(tree).match(/<rect/g).length, 1);
+  byKey(tree, "gu-chart-kind:area").args[0].onPress();
+  const curves = [...image(draw()).matchAll(/<path d="([^"]+)" fill="none"/g)].map((m) => m[1]);
+  assert.ok(curves.length > 0 && curves.every((curve) => curve.match(/M/g).length === 2));
   const day = find(tree, (n) => n.args[0]?.key === "19" && typeof n.args[0].onHover === "function");
   day.args[0].onHover({ entered: true });
   assert.ok(plain(draw()).includes("report.missing"), "the hover card says so");
@@ -385,8 +385,8 @@ test("a day that could not be read is shown and exported as missing, not as zero
 
   byKey(tree, "gu-breakdown:day").args[0].onPress();
   const byDay = draw();
-  assert.ok(find(byDay, (n) => n.type === "row" && n.args[0].key === "19" && plain(n).includes("report.missing")), "the missing day has a row");
-  assert.equal(find(byDay, (n) => n.type === "row" && n.args[0].key === "20" && n.args[0].py === 6), undefined, "the empty day has none");
+  assert.ok(find(byDay, (n) => n.type === "row" && n.args[0].key === "19" && n.args[0].py === 9 && plain(n).includes("report.missing")), "the missing day has a row");
+  assert.equal(find(byDay, (n) => n.type === "row" && n.args[0].key === "20" && n.args[0].py === 9), undefined, "the empty day has none");
 
   // Refresh reads it again and the report is whole.
   lost = false;

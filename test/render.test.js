@@ -49,7 +49,7 @@ test("draws the report in each view, range and breakdown", async (t) => {
     byKey(tree, key).args[0].onPress();
     tree = await host.settle(() => host.render(spec));
   };
-  for (const [key, name] of [["gu-view:cost", "report-cost"], ["gu-breakdown:day", "report-by-day"], ["gu-range:day", "report-hourly"], ["gu-source:all", "report-all"], ["gu-source:console", "report-console"], ["gu-view:limits", "report-limits"]]) {
+  for (const [key, name] of [["gu-view:cost", "report-cost"], ["gu-breakdown:day", "report-by-day"], ["gu-range:day", "report-hourly"], ["gu-source:all", "report-all"], ["gu-source:console", "report-console"], ["gu-view:limits", "report-limits"], ["gu-view:display", "report-display"]]) {
     await press(key);
     golden(name, tree);
   }

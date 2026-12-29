@@ -1,21 +1,24 @@
-// The report's chart as an SVG string for `Images.FromSvg`: a smooth line per series over a dashed grid, with a fading
-// area under the first. It holds no text, so it needs no font: the report draws labels and tooltips over it.
+// The report's chart as an SVG string for `Images.FromSvg`: the providers piled up, as bars or as smooth bands, over
+// horizontal gridlines. It holds no text, so it needs no font: the report draws labels and tooltips over it.
 
 const { clamp, toNumberText } = require("./lib");
 
-// As wide as the report, which stretches the image to fit.
-const WIDTH = 880;
-const HEIGHT = 300;
-const PAD = 8; // above and below the plot, so a peak's stroke is not cut
-const PLOT = HEIGHT - 2 * PAD;
+// About as wide as the report, which stretches the image to fit; as high as it is drawn.
+const WIDTH = 640;
+const HEIGHT = 220;
+const PAD_TOP = 8;
+const PAD_BOTTOM = 2;
+const PLOT = HEIGHT - PAD_TOP - PAD_BOTTOM;
 const GRID_STEPS = 3;
 const NICE = [1, 2, 2.5, 5, 10];
+const CAP = 3; // the radius of a bar's top corners
+const WIDEST = 40; // a bar's width with few slots
 
 const at = (n) => n.toFixed(2);
 const pair = ([x, y]) => at(x) + "," + at(y);
 
 // Where a share (0 to 1) of the axis sits, in points from the top.
-const height = (share) => PAD + PLOT - share * PLOT;
+const height = (share) => PAD_TOP + PLOT - share * PLOT;
 
 // Round values up the axis, from zero to the first one that covers `peak`.
 function axis(peak) {
@@ -70,8 +73,11 @@ function paint(color) {
   return { rgb: "#" + channels.map((n) => (n + 256).toString(16).slice(1)).join(""), alpha: parts[3] ?? 1 };
 }
 
-// The stretches of points between gaps.
-function stretches(values, count, top, missing) {
+// Where the middle of a slot lies. Both kinds of chart use it, so the labels and the pointer's cells fit either.
+const middle = (index, count) => ((index + 0.5) / count) * WIDTH;
+
+// The stretches of slots between gaps, as lists of indexes.
+function stretches(count, missing) {
   const runs = [];
   let open;
   for (let index = 0; index < count; index++) {
@@ -83,45 +89,88 @@ function stretches(values, count, top, missing) {
       open = [];
       runs.push(open);
     }
-    open.push([(index / (count - 1)) * WIDTH, height((values[index] ?? 0) / top)]);
+    open.push(index);
   }
   return runs;
 }
 
-function gridline(value, top, { rgb, alpha }) {
-  const y = at(height(value / top));
-  return `<line x1="0" x2="${WIDTH}" y1="${y}" y2="${y}" stroke="${rgb}" stroke-opacity="${alpha}" stroke-width="1" stroke-dasharray="3 4"/>`;
+// The series piled up: each with the height it starts from and the one it reaches, per slot.
+function stack(series, count) {
+  let floor = new Array(count).fill(0);
+  return series.map(({ color, values }) => {
+    const from = floor;
+    floor = from.map((base, index) => base + (values[index] ?? 0));
+    return { color: paint(color), from, to: floor };
+  });
 }
 
-function area(runs, { rgb, alpha }) {
-  const floor = at(height(0));
-  const shapes = runs.map((points) => `${curve(points)}L${at(points[points.length - 1][0])},${floor}L${at(points[0][0])},${floor}Z`);
+// A solid line at zero, fainter ones above.
+function gridline(value, top, { rgb, alpha }) {
+  const y = at(height(value / top));
+  const opacity = (value === 0 ? alpha : 0.55 * alpha).toFixed(3);
+  return `<line x1="0" x2="${WIDTH}" y1="${y}" y2="${y}" stroke="${rgb}" stroke-opacity="${opacity}" stroke-width="1"/>`;
+}
+
+// A faint column where a slot could not be read, so it does not pass for one without usage.
+function unread(index, count, { rgb, alpha }) {
+  const w = (WIDTH / count) * 0.7;
+  const place = `x="${at(middle(index, count) - w / 2)}" y="${at(PAD_TOP)}" width="${at(w)}" height="${at(PLOT)}"`;
+  return `<rect ${place} fill="${rgb}" fill-opacity="${(0.6 * alpha).toFixed(3)}"/>`;
+}
+
+// A rectangle whose top corners are rounded.
+function cappedBar(x, y, w, h) {
+  const r = Math.min(CAP, w / 2, h);
+  const [right, floor] = [x + w, y + h];
   return (
-    `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${rgb}" stop-opacity="${0.34 * alpha}"/>` +
-    `<stop offset="1" stop-color="${rgb}" stop-opacity="0"/></linearGradient></defs><path d="${shapes.join("")}" fill="url(#g)"/>`
+    `M${pair([x, floor])}L${pair([x, y + r])}Q${pair([x, y])},${pair([x + r, y])}` +
+    `L${pair([right - r, y])}Q${pair([right, y])},${pair([right, y + r])}L${pair([right, floor])}Z`
   );
 }
 
-function stroke(runs, { rgb, alpha }) {
-  return `<path d="${runs.map(curve).join("")}" fill="none" stroke="${rgb}" stroke-opacity="${alpha}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+// One slot's bar: a piece per series with a hairline between them, the last one rounded.
+function bar(layers, index, count, top) {
+  const slot = WIDTH / count;
+  const w = Math.min(slot * 0.7, WIDEST);
+  const x = middle(index, count) - w / 2;
+  const pieces = layers.filter(({ from, to }) => to[index] > from[index]);
+  return pieces.map(({ from, to, color }, rank) => {
+    const y = height(to[index] / top);
+    const full = height(from[index] / top) - y;
+    const h = Math.max(0.5, rank > 0 && full > 2 ? full - 1 : full);
+    const shape = rank === pieces.length - 1 ? cappedBar(x, y, w, h) : `M${pair([x, y])}h${at(w)}v${at(h)}h${at(-w)}Z`;
+    return `<path d="${shape}" fill="${color.rgb}" fill-opacity="${color.alpha}"/>`;
+  });
+}
+
+// One series' band between what is under it and its own line.
+function band({ from, to, color }, runs, count, top) {
+  const points = (run, heights) => run.map((index) => [middle(index, count), height(heights[index] / top)]);
+  const lines = runs.map((run) => curve(points(run, to)));
+  const fills = runs.map((run, index) => `${lines[index]}L${curve(points(run, from).reverse()).slice(1)}Z`);
+  return [
+    `<path d="${fills.join("")}" fill="${color.rgb}" fill-opacity="${(0.28 * color.alpha).toFixed(3)}"/>`,
+    `<path d="${lines.join("")}" fill="none" stroke="${color.rgb}" stroke-opacity="${color.alpha}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>`,
+  ];
 }
 
 /**
- * `series` is a list of `{ color, values }`, largest first, over `count` buckets; `missing(index)` says which buckets
- * have no reading. Returns the image, the axis values it has gridlines for from the bottom up, and the last of them.
+ * `series` is a list of `{ color, values }`, piled up in that order, over `count` slots; `missing(index)` says which
+ * slots have no reading; `kind` is "bar" or "area". Returns the image, the axis values it has gridlines for from the
+ * bottom up, and the last of them.
  */
-function areaChart({ series, count, gridColor, missing }) {
-  const peak = series.reduce((most, one) => one.values.reduce((a, b) => Math.max(a, b), most), 0);
-  const ticks = axis(peak);
+function stackedChart({ kind, series, count, gridColor, missing }) {
+  const layers = stack(series, count);
+  const runs = stretches(count, missing);
+  const read = runs.flat();
+  const ticks = axis(Math.max(0, ...read.map((index) => layers[layers.length - 1]?.to[index] ?? 0)));
   const top = ticks[ticks.length - 1];
   const grid = paint(gridColor);
-  const lines = series.map((one) => ({ runs: stretches(one.values, count, top, missing), color: paint(one.color) }));
-  const parts = ticks.map((value) => gridline(value, top, grid));
-  if (lines.length > 0 && lines[0].runs.length > 0) parts.push(area(lines[0].runs, lines[0].color));
-  // The largest goes on last but one layer down: a thin line stays visible where it crosses a big one.
-  for (const line of lines.reverse()) parts.push(stroke(line.runs, line.color));
+  const shapes = kind === "bar" ? read.flatMap((index) => bar(layers, index, count, top)) : layers.flatMap((layer) => band(layer, runs, count, top));
+  const lost = Array.from({ length: count }, (_, index) => index).filter(missing);
+  const parts = [...ticks.map((value) => gridline(value, top, grid)), ...lost.map((index) => unread(index, count, grid)), ...shapes];
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">${parts.join("")}</svg>`;
   return { svg, ticks, top };
 }
 
-module.exports = { HEIGHT, height, areaChart };
+module.exports = { HEIGHT, PAD_TOP, PLOT, height, stackedChart };

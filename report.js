@@ -1,5 +1,5 @@
-// The usage report, a page in Settings. Its bar picks a source, a range and one of three views: value, tokens or plan
-// limits. The display options follow under each.
+// The usage report, a page in Settings. Its bar picks one of four views: tokens, spending, plan limits or display
+// settings, with source and range filters shown for the analytics views.
 
 const ui = require("@opencode/ui");
 const { FAST } = require("./golimits");
@@ -13,12 +13,12 @@ const { createReportData } = require("./reportdata");
 const { createLimitsUi } = require("./reportlimits");
 const Sections = require("./reportsections");
 const settingsNodes = require("./reportsettings");
-const { H2, BODY, WEAK, WEAKER, CARD, segmented } = require("./reportui");
+const { H2, WEAK, CARD, segmented } = require("./reportui");
 const { valuation } = require("./valuation");
 
 const SOURCES = ["all", "local", "console"];
 const RANGES = ["day", "week", "month", "quarter"];
-const VIEWS = ["cost", "tokens", "limits"];
+const VIEWS = ["tokens", "cost", "limits", "display"];
 
 const choose = (choices, name) => (value) => {
   choices[name] = value;
@@ -67,48 +67,48 @@ function createReport(ctx, deps) {
     },
   });
 
-  function breadcrumb({ src, entry }) {
-    const parts = [
-      ui.text(f.t("report.title"), WEAK),
-      ui.text(f.t(src === "all" ? "report.breadcrumb.all" : "report.breadcrumb.provider"), BODY, { weight: "medium" }),
-    ];
-    const workspace = src === "all" ? undefined : workspaceOf(entry);
-    if (workspace) parts.push(ui.text(workspace.name ?? workspace.id, WEAK, { truncate: true }));
-    const separated = parts.flatMap((part, index) => (index === 0 ? [part] : [ui.text("/", WEAKER), part]));
-    return ui.row({ w: "full", gap: 6, align: "center" }, separated);
-  }
-
   // One group of the bar.
-  function picker(key, current, values, label, pick) {
+  function picker(key, current, values, label, pick, plain) {
     return segmented({
       key,
       current,
       options: values.map((value) => ({ value, label: label(value) })),
       pick,
       changed,
+      plain,
     });
   }
 
-  function controls({ src, entry, loading }) {
+  // The page's tabs, and at the other end what acts on all of them.
+  function controls({ entry, loading }) {
     const url = usageURL(entry);
     const iconButton = (label, props) => ui.iconButton({ ...props, label, help: label });
-    return ui.row(
-      { gap: 8, wrap: true, align: "center" },
-      present([
-        picker("gu-source", src, SOURCES, (source) => f.t("report.source." + source), choose(state, "source")),
-        picker("gu-range", state.range, src === "local" ? RANGES : RANGES.slice(1), (range) => f.t("report.range." + range), choose(state, "range")),
-        picker("gu-view", page.view, VIEWS, (view) => f.t("report.view." + view), choose(page, "view")),
-        iconButton(f.t("refresh"), {
-          key: "gu-refresh",
-          icon: "refresh",
-          disabled: loading,
-          onPress: () => data.refresh(page.view === "limits"),
-        }),
-        url === undefined ? undefined : iconButton(f.t("console"), consoleLink("gu-open-console-bar", url)),
-      ]),
-    );
+    const refresh = {
+      key: "gu-refresh",
+      icon: "refresh",
+      disabled: loading,
+      onPress: () => data.refresh(page.view === "limits"),
+    };
+    return ui.row({ w: "full", gap: 8, wrap: true, align: "center", justify: "between" }, [
+      picker("gu-view", page.view, VIEWS, (view) => f.t("report.view." + view), choose(page, "view"), true),
+      ui.row(
+        { gap: 4, align: "center" },
+        present([
+          url === undefined ? undefined : iconButton(f.t("console"), consoleLink("gu-open-console-bar", url)),
+          page.view === "display" ? undefined : iconButton(f.t("refresh"), refresh),
+        ]),
+      ),
+    ]);
   }
 
+  // Which usage the report counts.
+  function filters(src) {
+    const ranges = src === "local" ? RANGES : RANGES.slice(1);
+    return ui.row({ gap: 8, wrap: true, align: "center" }, [
+      picker("gu-source", src, SOURCES, (source) => f.t("report.source." + source), choose(state, "source")),
+      picker("gu-range", state.range, ranges, (range) => f.t("report.range." + range), choose(state, "range")),
+    ]);
+  }
   function consoleNotice(src) {
     if (src === "console" && (account.replacing || !account.connected())) {
       const onConnected = () => {
@@ -143,7 +143,10 @@ function createReport(ctx, deps) {
     return (index) => i18n.Date(starts[index] + shift, style);
   }
 
-  function sections({ src, view, loading, catalog }, report) {
+  // The headline and, beside it, the filters it answers to: they stay in place while there is nothing to show yet.
+  const heading = (src, node) => ui.row({ w: "full", gap: 12, wrap: true, align: "end", justify: "between", pt: 6 }, [node, filters(src)]);
+
+  function sections({ src, entry, view, loading, catalog }, report) {
     const { whole, perDay, starts, count = starts.length } = report;
     const { providerName, modelName } = catalog;
     const { colorFor } = chartUi;
@@ -161,9 +164,9 @@ function createReport(ctx, deps) {
 
     const shared = { f, src, metric, sum, whole, loading, format, compactUpper, unpricedNote, report, series, labelOf, providerName, colorFor };
     return [
-      Sections.headline(shared),
-      Sections.chart({ ...shared, hourly, view, chartUi }),
+      heading(src, Sections.headline({ ...shared, workspace: src === "all" ? undefined : workspaceOf(entry) })),
       ...Sections.totals(shared),
+      Sections.chart({ ...shared, hourly, view, chartUi }),
       ...Sections.types(shared),
       ...Sections.breakdown({ ...shared, page, range: state.range, count, valuation: value, modelName, charted, changed }),
       ...Sections.tools(shared),
@@ -173,9 +176,9 @@ function createReport(ctx, deps) {
 
   function figures(scene, report) {
     const { src, loading } = scene;
-    if (src === "local" && data.local.failed) return [];
-    if (report) return sections(scene, report);
-    return loading ? [ui.shimmer(f.t(src === "console" ? "console.loading" : "usage.loading"), WEAK)] : [];
+    if (report && !(src === "local" && data.local.failed)) return sections(scene, report);
+    const words = f.t(src === "console" ? "console.loading" : "usage.loading");
+    return [heading(src, loading ? ui.shimmer(words, WEAK) : ui.box({}))];
   }
 
   function usageView(scene) {
@@ -185,11 +188,13 @@ function createReport(ctx, deps) {
       page.view = "limits";
       changed.Fire();
     });
+    const [top, ...rest] = figures(scene, report);
     return [
+      top, // first, so that the filters stay where they are when a notice comes or goes
       ...notices(scene, report),
-      ...figures(scene, report),
+      ...rest,
       ...(src === "console" && account.connected() ? [disconnectButton({ f, account })] : []),
-      ...(strip ? [ui.divider(), strip] : []),
+      ...(strip ? [strip] : []),
     ];
   }
 
@@ -201,24 +206,24 @@ function createReport(ctx, deps) {
     ];
   }
 
+  function pageContent(scene) {
+    if (page.view === "display") return settingsNodes({ f, display, bottomPrefs, showBottom: deps.showBottom, commands });
+    if (page.view === "limits") return limitsPage(scene);
+    return usageView(scene);
+  }
+
   function render(view, _props) {
     const now = system.Now();
     const src = data.source();
-    const showsLimits = page.view === "limits";
+    const isUsage = page.view === "tokens" || page.view === "cost";
     // The Console counts whole days, so only this computer has the last 24 hours.
     if (src !== "local" && state.range === "day") state.range = "week";
-    if (!showsLimits) data.ensure();
+    if (isUsage) data.ensure();
 
     const dir = data.directory();
     const entry = limits.want(dir, FAST);
     const scene = { view, now, src, dir, entry, others: deps.providers(dir, now), loading: data.loading(), catalog: data.catalog() };
-    const body = [
-      breadcrumb(scene),
-      controls(scene),
-      ui.divider(),
-      ...(showsLimits ? limitsPage(scene) : usageView(scene)),
-      ...settingsNodes({ f, display, bottomPrefs, showBottom: deps.showBottom, commands }),
-    ];
+    const body = [controls(scene), ...pageContent(scene)];
     const _ = [changed, limits.changed, display, bottomPrefs].map((signal) => signal.Version());
     return ui.col({ gap: 14, pb: 24 }, body);
   }

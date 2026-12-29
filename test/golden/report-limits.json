@@ -11,50 +11,9 @@
     "args": [
      {
       "align": "center",
-      "gap": 6,
-      "w": "full"
-     },
-     [
-      {
-       "type": "text",
-       "args": [
-        "report.title",
-        {
-         "color": "text-weak",
-         "size": 12
-        }
-       ]
-      },
-      {
-       "type": "text",
-       "args": [
-        "/",
-        {
-         "color": "text-weaker",
-         "size": 11
-        }
-       ]
-      },
-      {
-       "type": "text",
-       "args": [
-        "report.breadcrumb.provider",
-        {
-         "color": "text-base",
-         "size": 13,
-         "weight": "medium"
-        }
-       ]
-      }
-     ]
-    ]
-   },
-   {
-    "type": "row",
-    "args": [
-     {
-      "align": "center",
       "gap": 8,
+      "justify": "between",
+      "w": "full",
       "wrap": true
      },
      [
@@ -62,125 +21,10 @@
        "type": "row",
        "args": [
         {
-         "fill": "surface-2",
          "gap": 2,
-         "key": "gu-source",
-         "pad": 2,
-         "radius": 8
+         "key": "gu-view"
         },
         [
-         {
-          "type": "button",
-          "args": [
-           {
-            "key": "gu-source:all",
-            "onPress": "[fn]",
-            "size": "small",
-            "text": "report.source.all",
-            "variant": "ghost-muted"
-           }
-          ]
-         },
-         {
-          "type": "button",
-          "args": [
-           {
-            "key": "gu-source:local",
-            "onPress": "[fn]",
-            "size": "small",
-            "text": "report.source.local",
-            "variant": "ghost-muted"
-           }
-          ]
-         },
-         {
-          "type": "button",
-          "args": [
-           {
-            "key": "gu-source:console",
-            "onPress": "[fn]",
-            "size": "small",
-            "text": "report.source.console",
-            "variant": "neutral"
-           }
-          ]
-         }
-        ]
-       ]
-      },
-      {
-       "type": "row",
-       "args": [
-        {
-         "fill": "surface-2",
-         "gap": 2,
-         "key": "gu-range",
-         "pad": 2,
-         "radius": 8
-        },
-        [
-         {
-          "type": "button",
-          "args": [
-           {
-            "key": "gu-range:week",
-            "onPress": "[fn]",
-            "size": "small",
-            "text": "report.range.week",
-            "variant": "neutral"
-           }
-          ]
-         },
-         {
-          "type": "button",
-          "args": [
-           {
-            "key": "gu-range:month",
-            "onPress": "[fn]",
-            "size": "small",
-            "text": "report.range.month",
-            "variant": "ghost-muted"
-           }
-          ]
-         },
-         {
-          "type": "button",
-          "args": [
-           {
-            "key": "gu-range:quarter",
-            "onPress": "[fn]",
-            "size": "small",
-            "text": "report.range.quarter",
-            "variant": "ghost-muted"
-           }
-          ]
-         }
-        ]
-       ]
-      },
-      {
-       "type": "row",
-       "args": [
-        {
-         "fill": "surface-2",
-         "gap": 2,
-         "key": "gu-view",
-         "pad": 2,
-         "radius": 8
-        },
-        [
-         {
-          "type": "button",
-          "args": [
-           {
-            "key": "gu-view:cost",
-            "onPress": "[fn]",
-            "size": "small",
-            "text": "report.view.cost",
-            "variant": "ghost-muted"
-           }
-          ]
-         },
          {
           "type": "button",
           "args": [
@@ -197,6 +41,18 @@
           "type": "button",
           "args": [
            {
+            "key": "gu-view:cost",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.view.cost",
+            "variant": "ghost-muted"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
             "key": "gu-view:limits",
             "onPress": "[fn]",
             "size": "small",
@@ -204,29 +60,48 @@
             "variant": "neutral"
            }
           ]
+         },
+         {
+          "type": "button",
+          "args": [
+           {
+            "key": "gu-view:display",
+            "onPress": "[fn]",
+            "size": "small",
+            "text": "report.view.display",
+            "variant": "ghost-muted"
+           }
+          ]
          }
         ]
        ]
       },
       {
-       "type": "iconButton",
+       "type": "row",
        "args": [
         {
-         "disabled": false,
-         "help": "refresh",
-         "icon": "refresh",
-         "key": "gu-refresh",
-         "label": "refresh",
-         "onPress": "[fn]"
-        }
+         "align": "center",
+         "gap": 4
+        },
+        [
+         {
+          "type": "iconButton",
+          "args": [
+           {
+            "disabled": false,
+            "help": "refresh",
+            "icon": "refresh",
+            "key": "gu-refresh",
+            "label": "refresh",
+            "onPress": "[fn]"
+           }
+          ]
+         }
+        ]
        ]
       }
      ]
     ]
-   },
-   {
-    "type": "divider",
-    "args": []
    },
    {
     "type": "text",
@@ -312,11 +187,11 @@
        "type": "col",
        "args": [
         {
-         "border": "border-weak",
-         "fill": "surface-1",
+         "border": "border-base",
+         "borderWidth": 0.5,
          "gap": 16,
-         "pad": 14,
-         "radius": 10
+         "pad": 16,
+         "radius": 8
         },
         [
          {
@@ -852,11 +727,11 @@
        "type": "col",
        "args": [
         {
-         "border": "border-weak",
-         "fill": "surface-1",
+         "border": "border-base",
+         "borderWidth": 0.5,
          "gap": 16,
-         "pad": 14,
-         "radius": 10
+         "pad": 16,
+         "radius": 8
         },
         [
          {
@@ -1248,11 +1123,11 @@
        "type": "col",
        "args": [
         {
-         "border": "border-weak",
-         "fill": "surface-1",
+         "border": "border-base",
+         "borderWidth": 0.5,
          "gap": 16,
-         "pad": 14,
-         "radius": 10
+         "pad": 16,
+         "radius": 8
         },
         [
          {
@@ -1554,235 +1429,6 @@
           ]
          }
         ]
-       ]
-      }
-     ]
-    ]
-   },
-   {
-    "type": "settingsList",
-    "args": [
-     {
-      "key": "gu-display-chip",
-      "title": "display.chip"
-     },
-     [
-      {
-       "type": "settingsRow",
-       "args": [
-        {
-         "description": "display.showStatsChip.description",
-         "id": "show-stats-chip",
-         "title": "display.showStatsChip"
-        },
-        {
-         "type": "switch",
-         "args": [
-          {
-           "checked": true,
-           "key": "gu-show-stats-chip",
-           "label": "display.showStatsChip",
-           "onChange": "[fn]"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "type": "settingsRow",
-       "args": [
-        {
-         "description": "display.showQuotaChip.description",
-         "id": "show-quota-chip",
-         "title": "display.showQuotaChip"
-        },
-        {
-         "type": "switch",
-         "args": [
-          {
-           "checked": true,
-           "key": "gu-show-quota-chip",
-           "label": "display.showQuotaChip",
-           "onChange": "[fn]"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "type": "settingsRow",
-       "args": [
-        {
-         "description": "display.chipShows.description",
-         "id": "display",
-         "title": "display.chipShows"
-        },
-        {
-         "type": "select",
-         "args": [
-          {
-           "key": "gu-chip-shows",
-           "onChange": "[fn]",
-           "options": [
-            {
-             "label": "display.used",
-             "value": "used"
-            },
-            {
-             "label": "display.remaining",
-             "value": "remaining"
-            }
-           ],
-           "value": "remaining"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "type": "settingsRow",
-       "args": [
-        {
-         "description": "display.number.description",
-         "id": "number",
-         "title": "display.number"
-        },
-        {
-         "type": "select",
-         "args": [
-          {
-           "key": "gu-chip-number",
-           "onChange": "[fn]",
-           "options": [
-            {
-             "label": "display.number.monthly",
-             "value": "monthly"
-            },
-            {
-             "label": "display.number.short",
-             "value": "short"
-            }
-           ],
-           "value": "monthly"
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    ]
-   },
-   {
-    "type": "settingsList",
-    "args": [
-     {
-      "key": "gu-display-titlebar",
-      "title": "display.titlebar"
-     },
-     [
-      {
-       "type": "settingsRow",
-       "args": [
-        {
-         "description": "display.titlebarMeters.description",
-         "id": "show-quota-titlebar",
-         "title": "display.titlebarMeters"
-        },
-        {
-         "type": "switch",
-         "args": [
-          {
-           "checked": false,
-           "key": "gu-show-quota-titlebar",
-           "label": "display.titlebarMeters",
-           "onChange": "[fn]"
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    ]
-   },
-   {
-    "type": "settingsList",
-    "args": [
-     {
-      "key": "gu-display-bottom",
-      "title": "display.sidebar"
-     },
-     [
-      {
-       "type": "settingsRow",
-       "args": [
-        {
-         "description": "display.showQuota.description",
-         "id": "quota",
-         "title": "sidebar.showQuota"
-        },
-        {
-         "type": "switch",
-         "args": [
-          {
-           "checked": true,
-           "key": "gu-show-quota",
-           "label": "sidebar.showQuota",
-           "onChange": "[fn]"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "type": "settingsRow",
-       "args": [
-        {
-         "description": "display.sidebarShows.description",
-         "id": "quota-shows",
-         "title": "display.sidebarShows"
-        },
-        {
-         "type": "select",
-         "args": [
-          {
-           "disabled": false,
-           "key": "gu-sidebar-shows",
-           "onChange": "[fn]",
-           "options": [
-            {
-             "label": "display.used",
-             "value": "used"
-            },
-            {
-             "label": "display.remaining",
-             "value": "remaining"
-            }
-           ],
-           "value": "remaining"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "type": "settingsRow",
-       "args": [
-        {
-         "description": "display.details.description",
-         "id": "details",
-         "title": "display.details"
-        },
-        {
-         "type": "button",
-         "args": [
-          {
-           "key": "gu-open-builtin",
-           "onPress": "[fn]",
-           "size": "small",
-           "text": "chip.details"
-          }
-         ]
-        }
        ]
       }
      ]

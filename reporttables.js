@@ -5,22 +5,28 @@ const { CLAUDE, GPT } = require("./families");
 const Ledger = require("./ledger");
 const { ACCENT } = require("./reportchart");
 const { isTable, vals } = require("./lib");
-const { H2, BODY, WEAK, WEAKER, NUM, NUM_DIM, BLOCK, asciiUpper, segmented, tableRow, shareBar } = require("./reportui");
+const { H2, BODY, WEAK, WEAKER, NUM, NUM_DIM, CARD, asciiUpper, segmented, tableRow, shareBar } = require("./reportui");
 
 const NOTHING = "—";
 const SEPARATOR = "  ·  ";
 
 const percentOf = (part, all) => (part / all) * 100;
+// The part of the report's total, in the metric it shows, so the bars agree with the order of the rows.
+function shareOf(sum, metric, tokens, value) {
+  const [part, all] = metric === "cost" ? [value, sum.value] : [tokens, sum.processed];
+  return all > 0 ? percentOf(part, all) : 0;
+}
 const capitalized = (name) => name.replace(/^[a-z]/, (letter) => asciiUpper(letter));
 
-// A heading with something at its right end, over the rows.
+// A card: a heading with something at its right end, over rows with a hairline between them.
 function tableSection(title, aside, rows) {
-  const heading = ui.row({ justify: "between", align: "center" }, [ui.text(title, H2), aside]);
-  return [ui.divider(), heading, ui.col(BLOCK, { gap: 0 }, rows)];
+  const heading = ui.row({ w: "full", justify: "between", align: "center" }, [ui.text(title, H2), aside]);
+  const lined = rows.flatMap((row, index) => (index === 0 ? [row] : [ui.divider(), row]));
+  return [ui.col(CARD, { w: "full", gap: 4, pb: 7 }, [heading, ui.col({ gap: 0 }, lined)])];
 }
 
-function headRow(rank, name, columns) {
-  return tableRow("head", rank, ui.text(name, WEAKER), columns.map((column) => ui.text(column, WEAKER, { textAlign: "end" })));
+function headRow(name, columns) {
+  return tableRow("head", ui.text(name, WEAKER), undefined, columns.map((column) => ui.text(column, WEAKER, { textAlign: "end" })));
 }
 
 // The order of the chosen metric; equal costs fall back to tokens.
@@ -47,22 +53,21 @@ function modelValue(f, { priced, free, value }, onPlan) {
   return ui.text(f.money(value), NUM);
 }
 
-function modelRows({ f, src, metric, whole, sum, valuation, providerName, modelName, colorFor, charted }) {
-  return ranked(Ledger.modelRows(whole, valuation), metric).map((row, index) => {
+function modelRows({ f, src, metric, whole, sum, valuation, compactUpper, providerName, modelName, colorFor, charted }) {
+  return ranked(Ledger.modelRows(whole, valuation), metric).map((row) => {
     const tokens = Ledger.processed(row.tokens);
-    const share = sum.processed > 0 ? percentOf(tokens, sum.processed) : 0;
+    const share = shareOf(sum, metric, tokens, row.value);
     const provider = row.providerIDs[0] ?? "";
-    const name = ui.col({ gap: 3 }, [
-      ui.text(modelName(row.providerID, row.id), BODY, { truncate: true }),
+    const name = ui.col({ gap: 2 }, [
+      ui.text(modelName(row.providerID, row.id), BODY, { weight: "medium", color: "text-strong", truncate: true }),
       ui.text(modelDetail(f, row, providerName), WEAKER, { truncate: true }),
-      shareBar(share, colorFor(charted[provider] ? provider : "other")),
     ]);
     // Only this computer's own report can tell a free model from one that a plan pays for.
     const onPlan = src !== "local" || provider === CLAUDE || provider === GPT;
-    return tableRow(row.id, String(index + 1), name, [
-      modelValue(f, row, onPlan),
+    return tableRow(row.id, name, shareBar(share, colorFor(charted[provider] ? provider : "other")), [
       ui.text(f.percent(share), NUM_DIM),
-      ui.text(f.compact(tokens), NUM_DIM),
+      ui.text(compactUpper(tokens), NUM),
+      modelValue(f, row, onPlan),
     ]);
   });
 }
@@ -82,17 +87,13 @@ function slotFigures(report, count, valuation) {
   return slots.filter(({ unread, tokens }) => unread || tokens > 0).reverse();
 }
 
-function slotRows({ f, report, count, sum, valuation, labelOf }) {
-  return slotFigures(report, count, valuation).map(({ index, unread, tokens, value }, position) => {
-    const row = (name, figures) => tableRow(String(index + 1), String(position + 1), name, figures);
+function slotRows({ f, metric, report, count, sum, valuation, compactUpper, labelOf }) {
+  return slotFigures(report, count, valuation).map(({ index, unread, tokens, value }) => {
+    const row = (bar, figures) => tableRow(String(index + 1), label, bar, figures);
     const label = ui.text(labelOf(index), BODY);
-    if (unread) return row(label, [f.t("report.missing"), NOTHING, NOTHING].map((figure) => ui.text(figure, NUM_DIM)));
-    const share = sum.processed > 0 ? percentOf(tokens, sum.processed) : 0;
-    return row(ui.col({ gap: 3 }, [label, shareBar(share, ACCENT)]), [
-      ui.text(f.money(value), NUM),
-      ui.text(f.percent(share), NUM_DIM),
-      ui.text(f.compact(tokens), NUM_DIM),
-    ]);
+    if (unread) return row(undefined, [NOTHING, NOTHING, f.t("report.missing")].map((figure) => ui.text(figure, NUM_DIM)));
+    const share = shareOf(sum, metric, tokens, value);
+    return row(shareBar(share, ACCENT), [ui.text(f.percent(share), NUM_DIM), ui.text(compactUpper(tokens), NUM), ui.text(f.money(value), NUM)]);
   });
 }
 
@@ -103,7 +104,7 @@ function breakdown(options) {
   const hourly = range === "day";
   const rows = byModel ? modelRows(options) : slotRows(options);
   const slotHead = hourly ? f.t("report.col.hour") : f.t("report.col.day");
-  const columns = [f.t("report.col.value"), f.t("report.col.share"), f.t("report.col.tokens")];
+  const columns = [f.t("report.col.share"), f.t("report.col.tokens"), f.t("report.col.value")];
   const picker = segmented({
     key: "gu-breakdown",
     current: page.breakdown,
@@ -117,7 +118,7 @@ function breakdown(options) {
     changed,
   });
   return tableSection(f.t("report.breakdown"), picker, [
-    headRow("#", byModel ? f.t("report.col.model") : slotHead, columns),
+    headRow(byModel ? f.t("report.col.model") : slotHead, columns),
     ...(rows.length > 0 ? rows : [ui.text(f.t("stats.empty"), WEAK, { py: 8 })]),
   ]);
 }
@@ -134,7 +135,7 @@ function toolRow(f, tool, most) {
     ui.text(name, BODY, { mono: true, truncate: true, grow: 1 }),
     ui.text(durationText(f, tool.durationP50), WEAKER, { help: f.t("report.col.p50") }),
   ]);
-  return tableRow(name, "", ui.col({ gap: 3 }, [title, shareBar(percentOf(calls, most), ACCENT)]), [
+  return tableRow(name, title, shareBar(percentOf(calls, most), ACCENT), [
     ui.text(f.whole(calls), NUM),
     ui.text(calls > 0 ? f.decimal(percentOf(succeeded, calls), 1) + "%" : NOTHING, NUM_DIM),
     ui.text(f.whole(failed), failed > 0 ? { ...NUM, color: "status-danger" } : NUM_DIM),
@@ -150,7 +151,7 @@ function tools({ f, whole }) {
   const used = mode === "detail" ? [...vals(usage)].sort((a, b) => (b.calls ?? 0) - (a.calls ?? 0)) : [];
   const most = Math.max(1, used[0]?.calls ?? 1);
   return tableSection(f.t("section.tools"), ui.text(f.t("tools.calls", { calls: f.whole(calls), rate }), WEAK), [
-    headRow("", f.t("report.col.tool"), [f.t("report.col.calls"), f.t("report.col.success"), f.t("report.col.failed")]),
+    headRow(f.t("report.col.tool"), [f.t("report.col.calls"), f.t("report.col.success"), f.t("report.col.failed")]),
     ...used.map((tool) => toolRow(f, tool, most)),
   ]);
 }

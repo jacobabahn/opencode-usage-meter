@@ -172,7 +172,7 @@ test("settings Refresh reads all three limits without starting statistics in Lim
   assert.equal(runs.length, 2);
   assert.equal(runs.filter(run => run.args.join(" ").includes("app-server")).length, 1);
   press(refreshed, "gu-refresh");
-  press(draw(), "gu-range:week");
+  assert.equal(byKey(draw(), "gu-range"), undefined, "range filter is hidden in Limits");
   await host.settle(draw);
   assert.equal(runs.length, 2, "manual cooldown");
   assert.equal(stats(), before.stats);
@@ -247,7 +247,9 @@ test("the session-row and composer menus act on the panel, report and limits", a
 test("two settings changed before the page is drawn again are both kept", async (t) => {
   const host = createHost();
   t.after(() => host.dispose());
-  const tree = await host.settle(() => host.render(host.pages.report));
+  const first = await host.settle(() => host.render(host.pages.report));
+  byKey(first, "gu-view:display").args[0].onPress();
+  const tree = host.render(host.pages.report);
   const change = (key, event) => find(tree, (n) => n.args[0]?.key === key).args[0].onChange(event);
   change("gu-show-stats-chip", { checked: false });
   change("gu-chip-shows", { value: "used" });

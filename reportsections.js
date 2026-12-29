@@ -7,7 +7,7 @@ const ui = require("@opencode/ui");
 const Ledger = require("./ledger");
 const { ACCENT } = require("./reportchart");
 const { breakdown, tools } = require("./reporttables");
-const { H2, BODY, WEAK, WEAKER, BLOCK } = require("./reportui");
+const { H2, WEAK, WEAKER, FIGURE, CARD } = require("./reportui");
 
 const DOT = " · ";
 
@@ -40,13 +40,22 @@ function activity({ f, sum, whole, src, metric }) {
   return [requests, f.t("report.split", { charged: f.money(chargedIn(sum)), listed: f.money(sum.listed) })];
 }
 
+// What the large figure is: a mix of charges and list prices has no better name than the total.
+function headlineName({ f, src, metric }) {
+  if (metric !== "cost") return f.t("report.processed");
+  if (src === "all") return f.t("report.total");
+  return f.t(src === "console" ? "report.charged" : "report.value");
+}
+
 function headline(options) {
-  const { sum, metric, loading, format, unpricedNote } = options;
+  const { sum, metric, loading, format, unpricedNote, workspace } = options;
   const byCost = metric === "cost";
   const value = byCost ? sum.value : sum.processed;
-  const lines = [activity(options).join(DOT), byCost ? unpricedNote : undefined].filter((line) => line !== undefined);
-  return ui.col(BLOCK, freshness(loading), [
-    ui.metric({ value, text: format(value), size: 46, weight: "semibold", color: "text-strong" }),
+  const place = workspace ? [workspace.name ?? workspace.id] : [];
+  const lines = [[...place, ...activity(options)].join(DOT), byCost ? unpricedNote : undefined].filter((line) => line !== undefined);
+  return ui.col({ gap: 2, ...freshness(loading) }, [
+    ui.text(headlineName(options), WEAK),
+    ui.metric({ value, text: format(value), size: 34, weight: "semibold", color: "text-strong" }),
     ...lines.map((line) => ui.text(line, WEAK, { wrap: true })),
   ]);
 }
@@ -59,78 +68,70 @@ function chartTitle({ f, src, metric, hourly }) {
 }
 
 function chart(options) {
-  const { src, metric, loading, view, report, series, format, labelOf, providerName, colorFor, chartUi } = options;
-  // With all sources together there is room for each provider's total only here.
-  const legend = series.map(({ key, total }) =>
-    ui.row({ key, gap: 6, align: "center" }, [
-      ui.box({ w: 8, h: 8, radius: 4, fill: colorFor(key) }),
-      ui.text(providerName(key), WEAK),
-      ...(src === "all" ? [ui.text(format(total), BODY, { weight: "medium", tabular: true })] : []),
-    ]),
-  );
-  const heading = ui.row({ w: "full", justify: "between", gap: 24, wrap: true, align: "center" }, [
+  const { metric, loading, view, report, series, format, labelOf, providerName, chartUi } = options;
+  const heading = ui.row({ w: "full", justify: "between", gap: 12, wrap: true, align: "center" }, [
     ui.text(chartTitle(options), H2),
-    ui.row({ gap: 14, wrap: true }, legend),
+    chartUi.kindPicker(),
   ]);
+  const legend = chartUi.legend(series, { format, providerName });
   const plot = chartUi.chartBlock(view, report, series, metric, format, labelOf, providerName);
-  return ui.col(BLOCK, { w: "full", ...freshness(loading) }, [heading, plot]);
+  return ui.col(CARD, { w: "full", gap: 10, ...freshness(loading) }, [heading, legend, plot]);
 }
 
-function totalTile({ label, value, help }) {
-  return ui.col(BLOCK, { key: label, w: 170, gap: 4, help }, [ui.text(label, WEAK), ui.text(value, H2, { size: 20, tabular: true })]);
-}
+// Equal columns, for figures side by side. They wrap where a narrow page has no room.
+const column = (props, children) => ui.col({ grow: 1, w: 0, minW: 112, gap: 3, ...props }, children);
 
-// Token counts are compact whichever metric is chosen: the report's own `format` may be the one for money.
-function totals({ f, src, sum, compactUpper, unpricedNote }) {
-  const tokens = [
-    { label: f.t("report.processed"), value: sum.processed },
-    { label: f.t("report.cached"), value: sum.cachedInput },
-    { label: f.t("report.uncached"), value: sum.uncachedInput },
-    { label: f.t("report.output"), value: sum.output + sum.reasoning },
-  ].map(({ label, value }) => ({ label, value: compactUpper(value) }));
-
+// The figures that neither the headline nor the token mix below has.
+function totals({ f, src, metric, sum, loading, compactUpper, unpricedNote }) {
+  const byCost = metric === "cost";
   const charged = { label: f.t("report.charged"), value: f.money(chargedIn(sum)), help: f.t("report.charged.hint") };
   const listed = {
     label: f.t("report.value"),
     value: f.money(src === "all" ? sum.listed : sum.value),
     help: [f.t("report.value.hint"), unpricedNote].filter((line) => line !== undefined).join("\n\n"),
   };
-  const worth = { local: [listed], console: [charged], all: [charged, listed] }[src];
-  const savings = { label: f.t("report.savings"), value: f.money(sum.savings), help: f.t("report.savings.hint") };
-
+  const worth = byCost && src !== "all" ? [] : { local: [listed], console: [charged], all: [charged, listed] }[src];
   const hits = Ledger.cacheHitRate(sum.cachedInput, sum.uncachedInput, sum.cacheWrite);
-  const hitRate = hits !== undefined && { label: f.t("report.cacheHitRate"), value: f.percent(hits), help: f.t("report.cacheHitRate.hint") };
 
-  const tiles = [...tokens, ...worth, savings, ...(hitRate ? [hitRate] : [])];
-  return [ui.divider(), ui.text(f.t("report.totals"), H2), ui.row({ gap: 10, wrap: true }, tiles.map(totalTile))];
+  const figures = [
+    ...(byCost ? [{ label: f.t("report.processed"), value: compactUpper(sum.processed) }] : []),
+    ...worth,
+    { label: f.t("report.savings"), value: f.money(sum.savings), help: f.t("report.savings.hint") },
+    ...(hits === undefined ? [] : [{ label: f.t("report.cacheHitRate"), value: f.percent(hits), help: f.t("report.cacheHitRate.hint") }]),
+  ];
+  const cells = figures.map(({ label, value, help }) =>
+    column({ key: label, help }, [ui.text(label, WEAK, { truncate: true }), ui.text(value, H2, { size: 17, tabular: true })]),
+  );
+  return [ui.row(CARD, { w: "full", gap: 16, wrap: true, ...freshness(loading) }, cells)];
 }
 
-// One bar divided by type of token, and its legend.
-function types({ f, metric, sum, compactUpper }) {
+// One bar divided by type of token, and under it a column per type.
+function types({ f, metric, sum, loading, compactUpper }) {
   const byCost = metric === "cost";
   const amountOf = ({ count, cost }) => (byCost ? sum.costByType?.[cost] : sum[count]) ?? 0;
   const parts = TYPES.map((type) => ({ ...type, name: f.t("report.type." + type.key), amount: amountOf(type) })).filter(({ amount }) => amount > 0);
-  const all = Math.max(byCost ? 0.0001 : 1, parts.reduce((total, { amount }) => total + amount, 0));
+  if (parts.length === 0) return [];
+  const all = parts.reduce((total, { amount }) => total + amount, 0);
   const short = byCost ? f.money : compactUpper;
-  const spoken = byCost ? f.money : f.compact;
+  const shareOf = (amount) => f.percent((amount / all) * 100);
 
   const bar = parts.map(({ key, name, amount, look }) =>
-    ui.box({ key, h: 10, grow: (amount / all) * 1000, ...look, help: `${name}: ${spoken(amount)}` }),
+    ui.box({ key, h: 8, minW: 3, grow: (amount / all) * 1000, ...look, help: `${name}: ${short(amount)} (${shareOf(amount)})` }),
   );
   const legend = parts.map(({ key, name, amount, look }) =>
-    ui.row({ key, gap: 6, align: "center" }, [
-      ui.box({ w: 8, h: 8, radius: 2, ...look }),
-      ui.text(name, WEAK),
-      ui.text(short(amount), BODY, { weight: "medium", tabular: true }),
+    column({ key, minW: 96 }, [
+      ui.row({ gap: 6, align: "center" }, [ui.box({ w: 8, h: 8, radius: 2, ...look }), ui.text(name, WEAK, { truncate: true })]),
+      ui.row({ gap: 6, align: "center" }, [ui.text(short(amount), FIGURE, { size: 13 }), ui.text(shareOf(amount), WEAKER, { tabular: true })]),
     ]),
   );
   return [
-    ui.divider(),
-    ui.text(f.t(byCost ? "report.costByType" : "report.types"), H2),
-    ui.col({ gap: 8 }, [ui.row({ h: 10, maxW: 640, radius: 5, clip: true, gap: 2 }, bar), ui.row({ gap: 18, wrap: true }, legend)]),
+    ui.col(CARD, { w: "full", ...freshness(loading) }, [
+      ui.text(f.t(byCost ? "report.costByType" : "report.types"), H2),
+      ui.row({ w: "full", h: 8, radius: 4, clip: true, gap: 2 }, bar),
+      ui.row({ w: "full", gap: 12, wrap: true }, legend),
+    ]),
   ];
 }
-
 // Where the figures come from, and on how many days there were any.
 function note({ f, src, whole }) {
   const days = f.t("stat.days", { count: whole.activeDays ?? 0 });

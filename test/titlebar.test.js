@@ -42,6 +42,9 @@ test("the settings switch adds and removes the meters and leaves everything else
   const host = open(t);
   const before = [...host.registered];
   const flip = async (checked) => {
+    const first = host.render(host.pages.report, props);
+    const displayTab = byKey(first, "gu-view:display");
+    if (displayTab && displayTab.args[0].variant !== "neutral") displayTab.args[0].onPress();
     const page = host.render(host.pages.report, props);
     find(page, (n) => n.args[0]?.key === "gu-show-quota-titlebar" && n.args[0].onChange).args[0].onChange({ checked });
     await wait();

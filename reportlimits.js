@@ -147,24 +147,22 @@ function createLimitsUi({ ctx, f, goName }) {
 
   function stripItem({ key, limited, used, level, resetsAt }, now) {
     const amount = limited ? f.t("pace.limited") : f.t("used", { percent: nearest(used) });
-    return ui.row({ key, gap: 6, align: "center" }, [
-      ui.text(f.t("window." + key), WEAK),
-      ui.text(amount, BODY, { ...EMPHASIS, color: Windows.levelColor(level, "text-base") }),
+    return ui.col({ key, grow: 1, w: 0, minW: 150, gap: 7 }, [
+      ends(ui.text(f.t("window." + key), WEAK), ui.text(amount, NUM, { ...EMPHASIS, color: Windows.levelColor(level, "text-strong") })),
+      ui.progressBar({ w: "full", value: used, max: 100, tone: Windows.levelTone(level), height: 4 }),
       ui.text(resetsIn(resetsAt - now), WEAKER),
     ]);
   }
 
-  // The Go windows on one line, which opens the limits view. Undefined without any.
+  // The Go windows side by side; a press opens the limits view. Undefined without any.
   function strip(entry, now, onPress) {
     const windows = goWindows(entry, now);
     if (windows.length === 0) return undefined;
-    const surface = { gap: 18, wrap: true, pad: 10, radius: 8, fill: "surface-1", hover: "surface-hover" };
     return ui.row(
-      { key: "gu-limits-strip", ...surface, role: "button", label: f.t("report.view.limits"), onPress },
+      { key: "gu-limits-strip", ...CARD, w: "full", gap: 20, wrap: true, hover: "surface-hover", role: "button", label: f.t("report.view.limits"), onPress },
       windows.map((window) => stripItem(window, now)),
     );
   }
-
   const banner = (entry, now, name) => bannerView(goWindows(entry, now), now, name);
 
   return { banner, bannerView, providerLimits, limitsView, strip };
