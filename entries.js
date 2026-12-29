@@ -8,7 +8,7 @@ function addReportPage(ctx, f, { render, renderActions }, hasSidebar) {
   const display = {
     id: "display",
     title: f.t("display.title"),
-    keywords: "chip header used remaining monthly weekly bottom usado restante mensual semanal barra",
+    keywords: "chip header used remaining monthly weekly bottom bar",
   };
   ctx.AddSettingsPage({
     id: "report",
@@ -26,13 +26,13 @@ function addReportCommands(ctx, f, { openReport, refreshQuota }) {
     id: "report",
     title: f.t("command.report"),
     description: f.t("report.description"),
-    keywords: "usage report tokens cost chart opencode go console informe uso coste grafico",
+    keywords: "usage report tokens cost chart opencode go console",
     run: openReport,
   });
   ctx.AddCommand({
     id: "refresh",
     title: f.t("command.refresh"),
-    keywords: "opencode go usage limits quota refresh uso limites cuota actualizar",
+    keywords: "opencode go usage limits quota refresh",
     run: refreshQuota,
   });
 }
@@ -72,7 +72,7 @@ function addPanel(ctx, f, layout, render) {
   ctx.AddCommand({
     id: "open",
     title: f.t("command.open"),
-    keywords: "opencode go usage limits quota panel uso limites cuota panel",
+    keywords: "opencode go usage limits quota panel",
     bind: "mod+alt+u",
     requiresSession: true,
     run: () => {
