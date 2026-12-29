@@ -51,6 +51,7 @@ test("the tightest window is the one that stops the user first", () => {
 
 test("what a window shows in either mode", () => {
   const view = Windows.read("weekly", meter("37.5", now + DAY), now);
+  assert.deepEqual([{}, { chip: "remaining" }, { chip: "used" }].map(Windows.modeOf), ["remaining", "remaining", "used"]);
   assert.deepEqual([Windows.shown(view, "used"), Windows.shown(view, "remaining")], [37.5, 62.5]);
   const stopped = Windows.read("weekly", meter(60, now + DAY, true), now);
   assert.deepEqual([Windows.shown(stopped, "used"), Windows.shown(stopped, "remaining")], [100, 0]);

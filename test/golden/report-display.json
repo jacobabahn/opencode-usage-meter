@@ -93,6 +93,68 @@
     "type": "settingsList",
     "args": [
      {
+      "key": "gu-display-quotas",
+      "title": "section.limits"
+     },
+     [
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.shows.description",
+         "id": "display",
+         "title": "display.shows"
+        },
+        {
+         "type": "select",
+         "args": [
+          {
+           "key": "gu-quota-shows",
+           "onChange": "[fn]",
+           "options": [
+            {
+             "label": "display.used",
+             "value": "used"
+            },
+            {
+             "label": "display.remaining",
+             "value": "remaining"
+            }
+           ],
+           "value": "remaining"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "settingsRow",
+       "args": [
+        {
+         "description": "display.details.description",
+         "id": "details",
+         "title": "display.details"
+        },
+        {
+         "type": "button",
+         "args": [
+          {
+           "key": "gu-open-builtin",
+           "onPress": "[fn]",
+           "size": "small",
+           "text": "chip.details"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "settingsList",
+    "args": [
+     {
       "key": "gu-display-chip",
       "title": "display.chip"
      },
@@ -134,36 +196,6 @@
            "key": "gu-show-quota-chip",
            "label": "display.showQuotaChip",
            "onChange": "[fn]"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "type": "settingsRow",
-       "args": [
-        {
-         "description": "display.chipShows.description",
-         "id": "display",
-         "title": "display.chipShows"
-        },
-        {
-         "type": "select",
-         "args": [
-          {
-           "key": "gu-chip-shows",
-           "onChange": "[fn]",
-           "options": [
-            {
-             "label": "display.used",
-             "value": "used"
-            },
-            {
-             "label": "display.remaining",
-             "value": "remaining"
-            }
-           ],
-           "value": "remaining"
           }
          ]
         }
@@ -258,58 +290,6 @@
            "key": "gu-show-quota",
            "label": "sidebar.showQuota",
            "onChange": "[fn]"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "type": "settingsRow",
-       "args": [
-        {
-         "description": "display.sidebarShows.description",
-         "id": "quota-shows",
-         "title": "display.sidebarShows"
-        },
-        {
-         "type": "select",
-         "args": [
-          {
-           "disabled": false,
-           "key": "gu-sidebar-shows",
-           "onChange": "[fn]",
-           "options": [
-            {
-             "label": "display.used",
-             "value": "used"
-            },
-            {
-             "label": "display.remaining",
-             "value": "remaining"
-            }
-           ],
-           "value": "remaining"
-          }
-         ]
-        }
-       ]
-      },
-      {
-       "type": "settingsRow",
-       "args": [
-        {
-         "description": "display.details.description",
-         "id": "details",
-         "title": "display.details"
-        },
-        {
-         "type": "button",
-         "args": [
-          {
-           "key": "gu-open-builtin",
-           "onPress": "[fn]",
-           "size": "small",
-           "text": "chip.details"
           }
          ]
         }

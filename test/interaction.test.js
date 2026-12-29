@@ -187,7 +187,7 @@ test("two settings changed before the page is drawn again are both kept", async 
   const tree = host.render(host.pages.report);
   const change = (key, event) => find(tree, (n) => n.args[0]?.key === key).args[0].onChange(event);
   change("gu-show-stats-chip", { checked: false });
-  change("gu-chip-shows", { value: "used" });
+  change("gu-quota-shows", { value: "used" });
   change("gu-show-quota", { checked: false });
   const { showStatsChip, chip, number } = host.stores.displayPreferences.Get();
   assert.deepEqual({ showStatsChip, chip, number }, { showStatsChip: false, chip: "used", number: "monthly" });

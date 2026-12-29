@@ -6709,7 +6709,7 @@
             {
              "type": "text",
              "args": [
-              "used{\"percent\":10}",
+              "left{\"percent\":90}",
               {
                "color": "text-strong",
                "size": 12,
@@ -6729,7 +6729,7 @@
             "height": 4,
             "max": 100,
             "tone": "neutral",
-            "value": 10,
+            "value": 90,
             "w": "full"
            }
           ]
@@ -6778,7 +6778,7 @@
             {
              "type": "text",
              "args": [
-              "used{\"percent\":55}",
+              "left{\"percent\":45}",
               {
                "color": "status-warning",
                "size": 12,
@@ -6798,7 +6798,7 @@
             "height": 4,
             "max": 100,
             "tone": "warning",
-            "value": 55,
+            "value": 45,
             "w": "full"
            }
           ]
@@ -6847,7 +6847,7 @@
             {
              "type": "text",
              "args": [
-              "used{\"percent\":30}",
+              "left{\"percent\":70}",
               {
                "color": "text-strong",
                "size": 12,
@@ -6867,7 +6867,7 @@
             "height": 4,
             "max": 100,
             "tone": "neutral",
-            "value": 30,
+            "value": 70,
             "w": "full"
            }
           ]

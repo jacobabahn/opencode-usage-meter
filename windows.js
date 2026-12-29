@@ -92,7 +92,11 @@ function headerPair(list) {
   return lead ? [lead, month] : [month, undefined];
 }
 
-// The percentage to print, by the user's choice of "used" or "remaining".
+// The user's choice of "used" or "remaining", for every number and bar. It is stored as `chip`, from when the header
+// chip and the sidebar each had their own.
+const modeOf = (prefs) => (prefs.chip === "used" ? "used" : "remaining");
+
+// The percentage to print in that mode.
 function shown(window, mode) {
   const used = window.limited ? 100 : clamp(window.used);
   return mode === "used" ? used : 100 - used;
@@ -102,4 +106,4 @@ function shown(window, mode) {
 const levelColor = (level, calm = "icon-base") => [calm, "status-warning", "status-danger"][level];
 const levelTone = (level) => ["neutral", "warning", "danger"][level];
 
-module.exports = { read, readAll, tightest, headerPair, shown, levelColor, levelTone };
+module.exports = { read, readAll, tightest, headerPair, modeOf, shown, levelColor, levelTone };

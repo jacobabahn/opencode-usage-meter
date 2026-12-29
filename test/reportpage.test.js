@@ -56,7 +56,6 @@ async function openConsole(t, response) {
 test("each display switch and select stores its exact value and keeps the other fields", async (t) => {
   const initialDisplay = {
     chip: "remaining",
-    sidebar: "remaining",
     number: "monthly",
     showStatsChip: true,
     showQuotaChip: true,
@@ -86,7 +85,7 @@ test("each display switch and select stores its exact value and keeps the other 
   expected = { ...expected, showQuotaChip: false };
   assert.deepEqual(host.stores.displayPreferences.Get(), expected);
 
-  await change("gu-chip-shows", { value: "used" });
+  await change("gu-quota-shows", { value: "used" });
   expected = { ...expected, chip: "used" };
   assert.deepEqual(host.stores.displayPreferences.Get(), expected);
 
@@ -98,14 +97,9 @@ test("each display switch and select stores its exact value and keeps the other 
   expected = { ...expected, titlebarMeters: true };
   assert.deepEqual(host.stores.displayPreferences.Get(), expected);
 
-  await change("gu-sidebar-shows", { value: "used" });
-  expected = { ...expected, sidebar: "used" };
-  assert.deepEqual(host.stores.displayPreferences.Get(), expected);
-
-  const afterBottom = await change("gu-show-quota", { checked: false });
+  await change("gu-show-quota", { checked: false });
   assert.deepEqual(host.stores.sidebarQuota.Get(), { showQuota: false, keep: "yes" });
   assert.deepEqual(host.stores.displayPreferences.Get(), expected);
-  assert.equal(byKey(afterBottom, "gu-sidebar-shows").args[0].disabled, true);
 
   const commands = [];
   host.services.Commands.Run = (id) => {

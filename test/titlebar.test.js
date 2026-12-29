@@ -5,7 +5,7 @@ const { createHost, byKey, find } = require("../testing/host");
 
 const props = { sessionId: "s1", directory: "/w", width: 420 };
 const PARTS = ["slots.quota-titlebar", "titlebar.quota-refresh"];
-const ON = { displayPreferences: { chip: "remaining", sidebar: "remaining", number: "monthly", titlebarMeters: true } };
+const ON = { displayPreferences: { chip: "remaining", number: "monthly", titlebarMeters: true } };
 
 const reservesBar = (host) => [
   ...Object.values(host.slots).filter((slot) => slot.at === "titlebar.end").map((slot) => "slots." + slot.id),

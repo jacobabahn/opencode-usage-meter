@@ -163,7 +163,7 @@
                 "args": [
                  "left{\"percent\":90}",
                  {
-                  "color": "text-base",
+                  "color": "text-strong",
                   "size": 12,
                   "tabular": true,
                   "textAlign": "end"
@@ -188,7 +188,7 @@
                   "height": 6,
                   "max": 100,
                   "tone": "neutral",
-                  "value": 10,
+                  "value": 90,
                   "w": "full"
                  }
                 ]
@@ -210,7 +210,7 @@
                    "type": "box",
                    "args": [
                     {
-                     "grow": 80,
+                     "grow": 20,
                      "h": 6
                     }
                    ]
@@ -230,7 +230,7 @@
                    "type": "box",
                    "args": [
                     {
-                     "grow": 20,
+                     "grow": 80,
                      "h": 6
                     }
                    ]
@@ -307,7 +307,7 @@
                 "args": [
                  "left{\"percent\":45}",
                  {
-                  "color": "text-base",
+                  "color": "status-warning",
                   "size": 12,
                   "tabular": true,
                   "textAlign": "end"
@@ -332,7 +332,7 @@
                   "height": 6,
                   "max": 100,
                   "tone": "warning",
-                  "value": 55,
+                  "value": 45,
                   "w": "full"
                  }
                 ]
@@ -354,7 +354,7 @@
                    "type": "box",
                    "args": [
                     {
-                     "grow": 42.857142857142854,
+                     "grow": 57.142857142857146,
                      "h": 6
                     }
                    ]
@@ -374,7 +374,7 @@
                    "type": "box",
                    "args": [
                     {
-                     "grow": 57.142857142857146,
+                     "grow": 42.857142857142854,
                      "h": 6
                     }
                    ]
@@ -461,7 +461,7 @@
                 "args": [
                  "left{\"percent\":70}",
                  {
-                  "color": "text-base",
+                  "color": "text-strong",
                   "size": 12,
                   "tabular": true,
                   "textAlign": "end"
@@ -486,7 +486,7 @@
                   "height": 6,
                   "max": 100,
                   "tone": "neutral",
-                  "value": 30,
+                  "value": 70,
                   "w": "full"
                  }
                 ]
@@ -508,7 +508,7 @@
                    "type": "box",
                    "args": [
                     {
-                     "grow": 35.483870967741936,
+                     "grow": 64.51612903225806,
                      "h": 6
                     }
                    ]
@@ -528,7 +528,7 @@
                    "type": "box",
                    "args": [
                     {
-                     "grow": 64.51612903225806,
+                     "grow": 35.483870967741936,
                      "h": 6
                     }
                    ]
@@ -641,7 +641,7 @@
                 "args": [
                  "left{\"percent\":76}",
                  {
-                  "color": "text-base",
+                  "color": "text-strong",
                   "size": 12,
                   "tabular": true,
                   "textAlign": "end"
@@ -666,7 +666,7 @@
                   "height": 6,
                   "max": 100,
                   "tone": "neutral",
-                  "value": 24,
+                  "value": 76,
                   "w": "full"
                  }
                 ]
@@ -688,7 +688,7 @@
                    "type": "box",
                    "args": [
                     {
-                     "grow": 80,
+                     "grow": 20,
                      "h": 6
                     }
                    ]
@@ -708,7 +708,7 @@
                    "type": "box",
                    "args": [
                     {
-                     "grow": 20,
+                     "grow": 80,
                      "h": 6
                     }
                    ]
@@ -785,7 +785,7 @@
                 "args": [
                  "left{\"percent\":20}",
                  {
-                  "color": "text-base",
+                  "color": "status-warning",
                   "size": 12,
                   "tabular": true,
                   "textAlign": "end"
@@ -810,7 +810,7 @@
                   "height": 6,
                   "max": 100,
                   "tone": "warning",
-                  "value": 80,
+                  "value": 20,
                   "w": "full"
                  }
                 ]
@@ -832,7 +832,7 @@
                    "type": "box",
                    "args": [
                     {
-                     "grow": 57.14285714285714,
+                     "grow": 42.85714285714286,
                      "h": 6
                     }
                    ]
@@ -852,7 +852,7 @@
                    "type": "box",
                    "args": [
                     {
-                     "grow": 42.85714285714286,
+                     "grow": 57.14285714285714,
                      "h": 6
                     }
                    ]
@@ -975,7 +975,7 @@
                 "args": [
                  "left{\"percent\":5}",
                  {
-                  "color": "text-base",
+                  "color": "status-danger",
                   "size": 12,
                   "tabular": true,
                   "textAlign": "end"
@@ -1000,7 +1000,7 @@
                   "height": 6,
                   "max": 100,
                   "tone": "danger",
-                  "value": 95,
+                  "value": 5,
                   "w": "full"
                  }
                 ]
@@ -1022,7 +1022,7 @@
                    "type": "box",
                    "args": [
                     {
-                     "grow": 80,
+                     "grow": 20,
                      "h": 6
                     }
                    ]
@@ -1042,7 +1042,7 @@
                    "type": "box",
                    "args": [
                     {
-                     "grow": 20,
+                     "grow": 80,
                      "h": 6
                     }
                    ]
@@ -1129,7 +1129,7 @@
                 "args": [
                  "left{\"percent\":89}",
                  {
-                  "color": "text-base",
+                  "color": "text-strong",
                   "size": 12,
                   "tabular": true,
                   "textAlign": "end"
@@ -1154,7 +1154,7 @@
                   "height": 6,
                   "max": 100,
                   "tone": "neutral",
-                  "value": 11,
+                  "value": 89,
                   "w": "full"
                  }
                 ]
@@ -1176,7 +1176,7 @@
                    "type": "box",
                    "args": [
                     {
-                     "grow": 71.42857142857143,
+                     "grow": 28.57142857142857,
                      "h": 6
                     }
                    ]
@@ -1196,7 +1196,7 @@
                    "type": "box",
                    "args": [
                     {
-                     "grow": 28.57142857142857,
+                     "grow": 71.42857142857143,
                      "h": 6
                     }
                    ]

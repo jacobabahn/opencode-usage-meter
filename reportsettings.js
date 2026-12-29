@@ -2,6 +2,7 @@
 
 const ui = require("@opencode/ui");
 const { switchedOn } = require("./lib");
+const Windows = require("./windows");
 
 // Controls that write to a stored set of preferences.
 function controlsFor(f, store) {
@@ -12,12 +13,27 @@ function controlsFor(f, store) {
   return {
     toggle: ({ key, name, checked, ...labels }) =>
       row(labels, ui.switch({ key, checked, label: f.t(labels.title), onChange: (ev) => save(name, ev.checked === true) })),
-    choice: ({ key, name, value, options, more, ...labels }) =>
-      row(labels, ui.select({ key, value, options, ...more, onChange: (ev) => save(name, ev.value) })),
+    choice: ({ key, name, value, options, ...labels }) =>
+      row(labels, ui.select({ key, value, options, onChange: (ev) => save(name, ev.value) })),
   };
 }
 
-function chipRows(f, prefs, { toggle, choice }, usedOrLeft) {
+// One choice for every number and bar, in the header, the sidebar, the title bar and the report.
+const modeRow = (f, prefs, { choice }) =>
+  choice({
+    id: "display",
+    key: "gu-quota-shows",
+    name: "chip",
+    title: "display.shows",
+    about: "display.shows.description",
+    value: Windows.modeOf(prefs),
+    options: [
+      { value: "used", label: f.t("display.used") },
+      { value: "remaining", label: f.t("display.remaining") },
+    ],
+  });
+
+function chipRows(f, prefs, { toggle, choice }) {
   return [
     toggle({
       id: "show-stats-chip",
@@ -34,15 +50,6 @@ function chipRows(f, prefs, { toggle, choice }, usedOrLeft) {
       title: "display.showQuotaChip",
       about: "display.showQuotaChip.description",
       checked: switchedOn(prefs, "showQuotaChip"),
-    }),
-    choice({
-      id: "display",
-      key: "gu-chip-shows",
-      name: "chip",
-      title: "display.chipShows",
-      about: "display.chipShows.description",
-      value: prefs.chip,
-      options: usedOrLeft,
     }),
     choice({
       id: "number",
@@ -69,29 +76,15 @@ const titlebarRow = (prefs, { toggle }) =>
     checked: prefs.titlebarMeters === true, // unlike the chips, off until asked for
   });
 
-function sidebarRows(f, { display, bottomPrefs }, usedOrLeft) {
-  const shown = bottomPrefs.Get().showQuota !== false;
-  return [
-    controlsFor(f, bottomPrefs).toggle({
-      id: "quota",
-      key: "gu-show-quota",
-      name: "showQuota",
-      title: "sidebar.showQuota",
-      about: "display.showQuota.description",
-      checked: shown,
-    }),
-    controlsFor(f, display).choice({
-      id: "quota-shows",
-      key: "gu-sidebar-shows",
-      name: "sidebar",
-      title: "display.sidebarShows",
-      about: "display.sidebarShows.description",
-      value: display.Get().sidebar,
-      options: usedOrLeft,
-      more: { disabled: !shown },
-    }),
-  ];
-}
+const sidebarRow = (prefs, { toggle }) =>
+  toggle({
+    id: "quota",
+    key: "gu-show-quota",
+    name: "showQuota",
+    title: "sidebar.showQuota",
+    about: "display.showQuota.description",
+    checked: prefs.showQuota !== false,
+  });
 
 function detailsRow(f, commands) {
   const open = ui.button({ key: "gu-open-builtin", text: f.t("chip.details"), size: "small", onPress: () => void commands.Run("usage.view") });
@@ -102,18 +95,14 @@ function detailsRow(f, commands) {
 function renderSettings({ f, display, bottomPrefs, showBottom, commands }) {
   const prefs = display.Get();
   const controls = controlsFor(f, display);
-  const usedOrLeft = [
-    { value: "used", label: f.t("display.used") },
-    { value: "remaining", label: f.t("display.remaining") },
-  ];
   const list = (key, title, rows) => ui.settingsList({ key, title }, rows);
   return [
-    list("gu-display-chip", f.t("display.chip"), chipRows(f, prefs, controls, usedOrLeft)),
+    list("gu-display-quotas", f.t("section.limits"), [modeRow(f, prefs, controls), detailsRow(f, commands)]),
+    list("gu-display-chip", f.t("display.chip"), chipRows(f, prefs, controls)),
     list("gu-display-titlebar", f.t("display.titlebar"), [titlebarRow(prefs, controls)]),
-    list("gu-display-bottom", f.t(showBottom ? "display.sidebar" : "section.limits"), [
-      ...(showBottom ? sidebarRows(f, { display, bottomPrefs }, usedOrLeft) : []),
-      detailsRow(f, commands),
-    ]),
+    ...(showBottom
+      ? [list("gu-display-bottom", f.t("display.sidebar"), [sidebarRow(bottomPrefs.Get(), controlsFor(f, bottomPrefs))])]
+      : []),
   ];
 }
 

@@ -28,7 +28,6 @@ const REDRAW = 30; // seconds between redraws of the countdowns
 // Settings and their first values. Code that reads a switch must cope with a store saved before the switch existed.
 const DISPLAY = {
   chip: "remaining",
-  sidebar: "remaining",
   number: "monthly",
   showStatsChip: true,
   showQuotaChip: true,

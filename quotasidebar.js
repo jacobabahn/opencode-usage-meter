@@ -74,7 +74,7 @@ module.exports = function createQuotaSidebar(deps) {
     const now = system.Now();
     const vendors = { claude: claudeFor(dir, now), gpt: gptFor(dir, now), agy: agyFor(dir, now) };
     const sections = [...vendorSections(vendors), goSection(Windows.readAll(info?.go, now))];
-    const mode = display.Get().sidebar ?? "remaining";
+    const mode = Windows.modeOf(display.Get());
     const goError = error ? f.t(error === "signin" ? "go.error.signin" : "error.title") : undefined;
     return { error, loading, now, vendors, sections, mode, goError };
   }

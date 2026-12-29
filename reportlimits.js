@@ -32,29 +32,42 @@ function emptyReason({ error, info }) {
   return info === undefined ? "loading" : "none.body";
 }
 
-function createLimitsUi({ ctx, f }) {
+function createLimitsUi({ ctx, f, display }) {
   const i18n = ctx.GetService("I18n");
   const resetsIn = (ms) => f.t("resets.in", { duration: duration(ms) });
 
-  // `expected` puts a mark where an even pace would be by now.
-  function bar(used, level, expected) {
-    const progress = ui.progressBar({ w: "full", value: used, max: 100, tone: Windows.levelTone(level), height: BAR });
+  const modeNow = () => Windows.modeOf(display.Get());
+
+  function amountOf(window, mode) {
+    if (window.limited) return f.t("pace.limited");
+    return f.t(mode === "used" ? "used" : "left", { percent: nearest(Windows.shown(window, mode)) });
+  }
+
+  // `elapsed`, the percentage of the window gone by, puts a mark where an even pace would be by now.
+  function bar(value, level, { elapsed, mode } = {}) {
+    const expected = mode === "used" ? elapsed : 100 - elapsed;
+    const progress = ui.progressBar({ w: "full", value, max: 100, tone: Windows.levelTone(level), height: BAR });
     const marked = expected > 0 && expected < 100;
     const mark = () =>
       ui.row({ pin: { left: 0, right: 0, top: 0 }, w: "full", h: BAR }, [
         ui.box({ h: BAR, grow: expected }),
-        ui.box({ w: 2, h: BAR, fill: "text-strong", help: f.t("pace.marker", { percent: nearest(expected) }) }),
+        ui.box({ w: 2, h: BAR, fill: "text-strong", help: f.t("pace.marker", { percent: nearest(elapsed) }) }),
         ui.box({ h: BAR, grow: 100 - expected }),
       ]);
     return ui.box({ w: "full", h: BAR }, marked ? [progress, mark()] : [progress]);
   }
 
-  function windowRow({ key, used, left, elapsed, limited, level, pace, resetsAt, runsOutAt }, now) {
+  function windowRow(window, now) {
+    const { key, elapsed, limited, level, pace, resetsAt, runsOutAt } = window;
+    const mode = modeNow();
     const wait = resetsAt - now;
     const date = i18n.Date(resetsAt, "monthDayTime");
     const nodes = [
-      ends(ui.text(f.t("window." + key), BODY, EMPHASIS), ui.text(limited ? f.t("pace.limited") : f.t("left", { percent: nearest(left) }), NUM)),
-      bar(used, level, limited ? undefined : elapsed),
+      ends(
+        ui.text(f.t("window." + key), BODY, EMPHASIS),
+        ui.text(amountOf(window, mode), NUM, { color: Windows.levelColor(level, "text-strong") }),
+      ),
+      bar(Windows.shown(window, mode), level, limited ? undefined : { elapsed, mode }),
       ends(
         ui.text(f.t("pace." + pace), WEAK, { help: f.t("pace." + pace + ".hint") }),
         ui.text(wait < 60_000 ? f.t("resets.soon") : resetsIn(wait), WEAK, { help: f.t("resets.at", { date }) }),
@@ -80,13 +93,18 @@ function createLimitsUi({ ctx, f }) {
   function budgetRow(budget, index, now) {
     const { spent, limit, resetsAt } = budget;
     const used = limit > 0 ? clamp(((spent ?? 0) / limit) * 100) : 0;
-    const amounts = { spent: f.money(spent ?? 0), limit: f.money(limit ?? 0) };
+    const showsUsed = modeNow() === "used";
+    const amounts = {
+      spent: f.money(spent ?? 0),
+      left: f.money(Math.max(0, (limit ?? 0) - (spent ?? 0))),
+      limit: f.money(limit ?? 0),
+    };
     return ui.col({ key: "gu-budget-" + (index + 1), gap: 6 }, [
       ui.row({ justify: "between", gap: 12 }, [
         ui.text(budgetName(budget), BODY, { truncate: true, ...FILL_ROW }),
-        ui.text(f.t("budget.spent", amounts), NUM),
+        ui.text(f.t(showsUsed ? "budget.spent" : "budget.left", amounts), NUM),
       ]),
-      bar(used, budgetLevel(used)),
+      bar(showsUsed ? used : 100 - used, budgetLevel(used)),
       ends(ui.box({}), ui.text(resetsIn((resetsAt ?? now) - now), WEAK)),
     ]);
   }
@@ -112,11 +130,12 @@ function createLimitsUi({ ctx, f }) {
     return ui.col({ gap: 12 }, nodes);
   }
 
-  function stripItem({ key, limited, used, level, resetsAt }, now) {
-    const amount = limited ? f.t("pace.limited") : f.t("used", { percent: nearest(used) });
+  function stripItem(window, now) {
+    const { key, level, resetsAt } = window;
+    const mode = modeNow();
     return ui.col({ key, grow: 1, w: 0, minW: 150, gap: 7 }, [
-      ends(ui.text(f.t("window." + key), WEAK), ui.text(amount, NUM, { ...EMPHASIS, color: Windows.levelColor(level, "text-strong") })),
-      ui.progressBar({ w: "full", value: used, max: 100, tone: Windows.levelTone(level), height: 4 }),
+      ends(ui.text(f.t("window." + key), WEAK), ui.text(amountOf(window, mode), NUM, { ...EMPHASIS, color: Windows.levelColor(level, "text-strong") })),
+      ui.progressBar({ w: "full", value: Windows.shown(window, mode), max: 100, tone: Windows.levelTone(level), height: 4 }),
       ui.text(resetsIn(resetsAt - now), WEAKER),
     ]);
   }

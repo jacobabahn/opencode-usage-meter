@@ -22,7 +22,6 @@ module.exports = function createQuotaView(deps) {
   const rows = createQuotaRows(ui, f);
 
   const chipKey = ({ sessionId }) => "gu-quota-" + (sessionId ?? "");
-  const modeOf = (prefs) => prefs.chip ?? "remaining";
 
   // The composer's model, so that picking another shows at once. A session the composer is not on has the model it
   // last ran with.
@@ -47,7 +46,7 @@ module.exports = function createQuotaView(deps) {
 
   // The header chip's text. A limit reached in either window counts, whichever one is chosen to be shown.
   function figure(kind, windows, prefs, compact) {
-    const mode = modeOf(prefs);
+    const mode = Windows.modeOf(prefs);
     const [short, month] = Windows.headerPair(windows);
     const pair = month ? [short, month] : [short];
     const chosen = prefs.number === "short" ? short : month ?? short;
@@ -96,7 +95,7 @@ module.exports = function createQuotaView(deps) {
     const windows = kind ? windowsOf(kind) : [];
     if (windows.length === 0) return undefined;
 
-    const help = [...describe(kind, found, modeOf(prefs)), ...noteLines(kind, found)].join("\n");
+    const help = [...describe(kind, found, Windows.modeOf(prefs)), ...noteLines(kind, found)].join("\n");
     return opener(props, { px: 6, label: titleOf(kind), help }, [figure(kind, windows, prefs, compact)]);
   }
 
@@ -118,7 +117,7 @@ module.exports = function createQuotaView(deps) {
     const kinds = KINDS.filter((kind) => found.sections.some((section) => section.kind === kind && section.windows.length > 0));
     if (kinds.length === 0) return emptyPill(props, found.error);
 
-    const mode = modeOf(prefs);
+    const mode = Windows.modeOf(prefs);
     const windowsOf = (kind) =>
       kind === "agy" ? Antigravity.tightestGroup(found.agyGroups) : found.sections.find((section) => section.kind === kind).windows;
     const [first, ...others] = kinds;
@@ -198,7 +197,7 @@ module.exports = function createQuotaView(deps) {
   function renderQuotaPopover(view, { data }) {
     const { directory, sessionId } = isTable(data) ? data : {};
     const found = plans.survey(directory ?? routedDir());
-    return popoverCard(quotaContent(popoverBody(found, sessionId, modeOf(display.Get())), 14), popoverWidth());
+    return popoverCard(quotaContent(popoverBody(found, sessionId, Windows.modeOf(display.Get())), 14), popoverWidth());
   }
 
   const { claudeFor, gptFor, agyFor, providerNote, reportProviders } = plans;

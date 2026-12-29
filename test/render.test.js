@@ -23,7 +23,7 @@ async function surface(t, name, options, pick, extra) {
   return { host, spec, tree };
 }
 
-const usedStore = { displayPreferences: { chip: "used", sidebar: "used", number: "short", titlebarMeters: true } };
+const usedStore = { displayPreferences: { chip: "used", number: "short", titlebarMeters: true } };
 for (const [name, options, pick, extra] of [
   ["sidebar", {}, (h) => h.slots.sidebar],
   ["sidebar-used", { stores: usedStore }, (h) => h.slots.sidebar],

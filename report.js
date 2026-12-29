@@ -53,7 +53,7 @@ function createReport(ctx, deps) {
   const { state, account } = data;
   const csv = createCsvExport({ data, app, system });
   const chartUi = ReportChart.new({ ctx, data, changed, f });
-  const limitsUi = createLimitsUi({ ctx, f });
+  const limitsUi = createLimitsUi({ ctx, f, display });
   const page = { view: "tokens", breakdown: "model", target: undefined };
   const isUsage = () => page.view === "tokens" || page.view === "cost";
 
