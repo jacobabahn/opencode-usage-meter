@@ -38,21 +38,15 @@ command-line program, which must be installed and signed in to the same account:
 
 If those programs are on a server and not on your computer, see [Using a server](docs/server.md).
 
-## Counting use outside OpenCode
+## What is counted
 
-Tokens and cost cover what you do in OpenCode. To add Claude Code, Codex and Antigravity sessions on macOS or Linux, run
-this once in the cloned folder. It needs Node.js:
-
-```bash
-node scripts/deploy.mjs --server
-```
-
-On Windows, Codex sessions are counted without it, and the others are not.
+Tokens and cost cover what you do in OpenCode, and also your Claude Code, Codex and Antigravity sessions outside it from
+the last 91 days. On Windows, only Codex sessions are added.
 
 ## Permissions
 
-- **Process** runs the programs above to ask for your limits, and counts tokens in the session files described
-  above. Only daily totals per model are kept, never what was said. It does not read those programs' login files.
+- **Process** runs the programs above to ask for your limits, and counts tokens in the session files of Claude
+  Code, Codex and Antigravity. Only daily totals per model are kept, never what was said. It does not read those programs' login files.
 - **Network** is for the optional Console connection to `opencode.ai`, which adds usage from your other devices. It is
   available on Windows only.
 

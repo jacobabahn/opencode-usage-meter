@@ -120,15 +120,14 @@ test("merge deduplicates oc-agy and claude-agent when CLI logs are present, and 
   assert.equal(sum.value.toFixed(2), "14.60");
 });
 
-test("report renders Antigravity and Cost by type from local-usage helper in All view", async (t) => {
+test("report renders Antigravity and Cost by type from the local sessions in All view", async (t) => {
   const payload = JSON.stringify({
     ok: true,
     agy: [["2026-12-20", "gemini-4-neon", "high", 10, 1_000_000, 10_000_000, 0, 500_000, 0]],
   });
   const host = createHost({
     process: async (spec) => {
-      const cmd = spec.args.join(" ");
-      if (cmd.includes("local-usage.cjs")) return { ok: true, stdout: payload };
+      if (spec.stdin?.includes("scanAll")) return { ok: true, stdout: payload };
       return { ok: true, stdout: "none" };
     },
   });

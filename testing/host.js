@@ -104,7 +104,7 @@ function createHost(options = {}) {
     App: { Platform: "linux", PluginDataDir: () => "/data", WriteDataFileAsync: async () => ({ ok: true }) },
     Process: { RunAsync: options.process ?? (async (spec) => {
       const cmd = spec.args.join(" ");
-      if (cmd.includes("local-usage.cjs")) return { ok: true, stdout: '{"ok":true}' };
+      if (spec.stdin?.includes("scanAll")) return { ok: true, stdout: '{"ok":true}' };
       return { ok: true, stdout: cmd.includes("app-server") ? CODEX : CLAUDE };
     }) },
     Http: { FetchAsync: async () => ({ ok: false, status: 0 }) },

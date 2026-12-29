@@ -49,10 +49,12 @@ command -v agy >/dev/null || { echo none; exit 0; }
 agy usage --json </dev/null
 `;
 
+// Runs the program on its input. A desktop app often cannot find Node, but OpenCode's own program can stand in for it.
 const usage = path + `
-helper="$HOME/.local/lib/opencode-usage-meter/local-usage.cjs"
-[ -f "$helper" ] && command -v node >/dev/null || { echo none; exit 0; }
-node "$helper" </dev/null
+if command -v node >/dev/null; then exec node -; fi
+PATH="$HOME/.opencode/bin:$PATH"
+command -v opencode >/dev/null || { echo none; exit 0; }
+BUN_BE_BUN=1 exec opencode run -
 `;
 
 module.exports = { claude, codex, agy, usage };

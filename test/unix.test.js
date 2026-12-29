@@ -67,3 +67,36 @@ test("Antigravity runs agy usage --json and parses both quota groups", t => {
   assert.equal(Math.round(parsed.meters.gemini.rolling.percent), 25);
   assert.equal(Math.round(parsed.meters.thirdParty.weekly.percent), 10);
 });
+
+test("the embedded copy of the session scan is up to date", async () => {
+  const { embedded } = await import("../scripts/embed.mjs");
+  assert.equal(fs.readFileSync(require.resolve("../localscan"), "utf8"), embedded(), "run node scripts/embed.mjs");
+});
+
+test("the session scan runs in Node without anything installed, or else in OpenCode's own program", (t) => {
+  const home = fs.mkdtempSync(os.tmpdir() + "/usage-meter test ");
+  t.after(() => fs.rmSync(home, { recursive: true }));
+  const sessions = home + "/.codex/sessions";
+  fs.mkdirSync(sessions, { recursive: true });
+  const at = new Date().toISOString();
+  const usage = { input_tokens: 100, cached_input_tokens: 80, output_tokens: 20, reasoning_output_tokens: 5 };
+  fs.writeFileSync(sessions + "/one.jsonl", [
+    { timestamp: at, type: "turn_context", payload: { model: "gpt" } },
+    { timestamp: at, type: "event_msg", payload: { type: "token_count", info: { total_token_usage: usage, last_token_usage: usage } } },
+  ].map((line) => JSON.stringify(line)).join("\n"));
+  const scan = (env) => {
+    const result = spawnSync("/bin/sh", ["-c", scripts.usage], { env: { HOME: home, ...env }, input: require("../localscan"), encoding: "utf8", timeout: 20_000 });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim();
+  };
+  const expected = [[at.slice(0, 10), "gpt", "", 1, 20, 80, 0, 15, 5]];
+  assert.deepEqual(JSON.parse(scan({ PATH: process.env.PATH })).codex, expected);
+
+  // A folder of tools without Node, and an `opencode` that is Node in disguise.
+  const bin = home + "/tools";
+  fs.mkdirSync(bin);
+  assert.equal(scan({ PATH: bin }), "none");
+  fs.mkdirSync(home + "/.opencode/bin", { recursive: true });
+  fs.writeFileSync(home + "/.opencode/bin/opencode", `#!/bin/sh\ntest "$BUN_BE_BUN $*" = "1 run -" && exec "${process.execPath}" -\n`, { mode: 0o700 });
+  assert.deepEqual(JSON.parse(scan({ PATH: bin })).codex, expected);
+});

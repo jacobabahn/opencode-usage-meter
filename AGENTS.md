@@ -24,6 +24,7 @@ files directly: there is no build step and no DOM. `plugin.toml` declares contra
 npm install
 npm run check              # lint + node --test + node scripts/check.mjs
 UPDATE_GOLDEN=1 node --test  # only for intended visual changes; review test/golden diff
+node scripts/embed.mjs       # after changing scripts/local-usage.cjs: writes localscan.js
 node scripts/deploy.mjs --opencode   # this machine's OpenCode server, which delivers it to connected apps
 node scripts/deploy.mjs <ssh-host>   # Mac plugin folder; refuses dirty tree/failed check unless --force
 node scripts/deploy.mjs --server     # quota helpers into ~/.local/lib/opencode-usage-meter

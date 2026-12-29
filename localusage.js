@@ -1,6 +1,6 @@
 // What Antigravity, Claude Code and Codex used outside OpenCode, from their session files on this computer (or on the
-// server a Mac is configured for). A helper adds the files up, so only sums reach the plugin. Windows has no helper
-// yet and counts Codex alone.
+// server a Mac is configured for). The script in localscan.js adds the files up, so only sums reach the plugin. Windows
+// does not run it yet and counts Codex alone.
 
 const { DAY, isTable } = require("./lib");
 const Loader = require("./loader");
@@ -57,8 +57,8 @@ function createLocalUsage(ctx, onChange) {
   // `agy`, `claude` and `codex` are the rows of the last good read. `codexOnly`: nothing else is read here.
   const self = { agy: undefined, claude: undefined, codex: undefined, loading: false, failed: false, codexOnly: platform === "windows" };
 
-  async function run(program, args) {
-    const answer = await Loader.run(process, { program, args, stdin: "", timeout: TIMEOUT });
+  async function run(program, args, stdin = "") {
+    const answer = await Loader.run(process, { program, args, stdin, timeout: TIMEOUT });
     return answer.ok ? answer.stdout : undefined;
   }
 
@@ -68,7 +68,7 @@ function createLocalUsage(ctx, onChange) {
       return codex && { codex };
     }
     const { destination } = require("./remote");
-    if (!destination || platform !== "macos") return parse(await run("/bin/sh", ["-c", require("./unix").usage]));
+    if (!destination || platform !== "macos") return parse(await run("/bin/sh", ["-c", require("./unix").usage], require("./localscan")));
     const answer = await require("./lookup").usage(process, destination);
     return answer.ok ? parse(answer.stdout) : undefined;
   }
